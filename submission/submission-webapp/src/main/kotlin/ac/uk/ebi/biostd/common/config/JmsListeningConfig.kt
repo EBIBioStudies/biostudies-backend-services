@@ -13,7 +13,7 @@ import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import uk.ac.ebi.biostd.common.events.BIOSTUDIES_EXCHANGE
 import uk.ac.ebi.biostd.common.properties.ApplicationProperties
-import uk.ac.ebi.events.service.EventsPublisherService
+import uk.ac.ebi.biostd.events.service.EventsPublisherService
 
 internal const val LISTENER_FACTORY_NAME = "processingListenerFactory"
 

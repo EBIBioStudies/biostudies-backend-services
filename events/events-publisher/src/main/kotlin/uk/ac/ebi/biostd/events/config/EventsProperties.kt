@@ -1,4 +1,4 @@
-package uk.ac.ebi.events.config
+package uk.ac.ebi.biostd.events.config
 
 class EventsProperties(
     val instanceBaseUrl: String,

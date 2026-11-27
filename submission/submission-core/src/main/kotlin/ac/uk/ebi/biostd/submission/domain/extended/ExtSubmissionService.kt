@@ -22,6 +22,7 @@ import ebi.ac.uk.security.integration.exception.UnauthorizedOperation
 import ebi.ac.uk.security.integration.exception.UserAlreadyRegisteredException
 import kotlinx.coroutines.flow.toList
 import mu.KotlinLogging
+import uk.ac.ebi.biostd.events.service.EventsPublisherService
 import uk.ac.ebi.biostd.extended.mapping.to.ToSubmissionMapper
 import uk.ac.ebi.biostd.extended.model.ExtSubmission
 import uk.ac.ebi.biostd.extended.model.StorageMode
@@ -30,7 +31,6 @@ import uk.ac.ebi.biostd.model.SubmissionId
 import uk.ac.ebi.biostd.model.SubmissionTransferOptions
 import uk.ac.ebi.biostd.model.extensions.doi
 import uk.ac.ebi.biostd.util.date.isBeforeOrEqual
-import uk.ac.ebi.events.service.EventsPublisherService
 import java.time.OffsetDateTime
 import kotlin.time.Duration
 

@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.Import
 import uk.ac.ebi.biostd.client.integration.web.BioWebClient
 import uk.ac.ebi.biostd.client.integration.web.SecurityWebClient
-import uk.ac.ebi.events.config.EventsProperties
+import uk.ac.ebi.biostd.events.config.EventsProperties
 import uk.ac.ebi.scheduler.releaser.SubmissionReleaserExecutor
 import uk.ac.ebi.scheduler.releaser.service.EventsPublisherService
 import uk.ac.ebi.scheduler.releaser.service.SubmissionReleaserService

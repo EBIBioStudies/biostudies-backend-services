@@ -17,7 +17,7 @@ import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.Import
 import uk.ac.ebi.biostd.client.cluster.api.ClusterClient
 import uk.ac.ebi.biostd.common.properties.ApplicationProperties
-import uk.ac.ebi.events.service.EventsPublisherService
+import uk.ac.ebi.biostd.events.service.EventsPublisherService
 
 @Configuration
 @Import(value = [FilePersistenceConfig::class, JmsPublishingConfig::class])

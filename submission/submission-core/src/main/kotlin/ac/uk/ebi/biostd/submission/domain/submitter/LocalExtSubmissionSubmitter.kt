@@ -21,6 +21,7 @@ import kotlinx.coroutines.joinAll
 import mu.KotlinLogging
 import uk.ac.ebi.biostd.common.properties.ApplicationProperties
 import uk.ac.ebi.biostd.coroutines.waitUntil
+import uk.ac.ebi.biostd.events.service.EventsPublisherService
 import uk.ac.ebi.biostd.extended.model.ExtSubmission
 import uk.ac.ebi.biostd.model.RequestStatus
 import uk.ac.ebi.biostd.model.RequestStatus.CHECK_RELEASED
@@ -39,7 +40,6 @@ import uk.ac.ebi.biostd.model.RequestStatus.REQUESTED
 import uk.ac.ebi.biostd.model.RequestStatus.SUBMITTED
 import uk.ac.ebi.biostd.model.RequestStatus.VALIDATED
 import uk.ac.ebi.biostd.model.SubmissionId
-import uk.ac.ebi.events.service.EventsPublisherService
 import kotlin.time.Duration
 
 private val logger = KotlinLogging.logger {}

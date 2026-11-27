@@ -7,6 +7,7 @@ import mu.KotlinLogging
 import org.springframework.amqp.rabbit.annotation.RabbitHandler
 import org.springframework.amqp.rabbit.annotation.RabbitListener
 import uk.ac.ebi.biostd.common.properties.SubmissionNotificationsProperties
+import uk.ac.ebi.biostd.events.service.EventsPublisherService
 import uk.ac.ebi.biostd.extended.events.RequestCheckedReleased
 import uk.ac.ebi.biostd.extended.events.RequestCleaned
 import uk.ac.ebi.biostd.extended.events.RequestCreated
@@ -19,7 +20,6 @@ import uk.ac.ebi.biostd.extended.events.RequestMessage
 import uk.ac.ebi.biostd.extended.events.RequestPersisted
 import uk.ac.ebi.biostd.extended.events.RequestToCleanIndexed
 import uk.ac.ebi.biostd.extended.events.RequestValidated
-import uk.ac.ebi.events.service.EventsPublisherService
 
 private val logger = KotlinLogging.logger {}
 

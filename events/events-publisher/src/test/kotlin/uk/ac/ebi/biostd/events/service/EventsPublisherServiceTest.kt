@@ -1,4 +1,4 @@
-package uk.ac.ebi.events.service
+package uk.ac.ebi.biostd.events.service
 
 import io.mockk.clearAllMocks
 import io.mockk.every
@@ -18,6 +18,7 @@ import uk.ac.ebi.biostd.common.events.SECURITY_NOTIFICATIONS_ROUTING_KEY
 import uk.ac.ebi.biostd.common.events.SUBMISSIONS_FAILED_REQUEST_ROUTING_KEY
 import uk.ac.ebi.biostd.common.events.SUBMISSIONS_ROUTING_KEY
 import uk.ac.ebi.biostd.common.properties.SubmissionNotificationsProperties
+import uk.ac.ebi.biostd.events.config.EventsProperties
 import uk.ac.ebi.biostd.extended.events.RequestCleaned
 import uk.ac.ebi.biostd.extended.events.RequestFinalized
 import uk.ac.ebi.biostd.extended.events.RequestMessage
@@ -25,7 +26,6 @@ import uk.ac.ebi.biostd.extended.events.RequestPersisted
 import uk.ac.ebi.biostd.extended.events.SecurityNotification
 import uk.ac.ebi.biostd.extended.events.SubmissionMessage
 import uk.ac.ebi.biostd.util.date.asIsoTime
-import uk.ac.ebi.events.config.EventsProperties
 import java.time.OffsetDateTime
 import java.time.ZoneOffset
 

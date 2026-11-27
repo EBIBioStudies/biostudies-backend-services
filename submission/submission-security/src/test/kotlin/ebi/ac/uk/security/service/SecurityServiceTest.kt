@@ -53,13 +53,13 @@ import uk.ac.ebi.biostd.client.cluster.model.JobSpec
 import uk.ac.ebi.biostd.common.properties.FilesProperties
 import uk.ac.ebi.biostd.common.properties.SecurityProperties
 import uk.ac.ebi.biostd.common.properties.StorageMode
+import uk.ac.ebi.biostd.events.service.EventsPublisherService
 import uk.ac.ebi.biostd.extended.events.SecurityNotification
 import uk.ac.ebi.biostd.extended.events.SecurityNotificationType.ACTIVATION
 import uk.ac.ebi.biostd.extended.events.SecurityNotificationType.ACTIVATION_BY_EMAIL
 import uk.ac.ebi.biostd.extended.events.SecurityNotificationType.PASSWORD_RESET
 import uk.ac.ebi.biostd.io.RWXRWX___
 import uk.ac.ebi.biostd.io.RWX__X___
-import uk.ac.ebi.events.service.EventsPublisherService
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.attribute.PosixFilePermission

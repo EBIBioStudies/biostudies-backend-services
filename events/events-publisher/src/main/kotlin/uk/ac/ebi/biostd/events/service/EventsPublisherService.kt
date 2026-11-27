@@ -1,4 +1,4 @@
-package uk.ac.ebi.events.service
+package uk.ac.ebi.biostd.events.service
 
 import org.springframework.amqp.rabbit.core.RabbitTemplate
 import uk.ac.ebi.biostd.common.events.BIOSTUDIES_EXCHANGE
@@ -9,6 +9,7 @@ import uk.ac.ebi.biostd.common.events.SUBMISSIONS_PARTIAL_UPDATE_ROUTING_KEY
 import uk.ac.ebi.biostd.common.events.SUBMISSIONS_ROUTING_KEY
 import uk.ac.ebi.biostd.common.events.URGENT_NOTIFICATIONS_ROUTING_KEY
 import uk.ac.ebi.biostd.common.properties.SubmissionNotificationsProperties
+import uk.ac.ebi.biostd.events.config.EventsProperties
 import uk.ac.ebi.biostd.extended.events.CleanUpNotification
 import uk.ac.ebi.biostd.extended.events.RequestCheckedReleased
 import uk.ac.ebi.biostd.extended.events.RequestCleaned
@@ -26,7 +27,6 @@ import uk.ac.ebi.biostd.extended.events.RequestValidated
 import uk.ac.ebi.biostd.extended.events.SecurityNotification
 import uk.ac.ebi.biostd.extended.events.SubmissionMessage
 import uk.ac.ebi.biostd.extended.events.UrgentNotification
-import uk.ac.ebi.events.config.EventsProperties
 
 @Suppress("TooManyFunctions")
 class EventsPublisherService(

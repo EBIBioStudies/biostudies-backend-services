@@ -68,6 +68,7 @@ import org.springframework.web.reactive.function.client.WebClient
 import uk.ac.ebi.biostd.client.cluster.api.ClusterClient
 import uk.ac.ebi.biostd.common.properties.ApplicationProperties
 import uk.ac.ebi.biostd.coroutines.SuspendRetryTemplate
+import uk.ac.ebi.biostd.events.service.EventsPublisherService
 import uk.ac.ebi.biostd.extended.mapping.from.ToExtFileListMapper
 import uk.ac.ebi.biostd.extended.mapping.from.ToExtLinkListMapper
 import uk.ac.ebi.biostd.extended.mapping.from.ToExtSectionMapper
@@ -78,7 +79,6 @@ import uk.ac.ebi.biostd.fire.client.integration.web.FireClient
 import uk.ac.ebi.biostd.integration.SerializationService
 import uk.ac.ebi.biostd.paths.SubmissionFolderResolver
 import uk.ac.ebi.biostd.serialization.common.FilesResolver
-import uk.ac.ebi.events.service.EventsPublisherService
 import java.io.File
 
 @Suppress("LongParameterList", "TooManyFunctions")

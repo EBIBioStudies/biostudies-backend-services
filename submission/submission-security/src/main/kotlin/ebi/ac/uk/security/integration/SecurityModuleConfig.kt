@@ -26,7 +26,7 @@ import org.springframework.web.reactive.function.client.WebClient
 import uk.ac.ebi.biostd.client.cluster.api.ClusterClient
 import uk.ac.ebi.biostd.common.properties.SecurityProperties
 import uk.ac.ebi.biostd.commons.http.JacksonFactory
-import uk.ac.ebi.events.service.EventsPublisherService
+import uk.ac.ebi.biostd.events.service.EventsPublisherService
 import java.nio.file.Paths
 
 @Suppress("LongParameterList")

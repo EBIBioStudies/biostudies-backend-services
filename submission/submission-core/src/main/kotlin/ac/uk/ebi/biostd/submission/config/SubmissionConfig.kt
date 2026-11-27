@@ -22,9 +22,9 @@ import ebi.ac.uk.security.integration.components.SecurityQueryService
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.Import
+import uk.ac.ebi.biostd.events.service.EventsPublisherService
 import uk.ac.ebi.biostd.extended.mapping.to.ToSubmissionMapper
 import uk.ac.ebi.biostd.paths.SubmissionFolderResolver
-import uk.ac.ebi.events.service.EventsPublisherService
 
 @Suppress("LongParameterList")
 @Configuration
