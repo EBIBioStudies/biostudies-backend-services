@@ -1,11 +1,5 @@
 package ac.uk.ebi.biostd.submission.domain.extended
 
-import ac.uk.ebi.biostd.persistence.common.exception.CollectionNotFoundException
-import ac.uk.ebi.biostd.persistence.common.exception.ConcurrentSubException
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
-import ac.uk.ebi.biostd.persistence.common.service.TransferLogDataService
 import ac.uk.ebi.biostd.persistence.exception.UserNotFoundException
 import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ac.uk.ebi.biostd.submission.domain.submitter.ExtSubmissionSubmitter
@@ -30,6 +24,12 @@ import uk.ac.ebi.biostd.extended.model.ExtSection
 import uk.ac.ebi.biostd.extended.model.ExtSubmission
 import uk.ac.ebi.biostd.extended.model.ExtSubmissionMethod.PAGE_TAB
 import uk.ac.ebi.biostd.extended.model.StorageMode.NFS
+import uk.ac.ebi.biostd.persistence.common.exception.CollectionNotFoundException
+import uk.ac.ebi.biostd.persistence.common.exception.ConcurrentSubException
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
+import uk.ac.ebi.biostd.persistence.common.service.TransferLogDataService
 import java.time.OffsetDateTime
 import java.time.ZoneOffset.UTC
 

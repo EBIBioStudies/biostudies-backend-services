@@ -1,6 +1,5 @@
 package uk.ac.ebi.biostd.itest.test.submission.query
 
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import ac.uk.ebi.biostd.submission.config.FilePersistenceConfig
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -32,6 +31,7 @@ import uk.ac.ebi.biostd.itest.itest.getWebClient
 import uk.ac.ebi.biostd.model.RequestStatus.SUBMITTED
 import uk.ac.ebi.biostd.model.constants.ProcessingStatus.PROCESSED
 import uk.ac.ebi.biostd.model.constants.ProcessingStatus.PROCESSING
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import uk.ac.ebi.biostd.util.collections.second
 import java.time.OffsetDateTime
 import java.time.ZoneOffset.UTC

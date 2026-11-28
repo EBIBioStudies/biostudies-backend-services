@@ -1,10 +1,5 @@
 package ac.uk.ebi.biostd.submission.domain.request
 
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequest
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequestFile
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import ac.uk.ebi.biostd.persistence.filesystem.fire.ZipUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collect
@@ -28,6 +23,11 @@ import uk.ac.ebi.biostd.io.ext.md5
 import uk.ac.ebi.biostd.io.ext.size
 import uk.ac.ebi.biostd.model.RequestStatus.INDEXED
 import uk.ac.ebi.biostd.model.RequestStatus.LOADED
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequest
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequestFile
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
 

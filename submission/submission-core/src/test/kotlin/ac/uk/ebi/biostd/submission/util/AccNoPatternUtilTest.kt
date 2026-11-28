@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.submission.util
 
-import ac.uk.ebi.biostd.persistence.common.service.PersistenceService
 import ac.uk.ebi.biostd.submission.exceptions.InvalidPatternException
 import io.mockk.every
 import io.mockk.impl.annotations.MockK
@@ -10,6 +9,7 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.extension.ExtendWith
+import uk.ac.ebi.biostd.persistence.common.service.PersistenceService
 
 @ExtendWith(MockKExtension::class)
 class AccNoPatternUtilTest(

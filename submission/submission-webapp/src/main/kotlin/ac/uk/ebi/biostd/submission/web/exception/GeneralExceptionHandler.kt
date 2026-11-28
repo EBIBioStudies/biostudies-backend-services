@@ -1,7 +1,6 @@
 package ac.uk.ebi.biostd.submission.web.exception
 
 import ac.uk.ebi.biostd.files.exception.UserFolderNotFound
-import ac.uk.ebi.biostd.persistence.common.exception.SubmissionNotFoundException
 import mu.KotlinLogging
 import org.springframework.core.Ordered
 import org.springframework.core.annotation.Order
@@ -17,6 +16,7 @@ import uk.ac.ebi.biostd.errors.ValidationNode
 import uk.ac.ebi.biostd.errors.ValidationNodeStatus.ERROR
 import uk.ac.ebi.biostd.errors.ValidationTree
 import uk.ac.ebi.biostd.errors.ValidationTreeStatus.FAIL
+import uk.ac.ebi.biostd.persistence.common.exception.SubmissionNotFoundException
 
 private val logger = KotlinLogging.logger {}
 

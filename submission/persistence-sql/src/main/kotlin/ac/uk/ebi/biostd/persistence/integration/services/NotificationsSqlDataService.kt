@@ -1,9 +1,9 @@
 package ac.uk.ebi.biostd.persistence.integration.services
 
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRT
-import ac.uk.ebi.biostd.persistence.common.service.NotificationsDataService
 import ac.uk.ebi.biostd.persistence.model.DbSubmissionRT
 import ac.uk.ebi.biostd.persistence.repositories.SubmissionRtRepository
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRT
+import uk.ac.ebi.biostd.persistence.common.service.NotificationsDataService
 import java.time.Instant
 
 internal class NotificationsSqlDataService(

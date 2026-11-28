@@ -1,9 +1,5 @@
 package uk.ac.ebi.biostd.itest.test.submission.submit
 
-import ac.uk.ebi.biostd.persistence.common.model.AccessType.ADMIN
-import ac.uk.ebi.biostd.persistence.common.model.AccessType.ATTACH
-import ac.uk.ebi.biostd.persistence.common.model.AccessType.UPDATE
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import ac.uk.ebi.biostd.submission.config.FilePersistenceConfig
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
@@ -38,6 +34,10 @@ import uk.ac.ebi.biostd.itest.itest.ITestListener.Companion.submissionPath
 import uk.ac.ebi.biostd.itest.itest.ITestListener.Companion.tempFolder
 import uk.ac.ebi.biostd.itest.itest.getWebClient
 import uk.ac.ebi.biostd.itest.test.collection.ListCollectionsTest.CollectionUser
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.ADMIN
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.ATTACH
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.UPDATE
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import uk.ac.ebi.biostd.util.date.toStringDate
 import java.io.File
 import java.time.OffsetDateTime

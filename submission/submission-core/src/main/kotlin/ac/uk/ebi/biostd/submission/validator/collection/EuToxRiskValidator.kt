@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.submission.validator.collection
 
-import ac.uk.ebi.biostd.persistence.common.exception.CollectionValidationException
 import org.springframework.core.io.FileSystemResource
 import org.springframework.http.HttpHeaders
 import org.springframework.http.MediaType.APPLICATION_JSON
@@ -16,6 +15,7 @@ import uk.ac.ebi.biostd.extended.model.RequestFile
 import uk.ac.ebi.biostd.extended.model.allSectionsFiles
 import uk.ac.ebi.biostd.fire.client.integration.web.FireClient
 import uk.ac.ebi.biostd.integration.SubFormat.Companion.XLSX_EXTENSION
+import uk.ac.ebi.biostd.persistence.common.exception.CollectionValidationException
 import uk.ac.ebi.biostd.util.collections.ifNotEmpty
 import java.io.File
 

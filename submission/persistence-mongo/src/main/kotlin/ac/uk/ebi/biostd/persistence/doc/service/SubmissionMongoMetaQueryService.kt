@@ -1,10 +1,5 @@
 package ac.uk.ebi.biostd.persistence.doc.service
 
-import ac.uk.ebi.biostd.persistence.common.exception.CollectionNotFoundException
-import ac.uk.ebi.biostd.persistence.common.exception.CollectionWithoutPatternException
-import ac.uk.ebi.biostd.persistence.common.model.BasicCollection
-import ac.uk.ebi.biostd.persistence.common.model.BasicSubmission
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
 import ac.uk.ebi.biostd.persistence.doc.db.data.SubmissionDocDataRepository
 import ac.uk.ebi.biostd.persistence.doc.model.DocSubmission
 import ac.uk.ebi.biostd.persistence.doc.model.asBasicSubmission
@@ -12,6 +7,11 @@ import uk.ac.ebi.biostd.model.constants.ProcessingStatus.PROCESSED
 import uk.ac.ebi.biostd.model.constants.SubFields
 import uk.ac.ebi.biostd.model.constants.SubFields.ACC_NO_TEMPLATE
 import uk.ac.ebi.biostd.model.constants.SubFields.COLLECTION_VALIDATOR
+import uk.ac.ebi.biostd.persistence.common.exception.CollectionNotFoundException
+import uk.ac.ebi.biostd.persistence.common.exception.CollectionWithoutPatternException
+import uk.ac.ebi.biostd.persistence.common.model.BasicCollection
+import uk.ac.ebi.biostd.persistence.common.model.BasicSubmission
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
 import java.time.ZoneOffset.UTC
 
 class SubmissionMongoMetaQueryService(

@@ -1,6 +1,6 @@
 package ac.uk.ebi.biostd.submission.web.model
 
-import ac.uk.ebi.biostd.persistence.common.request.SubmissionListFilter
+import uk.ac.ebi.biostd.persistence.common.request.SubmissionListFilter
 
 @Suppress("LongParameterList")
 class SubmissionFilterRequest(

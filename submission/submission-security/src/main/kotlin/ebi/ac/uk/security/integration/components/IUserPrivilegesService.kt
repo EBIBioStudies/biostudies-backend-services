@@ -1,6 +1,6 @@
 package ebi.ac.uk.security.integration.components
 
-import ac.uk.ebi.biostd.persistence.common.model.AccessType
+import uk.ac.ebi.biostd.persistence.common.model.AccessType
 
 @Suppress("TooManyFunctions")
 interface IUserPrivilegesService {

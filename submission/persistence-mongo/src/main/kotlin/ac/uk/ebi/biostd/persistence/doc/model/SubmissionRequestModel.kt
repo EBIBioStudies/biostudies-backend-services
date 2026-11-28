@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.persistence.doc.model
 
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus
 import ac.uk.ebi.biostd.persistence.doc.db.converters.shared.DocRequestFields
 import ac.uk.ebi.biostd.persistence.doc.model.CollectionNames.PMC_SUBMISSIONS
 import ac.uk.ebi.biostd.persistence.doc.model.CollectionNames.SUB_RQT
@@ -12,6 +11,7 @@ import org.springframework.data.mongodb.core.mapping.Document
 import org.springframework.data.mongodb.core.query.Update
 import uk.ac.ebi.biostd.extended.model.FileSourceType
 import uk.ac.ebi.biostd.model.RequestStatus
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus
 import java.time.Instant
 
 @Document(collection = SUB_RQT)

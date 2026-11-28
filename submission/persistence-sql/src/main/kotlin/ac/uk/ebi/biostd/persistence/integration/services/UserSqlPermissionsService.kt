@@ -1,10 +1,10 @@
 package ac.uk.ebi.biostd.persistence.integration.services
 
-import ac.uk.ebi.biostd.persistence.common.model.AccessType
-import ac.uk.ebi.biostd.persistence.common.model.AccessType.ADMIN
-import ac.uk.ebi.biostd.persistence.common.service.UserPermissionsService
 import ac.uk.ebi.biostd.persistence.model.DbAccessPermission
 import ac.uk.ebi.biostd.persistence.repositories.AccessPermissionRepository
+import uk.ac.ebi.biostd.persistence.common.model.AccessType
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.ADMIN
+import uk.ac.ebi.biostd.persistence.common.service.UserPermissionsService
 
 const val DEFAULT_USER = "default_user@ebi.ac.uk"
 

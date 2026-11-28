@@ -1,10 +1,5 @@
 package uk.ac.ebi.biostd.itest.test.stats
 
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionStatType.DIRECTORIES
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionStatType.FILES_SIZE
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionStatType.NON_DECLARED_FILES_DIRECTORIES
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionStatType.VIEWS
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import ac.uk.ebi.biostd.persistence.doc.db.data.SubmissionStatsDataRepository
 import ac.uk.ebi.biostd.submission.config.FilePersistenceConfig
 import kotlinx.coroutines.flow.toList
@@ -35,6 +30,11 @@ import uk.ac.ebi.biostd.itest.entities.SuperUser
 import uk.ac.ebi.biostd.itest.itest.ITestListener.Companion.tempFolder
 import uk.ac.ebi.biostd.itest.itest.getWebClient
 import uk.ac.ebi.biostd.model.SubmissionStat
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionStatType.DIRECTORIES
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionStatType.FILES_SIZE
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionStatType.NON_DECLARED_FILES_DIRECTORIES
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionStatType.VIEWS
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import uk.ac.ebi.biostd.util.collections.second
 import uk.ac.ebi.biostd.util.collections.third
 import uk.ac.ebi.biostd.util.date.toStringDate

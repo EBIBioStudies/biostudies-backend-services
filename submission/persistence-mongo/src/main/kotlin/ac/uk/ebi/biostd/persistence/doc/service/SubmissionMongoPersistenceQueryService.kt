@@ -1,9 +1,5 @@
 package ac.uk.ebi.biostd.persistence.doc.service
 
-import ac.uk.ebi.biostd.persistence.common.model.BasicSubmission
-import ac.uk.ebi.biostd.persistence.common.request.SubmissionFilter
-import ac.uk.ebi.biostd.persistence.common.request.SubmissionListFilter
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import ac.uk.ebi.biostd.persistence.doc.db.data.SubmissionDocDataRepository
 import ac.uk.ebi.biostd.persistence.doc.db.data.SubmissionRequestDocDataRepository
 import ac.uk.ebi.biostd.persistence.doc.db.reactive.repositories.getByAccNo
@@ -28,6 +24,10 @@ import uk.ac.ebi.biostd.model.RequestStatus.SUBMITTED
 import uk.ac.ebi.biostd.model.constants.ProcessingStatus.INVALID
 import uk.ac.ebi.biostd.model.constants.ProcessingStatus.PROCESSED
 import uk.ac.ebi.biostd.model.constants.ProcessingStatus.PROCESSING
+import uk.ac.ebi.biostd.persistence.common.model.BasicSubmission
+import uk.ac.ebi.biostd.persistence.common.request.SubmissionFilter
+import uk.ac.ebi.biostd.persistence.common.request.SubmissionListFilter
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import java.time.ZoneOffset.UTC
 import kotlin.math.max
 

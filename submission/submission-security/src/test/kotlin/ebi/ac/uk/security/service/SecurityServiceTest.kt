@@ -1,6 +1,5 @@
 package ebi.ac.uk.security.service
 
-import ac.uk.ebi.biostd.persistence.common.model.AccessType.ADMIN
 import ac.uk.ebi.biostd.persistence.model.DbUser
 import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ebi.ac.uk.security.integration.components.IUserPrivilegesService
@@ -60,6 +59,7 @@ import uk.ac.ebi.biostd.extended.events.SecurityNotificationType.ACTIVATION_BY_E
 import uk.ac.ebi.biostd.extended.events.SecurityNotificationType.PASSWORD_RESET
 import uk.ac.ebi.biostd.io.RWXRWX___
 import uk.ac.ebi.biostd.io.RWX__X___
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.ADMIN
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.attribute.PosixFilePermission

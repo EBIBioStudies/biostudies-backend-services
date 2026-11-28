@@ -1,8 +1,5 @@
 package ac.uk.ebi.biostd.persistence.doc.service
 
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionStatType.FILES_SIZE
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionStatType.VIEWS
-import ac.uk.ebi.biostd.persistence.common.service.StatsDataService
 import ac.uk.ebi.biostd.persistence.doc.integration.LockConfig
 import ac.uk.ebi.biostd.persistence.doc.integration.MongoDbServicesConfig
 import ac.uk.ebi.biostd.persistence.doc.model.DocCollection
@@ -33,6 +30,9 @@ import org.testcontainers.utility.DockerImageName
 import uk.ac.ebi.biostd.db.MINIMUM_RUNNING_TIME
 import uk.ac.ebi.biostd.db.MONGO_VERSION
 import uk.ac.ebi.biostd.extended.model.StorageMode.FIRE
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionStatType.FILES_SIZE
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionStatType.VIEWS
+import uk.ac.ebi.biostd.persistence.common.service.StatsDataService
 import java.time.Duration.ofSeconds
 import java.time.Instant
 

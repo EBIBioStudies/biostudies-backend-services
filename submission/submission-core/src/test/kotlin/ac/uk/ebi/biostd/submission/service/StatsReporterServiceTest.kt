@@ -1,8 +1,5 @@
 package ac.uk.ebi.biostd.submission.service
 
-import ac.uk.ebi.biostd.persistence.common.model.CollectionStats
-import ac.uk.ebi.biostd.persistence.common.model.CollectionStatsReport
-import ac.uk.ebi.biostd.persistence.common.service.StatsDataService
 import ac.uk.ebi.biostd.submission.stats.service.StatsReporterService
 import ac.uk.ebi.biostd.submission.stats.service.StatsReporterService.Companion.AE_REPORT_NAME
 import ac.uk.ebi.biostd.submission.stats.service.StatsReporterService.Companion.COUNT_REPORT_DIR
@@ -28,6 +25,9 @@ import org.junit.jupiter.api.extension.ExtendWith
 import uk.ac.ebi.biostd.common.properties.PersistenceProperties
 import uk.ac.ebi.biostd.io.ext.createDirectory
 import uk.ac.ebi.biostd.io.ext.createFile
+import uk.ac.ebi.biostd.persistence.common.model.CollectionStats
+import uk.ac.ebi.biostd.persistence.common.model.CollectionStatsReport
+import uk.ac.ebi.biostd.persistence.common.service.StatsDataService
 import java.time.OffsetDateTime
 import java.time.ZoneOffset.UTC
 

@@ -1,15 +1,15 @@
 package ac.uk.ebi.biostd.submission.domain.request
 
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequest
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import mu.KotlinLogging
 import uk.ac.ebi.biostd.extended.model.ExtSubmission
 import uk.ac.ebi.biostd.extended.model.typeSafeCopy
 import uk.ac.ebi.biostd.extended.serialization.service.FileProcessingService
 import uk.ac.ebi.biostd.model.RequestStatus.CHECK_RELEASED
 import uk.ac.ebi.biostd.model.RequestStatus.PERSISTED
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequest
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import java.time.OffsetDateTime
 
 private val logger = KotlinLogging.logger {}

@@ -1,14 +1,5 @@
 package ac.uk.ebi.biostd.submission.domain.request
 
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.COPIED
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.RELEASED
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.REUSED
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.UNRELEASED
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequest
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequestFile
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import ac.uk.ebi.biostd.persistence.filesystem.api.FileStorageService
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.onEach
@@ -23,6 +14,15 @@ import uk.ac.ebi.biostd.extended.model.NfsFile
 import uk.ac.ebi.biostd.extended.model.RequestFile
 import uk.ac.ebi.biostd.model.RequestStatus.CHECK_RELEASED
 import uk.ac.ebi.biostd.model.RequestStatus.FILES_COPIED
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.COPIED
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.RELEASED
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.REUSED
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.UNRELEASED
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequest
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequestFile
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import java.util.concurrent.atomic.AtomicInteger
 
 private val logger = KotlinLogging.logger {}

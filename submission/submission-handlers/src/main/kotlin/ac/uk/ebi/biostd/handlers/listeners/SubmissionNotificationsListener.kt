@@ -7,7 +7,6 @@ import ac.uk.ebi.biostd.handlers.config.FAILED_SUBMISSIONS_NOTIFICATIONS_QUEUE
 import ac.uk.ebi.biostd.handlers.config.NOTIFICATIONS_FAILED_REQUEST_ROUTING_KEY
 import ac.uk.ebi.biostd.handlers.config.RELEASE_NOTIFICATIONS_QUEUE
 import ac.uk.ebi.biostd.handlers.config.SUBMIT_NOTIFICATIONS_QUEUE
-import ac.uk.ebi.biostd.persistence.common.service.NotificationLogDataService
 import ebi.ac.uk.notifications.service.RtNotificationService
 import kotlinx.coroutines.runBlocking
 import mu.KotlinLogging
@@ -20,6 +19,7 @@ import uk.ac.ebi.biostd.commons.http.slack.NotificationsSender
 import uk.ac.ebi.biostd.extended.events.FailedRequestMessage
 import uk.ac.ebi.biostd.extended.events.SubmissionMessage
 import uk.ac.ebi.biostd.extended.model.ExtSubmission
+import uk.ac.ebi.biostd.persistence.common.service.NotificationLogDataService
 
 class SubmissionNotificationsListener(
     private val rabbitTemplate: RabbitTemplate,

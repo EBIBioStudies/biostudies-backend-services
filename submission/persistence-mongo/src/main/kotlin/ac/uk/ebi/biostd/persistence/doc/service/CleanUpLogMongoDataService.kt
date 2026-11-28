@@ -1,11 +1,11 @@
 package ac.uk.ebi.biostd.persistence.doc.service
 
-import ac.uk.ebi.biostd.persistence.common.service.CleanUpLogDataService
 import ac.uk.ebi.biostd.persistence.doc.db.reactive.repositories.CleanUpErrorMongoRepository
 import ac.uk.ebi.biostd.persistence.doc.db.reactive.repositories.CleanUpLogMongoRepository
 import ac.uk.ebi.biostd.persistence.doc.model.DocCleanUpError
 import ac.uk.ebi.biostd.persistence.doc.model.DocCleanUpLog
 import org.bson.types.ObjectId
+import uk.ac.ebi.biostd.persistence.common.service.CleanUpLogDataService
 import java.time.Instant
 import java.time.LocalDateTime
 

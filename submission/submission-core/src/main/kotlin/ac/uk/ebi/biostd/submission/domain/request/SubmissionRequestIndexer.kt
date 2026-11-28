@@ -1,10 +1,5 @@
 package ac.uk.ebi.biostd.submission.domain.request
 
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.INDEXED
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequest
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequestFile
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import kotlinx.coroutines.flow.collectIndexed
 import kotlinx.coroutines.flow.filterNot
 import kotlinx.coroutines.flow.map
@@ -14,6 +9,11 @@ import uk.ac.ebi.biostd.extended.model.ExtSubmission
 import uk.ac.ebi.biostd.extended.serialization.service.ExtSerializationService
 import uk.ac.ebi.biostd.extended.serialization.service.filesFlow
 import uk.ac.ebi.biostd.model.RequestStatus.FILES_VALIDATED
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.INDEXED
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequest
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequestFile
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import java.util.concurrent.atomic.AtomicInteger
 
 private val logger = KotlinLogging.logger {}

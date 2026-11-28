@@ -1,12 +1,12 @@
 package ac.uk.ebi.biostd.submission.stats.service
 
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionStat
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionStatType
-import ac.uk.ebi.biostd.persistence.common.request.PageRequest
-import ac.uk.ebi.biostd.persistence.common.service.StatsDataService
 import ac.uk.ebi.biostd.submission.stats.common.StatsFileHandler
 import kotlinx.coroutines.flow.Flow
 import uk.ac.ebi.biostd.model.UpdateResult
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionStat
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionStatType
+import uk.ac.ebi.biostd.persistence.common.request.PageRequest
+import uk.ac.ebi.biostd.persistence.common.service.StatsDataService
 import java.io.File
 
 class SubmissionStatsService(

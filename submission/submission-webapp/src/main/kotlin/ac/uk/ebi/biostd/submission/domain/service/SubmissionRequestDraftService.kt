@@ -1,11 +1,5 @@
 package ac.uk.ebi.biostd.submission.domain.service
 
-import ac.uk.ebi.biostd.persistence.common.exception.ConcurrentRequestDraftException
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequest
-import ac.uk.ebi.biostd.persistence.common.request.PageRequest
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import ac.uk.ebi.biostd.submission.exceptions.UserCanNotUpdateSubmit
 import ac.uk.ebi.biostd.submission.service.AccNoService
 import ebi.ac.uk.security.integration.components.IUserPrivilegesService
@@ -16,6 +10,12 @@ import uk.ac.ebi.biostd.integration.SerializationService
 import uk.ac.ebi.biostd.integration.SubFormat.JsonFormat.JsonPretty
 import uk.ac.ebi.biostd.model.RequestStatus.DRAFT
 import uk.ac.ebi.biostd.model.extensions.attachTo
+import uk.ac.ebi.biostd.persistence.common.exception.ConcurrentRequestDraftException
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequest
+import uk.ac.ebi.biostd.persistence.common.request.PageRequest
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import java.time.Instant
 import java.time.ZoneOffset.UTC
 

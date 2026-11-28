@@ -1,7 +1,5 @@
 package ac.uk.ebi.biostd.persistence.integration.services
 
-import ac.uk.ebi.biostd.persistence.common.service.PersistenceService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import ac.uk.ebi.biostd.persistence.exception.SequenceNotFoundException
 import ac.uk.ebi.biostd.persistence.model.DbAccessTag
 import ac.uk.ebi.biostd.persistence.model.DbSequence
@@ -10,6 +8,8 @@ import ac.uk.ebi.biostd.persistence.repositories.LockExecutor
 import ac.uk.ebi.biostd.persistence.repositories.SequenceDataRepository
 import kotlinx.coroutines.runBlocking
 import org.springframework.transaction.annotation.Transactional
+import uk.ac.ebi.biostd.persistence.common.service.PersistenceService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 
 internal open class SqlPersistenceService(
     private val sequenceRepository: SequenceDataRepository,

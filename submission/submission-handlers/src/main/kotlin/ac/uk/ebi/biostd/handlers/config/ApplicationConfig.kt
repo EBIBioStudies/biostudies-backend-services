@@ -7,8 +7,6 @@ import ac.uk.ebi.biostd.handlers.listeners.LogSubmissionListener
 import ac.uk.ebi.biostd.handlers.listeners.SecurityNotificationListener
 import ac.uk.ebi.biostd.handlers.listeners.SubmissionNotificationsListener
 import ac.uk.ebi.biostd.handlers.listeners.UrgentNotificationListener
-import ac.uk.ebi.biostd.persistence.common.service.NotificationLogDataService
-import ac.uk.ebi.biostd.persistence.common.service.NotificationsDataService
 import ac.uk.ebi.biostd.persistence.doc.db.reactive.repositories.NotificationErrorMongoRepository
 import ac.uk.ebi.biostd.persistence.doc.db.reactive.repositories.NotificationLogMongoRepository
 import ac.uk.ebi.biostd.persistence.doc.integration.MongoDbReposConfig
@@ -37,6 +35,8 @@ import org.springframework.web.reactive.function.client.ExchangeStrategies
 import org.springframework.web.reactive.function.client.WebClient
 import uk.ac.ebi.biostd.commons.http.slack.NotificationsSender
 import uk.ac.ebi.biostd.extended.serialization.service.ExtSerializationService
+import uk.ac.ebi.biostd.persistence.common.service.NotificationLogDataService
+import uk.ac.ebi.biostd.persistence.common.service.NotificationsDataService
 
 @Configuration
 @Import(NotificationPersistenceConfig::class, MongoDbReposConfig::class)

@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.submission.service
 
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionFilesPersistenceService
 import ebi.ac.uk.security.integration.components.IUserPrivilegesService
 import ebi.ac.uk.security.integration.model.api.GroupFolder
 import ebi.ac.uk.security.integration.model.api.NfsUserFolder
@@ -25,6 +24,7 @@ import uk.ac.ebi.biostd.io.sources.PreferredSource.SUBMISSION
 import uk.ac.ebi.biostd.io.sources.SourcesList
 import uk.ac.ebi.biostd.paths.FolderType
 import uk.ac.ebi.biostd.paths.SubmissionFolderResolver
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionFilesPersistenceService
 import uk.ac.ebi.biostd.test.basicExtSubmission
 import uk.ac.ebi.io.builder.FilesSourceListBuilder
 import java.nio.file.Paths

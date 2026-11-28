@@ -1,11 +1,11 @@
 package ac.uk.ebi.biostd.submission.validator.collection
 
-import ac.uk.ebi.biostd.persistence.common.exception.CollectionValidationException
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
 import org.springframework.beans.factory.BeanFactory
 import uk.ac.ebi.biostd.base.ifFalse
 import uk.ac.ebi.biostd.extended.model.ExtSubmission
 import uk.ac.ebi.biostd.extended.model.isCollection
+import uk.ac.ebi.biostd.persistence.common.exception.CollectionValidationException
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
 
 class CollectionValidationService(
     private val beanFactory: BeanFactory,

@@ -1,14 +1,5 @@
 package ac.uk.ebi.biostd.submission.config
 
-import ac.uk.ebi.biostd.persistence.common.service.CleanUpLogDataService
-import ac.uk.ebi.biostd.persistence.common.service.NotificationLogDataService
-import ac.uk.ebi.biostd.persistence.common.service.PersistenceService
-import ac.uk.ebi.biostd.persistence.common.service.StatsDataService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import ac.uk.ebi.biostd.persistence.doc.db.data.SubmissionFilesDocDataRepository
 import ac.uk.ebi.biostd.persistence.doc.db.reactive.repositories.CleanUpErrorMongoRepository
 import ac.uk.ebi.biostd.persistence.doc.db.reactive.repositories.CleanUpLogMongoRepository
@@ -78,6 +69,15 @@ import uk.ac.ebi.biostd.extended.serialization.service.FileProcessingService
 import uk.ac.ebi.biostd.fire.client.integration.web.FireClient
 import uk.ac.ebi.biostd.integration.SerializationService
 import uk.ac.ebi.biostd.paths.SubmissionFolderResolver
+import uk.ac.ebi.biostd.persistence.common.service.CleanUpLogDataService
+import uk.ac.ebi.biostd.persistence.common.service.NotificationLogDataService
+import uk.ac.ebi.biostd.persistence.common.service.PersistenceService
+import uk.ac.ebi.biostd.persistence.common.service.StatsDataService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import uk.ac.ebi.biostd.serialization.common.FilesResolver
 import java.io.File
 

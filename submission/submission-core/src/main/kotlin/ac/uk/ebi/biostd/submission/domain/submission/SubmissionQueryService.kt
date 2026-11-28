@@ -1,8 +1,8 @@
 package ac.uk.ebi.biostd.submission.domain.submission
 
-import ac.uk.ebi.biostd.persistence.common.model.BasicSubmission
-import ac.uk.ebi.biostd.persistence.common.request.SubmissionListFilter
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
+import uk.ac.ebi.biostd.persistence.common.model.BasicSubmission
+import uk.ac.ebi.biostd.persistence.common.request.SubmissionListFilter
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 
 class SubmissionQueryService(
     private val submissionPersistenceQueryService: SubmissionPersistenceQueryService,

@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.submission.web.resources
 
-import ac.uk.ebi.biostd.persistence.common.model.BasicSubmission
 import ac.uk.ebi.biostd.submission.converters.BioUser
 import ac.uk.ebi.biostd.submission.web.handlers.SubmissionsWebHandler
 import ac.uk.ebi.biostd.submission.web.model.SubmissionFilterRequest
@@ -11,6 +10,7 @@ import org.springframework.web.bind.annotation.ModelAttribute
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
 import uk.ac.ebi.biostd.api.dto.SubmissionDto
+import uk.ac.ebi.biostd.persistence.common.model.BasicSubmission
 
 @RestController
 @RequestMapping("/submissions")

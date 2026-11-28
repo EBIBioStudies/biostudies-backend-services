@@ -1,6 +1,5 @@
 package uk.ac.ebi.io.sources
 
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionFilesPersistenceService
 import uk.ac.ebi.biostd.base.ensureSuffix
 import uk.ac.ebi.biostd.extended.model.ExtAttribute
 import uk.ac.ebi.biostd.extended.model.ExtFile
@@ -14,6 +13,7 @@ import uk.ac.ebi.biostd.extended.model.typeSafeCopy
 import uk.ac.ebi.biostd.fire.client.integration.web.FireClient
 import uk.ac.ebi.biostd.io.sources.FilesSource
 import uk.ac.ebi.biostd.model.constants.FileFields
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionFilesPersistenceService
 import java.io.File
 
 internal class SubmissionFilesSource(

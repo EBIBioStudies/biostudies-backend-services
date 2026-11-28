@@ -1,7 +1,5 @@
 package ac.uk.ebi.biostd.submission.domain.submission
 
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceService
 import ac.uk.ebi.biostd.persistence.filesystem.api.FileStorageService
 import ac.uk.ebi.biostd.submission.exceptions.UserCanNotDeleteSubmission
 import ac.uk.ebi.biostd.submission.exceptions.UserCanNotDeleteSubmissions
@@ -15,6 +13,8 @@ import uk.ac.ebi.biostd.extended.model.ExtSubmission
 import uk.ac.ebi.biostd.io.FileUtils.cleanDirectory
 import uk.ac.ebi.biostd.model.SubmissionId
 import uk.ac.ebi.biostd.paths.SubmissionFolderResolver
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceService
 import uk.ac.ebi.biostd.util.collections.ifNotEmpty
 
 private val logger = KotlinLogging.logger {}

@@ -1,10 +1,5 @@
 package ac.uk.ebi.biostd.submission.domain.postprocessing
 
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.INDEXED
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequestFile
-import ac.uk.ebi.biostd.persistence.common.service.StatsDataService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
 import ac.uk.ebi.biostd.persistence.doc.db.data.SubmissionFilesDocDataRepository
 import ac.uk.ebi.biostd.persistence.filesystem.api.FileStorageService
 import ac.uk.ebi.biostd.persistence.filesystem.pagetab.PageTabService
@@ -38,6 +33,11 @@ import uk.ac.ebi.biostd.extended.model.PersistedExtFile
 import uk.ac.ebi.biostd.extended.serialization.service.ExtSerializationService
 import uk.ac.ebi.biostd.io.ext.md5
 import uk.ac.ebi.biostd.paths.SubmissionFolderResolver
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.INDEXED
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequestFile
+import uk.ac.ebi.biostd.persistence.common.service.StatsDataService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
 import uk.ac.ebi.biostd.test.basicExtSubmission
 import java.nio.file.Files
 import java.nio.file.Path

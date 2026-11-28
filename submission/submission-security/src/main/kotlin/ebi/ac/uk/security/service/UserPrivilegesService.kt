@@ -1,18 +1,18 @@
 package ebi.ac.uk.security.service
 
-import ac.uk.ebi.biostd.persistence.common.model.AccessType
-import ac.uk.ebi.biostd.persistence.common.model.AccessType.ADMIN
-import ac.uk.ebi.biostd.persistence.common.model.AccessType.ATTACH
-import ac.uk.ebi.biostd.persistence.common.model.AccessType.DELETE
-import ac.uk.ebi.biostd.persistence.common.model.AccessType.DELETE_FILES
-import ac.uk.ebi.biostd.persistence.common.model.AccessType.UPDATE
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
-import ac.uk.ebi.biostd.persistence.common.service.UserPermissionsService
 import ac.uk.ebi.biostd.persistence.repositories.AccessTagDataRepo
 import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ebi.ac.uk.security.integration.components.IUserPrivilegesService
 import ebi.ac.uk.security.integration.exception.UserNotFoundByEmailException
 import uk.ac.ebi.biostd.base.orFalse
+import uk.ac.ebi.biostd.persistence.common.model.AccessType
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.ADMIN
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.ATTACH
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.DELETE
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.DELETE_FILES
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.UPDATE
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
+import uk.ac.ebi.biostd.persistence.common.service.UserPermissionsService
 
 @SuppressWarnings("TooManyFunctions")
 internal class UserPrivilegesService(

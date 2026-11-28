@@ -1,13 +1,5 @@
 package ac.uk.ebi.biostd.submission.domain.postprocessing
 
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequestFile
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionStat
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionStatType.DIRECTORIES
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionStatType.FILES_SIZE
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionStatType.NON_DECLARED_FILES_DIRECTORIES
-import ac.uk.ebi.biostd.persistence.common.service.StatsDataService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
 import ac.uk.ebi.biostd.persistence.doc.db.data.SubmissionFilesDocDataRepository
 import ac.uk.ebi.biostd.persistence.doc.mapping.from.toDocFile
 import ac.uk.ebi.biostd.persistence.doc.model.DocSubmissionFile
@@ -37,6 +29,14 @@ import uk.ac.ebi.biostd.extended.serialization.service.filesFlow
 import uk.ac.ebi.biostd.io.FileUtils
 import uk.ac.ebi.biostd.io.ext.md5
 import uk.ac.ebi.biostd.paths.SubmissionFolderResolver
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequestFile
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionStat
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionStatType.DIRECTORIES
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionStatType.FILES_SIZE
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionStatType.NON_DECLARED_FILES_DIRECTORIES
+import uk.ac.ebi.biostd.persistence.common.service.StatsDataService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.concurrent.atomic.AtomicInteger

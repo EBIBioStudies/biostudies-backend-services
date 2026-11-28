@@ -1,10 +1,5 @@
 package uk.ac.ebi.biostd.itest.test.security
 
-import ac.uk.ebi.biostd.persistence.common.model.AccessType
-import ac.uk.ebi.biostd.persistence.common.model.AccessType.ADMIN
-import ac.uk.ebi.biostd.persistence.common.model.AccessType.DELETE
-import ac.uk.ebi.biostd.persistence.common.model.AccessType.DELETE_FILES
-import ac.uk.ebi.biostd.persistence.common.model.AccessType.READ
 import ac.uk.ebi.biostd.persistence.model.DbAccessPermission
 import ac.uk.ebi.biostd.persistence.model.DbUser
 import ac.uk.ebi.biostd.persistence.repositories.AccessPermissionRepository
@@ -36,6 +31,11 @@ import uk.ac.ebi.biostd.itest.entities.RegularUser
 import uk.ac.ebi.biostd.itest.entities.SuperUser
 import uk.ac.ebi.biostd.itest.entities.TestUser
 import uk.ac.ebi.biostd.itest.itest.getWebClient
+import uk.ac.ebi.biostd.persistence.common.model.AccessType
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.ADMIN
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.DELETE
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.DELETE_FILES
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.READ
 import uk.ac.ebi.biostd.util.collections.second
 import uk.ac.ebi.biostd.util.date.toStringDate
 import java.time.LocalDateTime

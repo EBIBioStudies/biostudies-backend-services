@@ -1,7 +1,5 @@
 package ebi.ac.uk.security.integration
 
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
-import ac.uk.ebi.biostd.persistence.common.service.UserPermissionsService
 import ac.uk.ebi.biostd.persistence.repositories.AccessTagDataRepo
 import ac.uk.ebi.biostd.persistence.repositories.TokenDataRepository
 import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
@@ -27,6 +25,8 @@ import uk.ac.ebi.biostd.client.cluster.api.ClusterClient
 import uk.ac.ebi.biostd.common.properties.SecurityProperties
 import uk.ac.ebi.biostd.commons.http.JacksonFactory
 import uk.ac.ebi.biostd.events.service.EventsPublisherService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
+import uk.ac.ebi.biostd.persistence.common.service.UserPermissionsService
 import java.nio.file.Paths
 
 @Suppress("LongParameterList")

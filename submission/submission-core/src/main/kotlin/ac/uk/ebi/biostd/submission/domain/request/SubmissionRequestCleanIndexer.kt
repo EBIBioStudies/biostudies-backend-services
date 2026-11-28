@@ -1,18 +1,5 @@
 package ac.uk.ebi.biostd.submission.domain.request
 
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.CONFLICTING
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.CONFLICTING_PAGE_TAB
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.COPIED
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.DEPRECATED
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.DEPRECATED_PAGE_TAB
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.LOADED
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.RELEASED
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.REUSED
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequest
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequestFileChanges
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.filter
 import mu.KotlinLogging
@@ -27,8 +14,21 @@ import uk.ac.ebi.biostd.extended.model.storageMode
 import uk.ac.ebi.biostd.extended.serialization.service.ExtSerializationService
 import uk.ac.ebi.biostd.extended.serialization.service.filesFlowExt
 import uk.ac.ebi.biostd.model.RequestStatus
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.CONFLICTING
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.CONFLICTING_PAGE_TAB
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.COPIED
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.DEPRECATED
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.DEPRECATED_PAGE_TAB
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.LOADED
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.RELEASED
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.REUSED
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequest
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequestFileChanges
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import java.util.concurrent.atomic.AtomicInteger
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequestFile as SubRqtFile
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequestFile as SubRqtFile
 
 private val logger = KotlinLogging.logger {}
 

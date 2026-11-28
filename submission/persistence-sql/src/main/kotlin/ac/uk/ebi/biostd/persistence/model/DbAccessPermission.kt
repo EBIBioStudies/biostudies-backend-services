@@ -1,7 +1,5 @@
 package ac.uk.ebi.biostd.persistence.model
 
-import ac.uk.ebi.biostd.persistence.common.model.AccessPermission
-import ac.uk.ebi.biostd.persistence.common.model.AccessType
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
 import jakarta.persistence.EnumType
@@ -12,6 +10,8 @@ import jakarta.persistence.Id
 import jakarta.persistence.JoinColumn
 import jakarta.persistence.ManyToOne
 import jakarta.persistence.Table
+import uk.ac.ebi.biostd.persistence.common.model.AccessPermission
+import uk.ac.ebi.biostd.persistence.common.model.AccessType
 
 @Entity
 @Table(name = "AccessPermission")

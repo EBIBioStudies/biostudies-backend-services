@@ -1,9 +1,5 @@
 package ac.uk.ebi.biostd.submission.domain.extended
 
-import ac.uk.ebi.biostd.persistence.common.request.SimpleFilter
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionFilesPersistenceService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionLinksPersistenceService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import ac.uk.ebi.biostd.persistence.doc.commons.OffsetBasedPageRequest
 import kotlinx.coroutines.flow.toList
 import org.springframework.data.domain.Page
@@ -12,6 +8,10 @@ import uk.ac.ebi.biostd.extended.model.ExtFile
 import uk.ac.ebi.biostd.extended.model.ExtLink
 import uk.ac.ebi.biostd.extended.model.ExtLinkTable
 import uk.ac.ebi.biostd.extended.model.ExtSubmission
+import uk.ac.ebi.biostd.persistence.common.request.SimpleFilter
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionFilesPersistenceService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionLinksPersistenceService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import java.time.OffsetDateTime
 
 class ExtSubmissionQueryService(

@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.security.web
 
-import ac.uk.ebi.biostd.persistence.common.model.AccessType
 import ac.uk.ebi.biostd.security.domain.service.PermissionService
 import ac.uk.ebi.biostd.security.domain.service.RevokePermissionService
 import ac.uk.ebi.biostd.submission.converters.BioUser
@@ -11,6 +10,7 @@ import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
+import uk.ac.ebi.biostd.persistence.common.model.AccessType
 
 @RestController
 @RequestMapping("/permissions")

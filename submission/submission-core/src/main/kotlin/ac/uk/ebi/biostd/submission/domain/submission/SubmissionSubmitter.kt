@@ -1,7 +1,5 @@
 package ac.uk.ebi.biostd.submission.domain.submission
 
-import ac.uk.ebi.biostd.persistence.common.request.ExtSubmitRequest
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import ac.uk.ebi.biostd.submission.domain.submitter.ExtSubmissionSubmitter
 import ac.uk.ebi.biostd.submission.exceptions.InvalidSubmissionException
 import ac.uk.ebi.biostd.submission.model.SubmitRequest
@@ -11,6 +9,8 @@ import uk.ac.ebi.biostd.extended.model.ExtSubmission
 import uk.ac.ebi.biostd.model.RequestStatus.DRAFT
 import uk.ac.ebi.biostd.model.RequestStatus.SUBMITTED
 import uk.ac.ebi.biostd.model.SubmissionId
+import uk.ac.ebi.biostd.persistence.common.request.ExtSubmitRequest
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import java.time.Instant
 
 private val logger = KotlinLogging.logger {}

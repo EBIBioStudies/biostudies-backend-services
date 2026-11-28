@@ -1,6 +1,5 @@
 package uk.ac.ebi.biostd.itest.test.submission.submit
 
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import ac.uk.ebi.biostd.persistence.model.DbTag
 import ac.uk.ebi.biostd.persistence.repositories.TagDataRepository
 import ac.uk.ebi.biostd.submission.config.FilePersistenceConfig
@@ -54,6 +53,7 @@ import uk.ac.ebi.biostd.model.extensions.isAuthor
 import uk.ac.ebi.biostd.model.extensions.isOrganization
 import uk.ac.ebi.biostd.model.extensions.releaseDate
 import uk.ac.ebi.biostd.model.extensions.title
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import uk.ac.ebi.biostd.util.collections.ifRight
 import uk.ac.ebi.biostd.util.collections.second
 import uk.ac.ebi.biostd.util.date.toStringDate

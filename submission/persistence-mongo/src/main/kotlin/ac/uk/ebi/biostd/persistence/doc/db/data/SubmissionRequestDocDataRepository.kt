@@ -1,9 +1,5 @@
 package ac.uk.ebi.biostd.persistence.doc.db.data
 
-import ac.uk.ebi.biostd.persistence.common.exception.SubmissionRequestNotFoundException
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequestFile
-import ac.uk.ebi.biostd.persistence.common.model.action
-import ac.uk.ebi.biostd.persistence.common.request.SubmissionListFilter
 import ac.uk.ebi.biostd.persistence.doc.commons.collection
 import ac.uk.ebi.biostd.persistence.doc.db.converters.shared.DocRequestFields.RQT_ACC_NO
 import ac.uk.ebi.biostd.persistence.doc.db.converters.shared.DocRequestFields.RQT_DRAFT
@@ -78,6 +74,10 @@ import uk.ac.ebi.biostd.model.RequestStatus
 import uk.ac.ebi.biostd.model.RequestStatus.Companion.ACTIVE_STATUS
 import uk.ac.ebi.biostd.model.RequestStatus.Companion.PROCESSED_STATUS
 import uk.ac.ebi.biostd.model.RequestStatus.DRAFT
+import uk.ac.ebi.biostd.persistence.common.exception.SubmissionRequestNotFoundException
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequestFile
+import uk.ac.ebi.biostd.persistence.common.model.action
+import uk.ac.ebi.biostd.persistence.common.request.SubmissionListFilter
 import java.time.Instant
 
 @Suppress("TooManyFunctions")

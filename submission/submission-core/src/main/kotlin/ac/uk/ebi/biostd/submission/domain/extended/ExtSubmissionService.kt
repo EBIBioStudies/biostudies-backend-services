@@ -1,16 +1,5 @@
 package ac.uk.ebi.biostd.submission.domain.extended
 
-import ac.uk.ebi.biostd.persistence.common.exception.CollectionNotFoundException
-import ac.uk.ebi.biostd.persistence.common.exception.ConcurrentSubException
-import ac.uk.ebi.biostd.persistence.common.model.BasicSubmission
-import ac.uk.ebi.biostd.persistence.common.model.TransferOperation
-import ac.uk.ebi.biostd.persistence.common.model.TransferOperation.EMAIL_UPDATE
-import ac.uk.ebi.biostd.persistence.common.model.TransferOperation.TRANSFER
-import ac.uk.ebi.biostd.persistence.common.request.ExtSubmitRequest
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
-import ac.uk.ebi.biostd.persistence.common.service.TransferLogDataService
 import ac.uk.ebi.biostd.persistence.exception.UserNotFoundException
 import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ac.uk.ebi.biostd.submission.domain.submitter.ExtSubmissionSubmitter
@@ -30,6 +19,17 @@ import uk.ac.ebi.biostd.extended.model.isCollection
 import uk.ac.ebi.biostd.model.SubmissionId
 import uk.ac.ebi.biostd.model.SubmissionTransferOptions
 import uk.ac.ebi.biostd.model.extensions.doi
+import uk.ac.ebi.biostd.persistence.common.exception.CollectionNotFoundException
+import uk.ac.ebi.biostd.persistence.common.exception.ConcurrentSubException
+import uk.ac.ebi.biostd.persistence.common.model.BasicSubmission
+import uk.ac.ebi.biostd.persistence.common.model.TransferOperation
+import uk.ac.ebi.biostd.persistence.common.model.TransferOperation.EMAIL_UPDATE
+import uk.ac.ebi.biostd.persistence.common.model.TransferOperation.TRANSFER
+import uk.ac.ebi.biostd.persistence.common.request.ExtSubmitRequest
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
+import uk.ac.ebi.biostd.persistence.common.service.TransferLogDataService
 import uk.ac.ebi.biostd.util.date.isBeforeOrEqual
 import java.time.OffsetDateTime
 import kotlin.time.Duration

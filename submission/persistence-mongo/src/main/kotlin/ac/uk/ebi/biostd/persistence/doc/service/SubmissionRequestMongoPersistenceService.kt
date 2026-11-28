@@ -1,12 +1,5 @@
 package ac.uk.ebi.biostd.persistence.doc.service
 
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequest
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequestFile
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequestFileChanges
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequestProcessing
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequestStatusChange
-import ac.uk.ebi.biostd.persistence.common.request.PageRequest
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import ac.uk.ebi.biostd.persistence.doc.db.data.ProcessResult
 import ac.uk.ebi.biostd.persistence.doc.db.data.ProcessResult.ERROR
 import ac.uk.ebi.biostd.persistence.doc.db.data.ProcessResult.SUCCESS
@@ -31,6 +24,13 @@ import uk.ac.ebi.biostd.model.RequestStatus.Companion.PROCESSED_STATUS
 import uk.ac.ebi.biostd.model.RequestStatus.Companion.PROCESSING_STATUS
 import uk.ac.ebi.biostd.model.RequestStatus.DRAFT
 import uk.ac.ebi.biostd.model.SubmissionId
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequest
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequestFile
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequestFileChanges
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequestProcessing
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequestStatusChange
+import uk.ac.ebi.biostd.persistence.common.request.PageRequest
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import java.io.File
 import java.time.Instant
 import java.time.ZoneOffset.UTC

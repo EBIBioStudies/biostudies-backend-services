@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.submission.service
 
-import ac.uk.ebi.biostd.persistence.common.service.PersistenceService
 import ac.uk.ebi.biostd.submission.exceptions.CollectionAccNoTemplateAlreadyExistsException
 import ac.uk.ebi.biostd.submission.exceptions.CollectionAlreadyExistingException
 import ac.uk.ebi.biostd.submission.exceptions.CollectionInvalidAccNoPatternException
@@ -20,6 +19,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.extension.ExtendWith
 import uk.ac.ebi.biostd.model.extensions.accNoTemplate
+import uk.ac.ebi.biostd.persistence.common.service.PersistenceService
 
 @ExtendWith(MockKExtension::class)
 class CollectionProcessorTest(

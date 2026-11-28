@@ -1,9 +1,5 @@
 package ac.uk.ebi.biostd.persistence.doc.service
 
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.COPIED
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.INDEXED
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.LOADED
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequestFile
 import ac.uk.ebi.biostd.persistence.doc.db.data.SubmissionRequestDocDataRepository
 import ac.uk.ebi.biostd.persistence.doc.db.data.SubmissionRequestFilesDocDataRepository
 import ac.uk.ebi.biostd.persistence.doc.integration.MongoDbReposConfig
@@ -35,6 +31,10 @@ import uk.ac.ebi.biostd.extended.model.FileSourceType.SUBMISSION
 import uk.ac.ebi.biostd.extended.model.FileSourceType.USER
 import uk.ac.ebi.biostd.extended.model.createNfsFile
 import uk.ac.ebi.biostd.extended.serialization.service.ExtSerializationService
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.COPIED
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.INDEXED
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.LOADED
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequestFile
 import uk.ac.ebi.biostd.test.clean
 import java.time.Duration.ofSeconds
 

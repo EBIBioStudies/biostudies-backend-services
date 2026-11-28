@@ -1,8 +1,5 @@
 package ac.uk.ebi.biostd.submission.domain.submitter
 
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequest
-import ac.uk.ebi.biostd.persistence.common.request.ExtSubmitRequest
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import ac.uk.ebi.biostd.submission.domain.extended.ExtSubmissionQueryService
 import ac.uk.ebi.biostd.submission.domain.request.SubmissionRequestCleanIndexer
 import ac.uk.ebi.biostd.submission.domain.request.SubmissionRequestCleaner
@@ -40,6 +37,9 @@ import uk.ac.ebi.biostd.model.RequestStatus.REQUESTED
 import uk.ac.ebi.biostd.model.RequestStatus.SUBMITTED
 import uk.ac.ebi.biostd.model.RequestStatus.VALIDATED
 import uk.ac.ebi.biostd.model.SubmissionId
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequest
+import uk.ac.ebi.biostd.persistence.common.request.ExtSubmitRequest
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import kotlin.time.Duration
 
 private val logger = KotlinLogging.logger {}

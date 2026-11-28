@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.persistence.doc.service
 
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionLinksPersistenceService
 import ac.uk.ebi.biostd.persistence.doc.db.data.LinkListDocLinkDocDataRepository
 import ac.uk.ebi.biostd.persistence.doc.mapping.to.toExtLink
 import kotlinx.coroutines.flow.Flow
@@ -9,6 +8,7 @@ import org.springframework.data.domain.Page
 import org.springframework.data.domain.Pageable
 import uk.ac.ebi.biostd.extended.model.ExtLink
 import uk.ac.ebi.biostd.extended.model.ExtSubmission
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionLinksPersistenceService
 
 class SubmissionMongoLinksPersistenceService(
     private val linkListDocLinkDocDataRepository: LinkListDocLinkDocDataRepository,

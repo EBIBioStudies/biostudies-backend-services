@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.submission.validator.filelist
 
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import ac.uk.ebi.biostd.submission.service.FileSourcesRequest
 import ac.uk.ebi.biostd.submission.service.FileSourcesService
 import ebi.ac.uk.security.integration.model.api.SecurityUser
@@ -28,6 +27,7 @@ import uk.ac.ebi.biostd.exception.InvalidFileListException
 import uk.ac.ebi.biostd.extended.model.ExtSubmission
 import uk.ac.ebi.biostd.io.sources.FilesSource
 import uk.ac.ebi.biostd.io.sources.SourcesList
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import uk.ac.ebi.biostd.test.createFile
 
 @ExtendWith(MockKExtension::class, TemporaryFolderExtension::class)

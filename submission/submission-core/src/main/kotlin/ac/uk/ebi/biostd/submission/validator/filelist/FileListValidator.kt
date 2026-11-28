@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.submission.validator.filelist
 
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import ac.uk.ebi.biostd.submission.service.FileSourcesRequest
 import ac.uk.ebi.biostd.submission.service.FileSourcesService
 import ebi.ac.uk.security.integration.model.api.SecurityUser
@@ -11,6 +10,7 @@ import uk.ac.ebi.biostd.integration.SerializationService
 import uk.ac.ebi.biostd.integration.SubFormat
 import uk.ac.ebi.biostd.io.sources.FileSourcesList
 import uk.ac.ebi.biostd.paths.FolderType
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import uk.ac.ebi.biostd.service.PageTabFileReader.getFileListFile
 import java.io.InputStream
 

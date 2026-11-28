@@ -1,9 +1,5 @@
 package ac.uk.ebi.biostd.persistence.integration.config
 
-import ac.uk.ebi.biostd.persistence.common.service.PersistenceService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
-import ac.uk.ebi.biostd.persistence.common.service.TransferLogDataService
-import ac.uk.ebi.biostd.persistence.common.service.UserPermissionsService
 import ac.uk.ebi.biostd.persistence.integration.services.SqlPersistenceService
 import ac.uk.ebi.biostd.persistence.integration.services.TransferLogSqlDataService
 import ac.uk.ebi.biostd.persistence.integration.services.UserSqlPermissionsService
@@ -17,6 +13,10 @@ import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.Import
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate
+import uk.ac.ebi.biostd.persistence.common.service.PersistenceService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
+import uk.ac.ebi.biostd.persistence.common.service.TransferLogDataService
+import uk.ac.ebi.biostd.persistence.common.service.UserPermissionsService
 
 @Configuration
 @Import(JpaRepositoryConfig::class)

@@ -1,9 +1,6 @@
 package ac.uk.ebi.biostd.submission.web.handlers
 
 import ac.uk.ebi.biostd.files.service.FileServiceFactory
-import ac.uk.ebi.biostd.persistence.common.exception.ConcurrentSubException
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequest
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
 import ac.uk.ebi.biostd.submission.domain.extended.ExtSubmissionQueryService
 import ac.uk.ebi.biostd.submission.domain.service.SubmissionRequestDraftService
 import ac.uk.ebi.biostd.submission.domain.submission.SubmissionService
@@ -29,6 +26,9 @@ import uk.ac.ebi.biostd.model.extensions.attachTo
 import uk.ac.ebi.biostd.model.extensions.rootPath
 import uk.ac.ebi.biostd.model.extensions.withAttributes
 import uk.ac.ebi.biostd.paths.FolderType
+import uk.ac.ebi.biostd.persistence.common.exception.ConcurrentSubException
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequest
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
 
 private const val DIRECT_UPLOAD_PATH = "direct-uploads"
 

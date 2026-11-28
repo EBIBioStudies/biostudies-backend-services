@@ -1,7 +1,5 @@
 package ac.uk.ebi.biostd.persistence.model
 
-import ac.uk.ebi.biostd.persistence.common.model.TransferLog
-import ac.uk.ebi.biostd.persistence.common.model.TransferOperation
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
 import jakarta.persistence.EnumType
@@ -10,6 +8,8 @@ import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
 import jakarta.persistence.Table
+import uk.ac.ebi.biostd.persistence.common.model.TransferLog
+import uk.ac.ebi.biostd.persistence.common.model.TransferOperation
 import java.time.Instant
 
 @Entity

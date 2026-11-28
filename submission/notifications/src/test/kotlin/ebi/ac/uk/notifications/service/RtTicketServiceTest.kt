@@ -1,7 +1,5 @@
 package ebi.ac.uk.notifications.service
 
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRT
-import ac.uk.ebi.biostd.persistence.common.service.NotificationsDataService
 import ebi.ac.uk.notifications.api.RtClient
 import io.mockk.every
 import io.mockk.impl.annotations.MockK
@@ -11,6 +9,8 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import uk.ac.ebi.biostd.common.properties.NotificationProperties
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRT
+import uk.ac.ebi.biostd.persistence.common.service.NotificationsDataService
 
 @ExtendWith(MockKExtension::class)
 class RtTicketServiceTest(

@@ -1,8 +1,5 @@
 package ac.uk.ebi.biostd.security.domain.service
 
-import ac.uk.ebi.biostd.persistence.common.exception.SubmissionNotFoundException
-import ac.uk.ebi.biostd.persistence.common.model.AccessType.READ
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
 import ac.uk.ebi.biostd.persistence.model.DbAccessPermission
 import ac.uk.ebi.biostd.persistence.model.DbAccessTag
 import ac.uk.ebi.biostd.persistence.model.DbUser
@@ -27,6 +24,9 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.extension.ExtendWith
+import uk.ac.ebi.biostd.persistence.common.exception.SubmissionNotFoundException
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.READ
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
 
 @ExtendWith(MockKExtension::class)
 class PermissionServiceTest(

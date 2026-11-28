@@ -1,8 +1,5 @@
 package uk.ac.ebi.biostd.itest.test.security
 
-import ac.uk.ebi.biostd.persistence.common.model.AccessType.ADMIN
-import ac.uk.ebi.biostd.persistence.common.model.AccessType.ATTACH
-import ac.uk.ebi.biostd.persistence.common.model.AccessType.UPDATE
 import ac.uk.ebi.biostd.submission.config.FilePersistenceConfig
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
@@ -30,6 +27,9 @@ import uk.ac.ebi.biostd.itest.entities.ExistingUser
 import uk.ac.ebi.biostd.itest.entities.SuperUser
 import uk.ac.ebi.biostd.itest.entities.TestUser
 import uk.ac.ebi.biostd.itest.itest.getWebClient
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.ADMIN
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.ATTACH
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.UPDATE
 import uk.ac.ebi.biostd.util.date.toStringDate
 import java.time.OffsetDateTime
 

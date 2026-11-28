@@ -1,11 +1,11 @@
 package ac.uk.ebi.biostd.persistence.integration.config
 
-import ac.uk.ebi.biostd.persistence.common.service.NotificationsDataService
 import ac.uk.ebi.biostd.persistence.integration.services.NotificationsSqlDataService
 import ac.uk.ebi.biostd.persistence.repositories.SubmissionRtRepository
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.Import
+import uk.ac.ebi.biostd.persistence.common.service.NotificationsDataService
 
 @Configuration
 @Import(JpaRepositoryConfig::class)

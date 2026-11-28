@@ -1,7 +1,5 @@
 package ac.uk.ebi.biostd.persistence.repositories
 
-import ac.uk.ebi.biostd.persistence.common.model.AccessType
-import ac.uk.ebi.biostd.persistence.common.model.TransferOperation
 import ac.uk.ebi.biostd.persistence.model.DbAccessPermission
 import ac.uk.ebi.biostd.persistence.model.DbAccessTag
 import ac.uk.ebi.biostd.persistence.model.DbSecurityToken
@@ -18,6 +16,8 @@ import org.springframework.data.jpa.repository.EntityGraph.EntityGraphType.LOAD
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.Lock
 import org.springframework.data.jpa.repository.Query
+import uk.ac.ebi.biostd.persistence.common.model.AccessType
+import uk.ac.ebi.biostd.persistence.common.model.TransferOperation
 import java.time.LocalDateTime
 
 interface AccessTagDataRepo : JpaRepository<DbAccessTag, Long> {

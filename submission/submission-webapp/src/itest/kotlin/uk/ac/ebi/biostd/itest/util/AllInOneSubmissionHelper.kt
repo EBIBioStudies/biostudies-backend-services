@@ -1,6 +1,5 @@
 package uk.ac.ebi.biostd.itest.util
 
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import org.assertj.core.api.Assertions.assertThat
 import uk.ac.ebi.biostd.base.Either
 import uk.ac.ebi.biostd.extended.mapping.to.ToSubmissionMapper
@@ -18,6 +17,7 @@ import uk.ac.ebi.biostd.itest.factory.expectedAllInOneJsonFileList
 import uk.ac.ebi.biostd.itest.factory.expectedAllInOneJsonInnerFileList
 import uk.ac.ebi.biostd.itest.factory.expectedAllInOneTsvFileList
 import uk.ac.ebi.biostd.itest.factory.expectedAllInOneTsvInnerFileList
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import uk.ac.ebi.biostd.util.collections.second
 import java.io.File
 import java.nio.file.Paths

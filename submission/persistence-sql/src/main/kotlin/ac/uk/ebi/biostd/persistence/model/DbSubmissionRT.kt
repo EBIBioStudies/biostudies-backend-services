@@ -1,12 +1,12 @@
 package ac.uk.ebi.biostd.persistence.model
 
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRT
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
 import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
 import jakarta.persistence.Table
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRT
 import java.time.Instant
 
 @Entity

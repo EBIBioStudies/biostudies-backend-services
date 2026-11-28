@@ -3,7 +3,6 @@ package ac.uk.ebi.biostd.common.config
 import ac.uk.ebi.biostd.admin.operations.OperationsScheduler
 import ac.uk.ebi.biostd.admin.operations.OperationsService
 import ac.uk.ebi.biostd.migration.service.MigrationService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import ac.uk.ebi.biostd.stats.web.TempFileGenerator
 import ac.uk.ebi.biostd.submission.domain.cleanup.ExtUserSpaceCleanUpService
 import ac.uk.ebi.biostd.submission.pmc.PmcLinksProcessor
@@ -12,6 +11,7 @@ import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.scheduling.annotation.EnableScheduling
 import uk.ac.ebi.biostd.common.properties.ApplicationProperties
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 
 @Configuration
 @EnableScheduling

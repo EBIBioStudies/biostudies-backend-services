@@ -1,6 +1,5 @@
 package uk.ac.ebi.biostd.itest.common
 
-import ac.uk.ebi.biostd.persistence.common.model.AccessType
 import ac.uk.ebi.biostd.persistence.model.DbAccessPermission
 import ac.uk.ebi.biostd.persistence.model.DbAccessTag
 import ac.uk.ebi.biostd.persistence.model.DbSequence
@@ -15,6 +14,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import uk.ac.ebi.biostd.io.FileUtils
 import uk.ac.ebi.biostd.itest.entities.TestUser
+import uk.ac.ebi.biostd.persistence.common.model.AccessType
 
 class SecurityTestService(
     private val securityService: SecurityService,

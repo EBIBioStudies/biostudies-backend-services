@@ -1,9 +1,5 @@
 package uk.ac.ebi.biostd.itest.test.submission.submit
 
-import ac.uk.ebi.biostd.persistence.common.model.action
-import ac.uk.ebi.biostd.persistence.common.request.ExtSubmitRequest
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import ac.uk.ebi.biostd.submission.config.FilePersistenceConfig
 import ac.uk.ebi.biostd.submission.domain.submitter.ExtSubmissionSubmitter
 import kotlinx.coroutines.runBlocking
@@ -51,6 +47,10 @@ import uk.ac.ebi.biostd.model.RequestStatus.REQUESTED
 import uk.ac.ebi.biostd.model.RequestStatus.VALIDATED
 import uk.ac.ebi.biostd.model.extensions.releaseDate
 import uk.ac.ebi.biostd.model.extensions.title
+import uk.ac.ebi.biostd.persistence.common.model.action
+import uk.ac.ebi.biostd.persistence.common.request.ExtSubmitRequest
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import uk.ac.ebi.biostd.util.date.toStringDate
 import java.time.OffsetDateTime
 import kotlin.time.Duration.Companion.milliseconds

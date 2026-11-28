@@ -1,7 +1,5 @@
 package ac.uk.ebi.biostd.submission.domain.cleanup
 
-import ac.uk.ebi.biostd.persistence.common.service.CleanUpLogDataService
-import ac.uk.ebi.biostd.persistence.common.service.NotificationLogDataService
 import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ac.uk.ebi.biostd.submission.domain.cleanup.LocalUserSpaceCleanUpService.Companion.FINAL_WARNING_SUBJECT
 import ac.uk.ebi.biostd.submission.domain.cleanup.LocalUserSpaceCleanUpService.Companion.FINAL_WARNING_TEMPLATE
@@ -34,6 +32,8 @@ import uk.ac.ebi.biostd.client.cluster.model.JobSpec
 import uk.ac.ebi.biostd.common.properties.CleanUpProperties
 import uk.ac.ebi.biostd.events.service.EventsPublisherService
 import uk.ac.ebi.biostd.extended.events.CleanUpNotification
+import uk.ac.ebi.biostd.persistence.common.service.CleanUpLogDataService
+import uk.ac.ebi.biostd.persistence.common.service.NotificationLogDataService
 import java.nio.file.Files
 import java.nio.file.Path
 import java.time.LocalDate

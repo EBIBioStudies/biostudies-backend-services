@@ -1,8 +1,5 @@
 package ac.uk.ebi.biostd.persistence.doc.db.data
 
-import ac.uk.ebi.biostd.persistence.common.request.SimpleFilter
-import ac.uk.ebi.biostd.persistence.common.request.SubmissionFilter
-import ac.uk.ebi.biostd.persistence.common.request.SubmissionListFilter
 import ac.uk.ebi.biostd.persistence.doc.commons.ExtendedUpdate
 import ac.uk.ebi.biostd.persistence.doc.db.converters.shared.DocSubmissionFields.SUB_ACC_NO
 import ac.uk.ebi.biostd.persistence.doc.db.converters.shared.DocSubmissionFields.SUB_COLLECTIONS
@@ -52,6 +49,9 @@ import org.springframework.data.mongodb.core.query.Query
 import org.springframework.data.mongodb.core.query.Update.update
 import org.springframework.data.mongodb.core.updateFirst
 import org.springframework.data.mongodb.core.updateMulti
+import uk.ac.ebi.biostd.persistence.common.request.SimpleFilter
+import uk.ac.ebi.biostd.persistence.common.request.SubmissionFilter
+import uk.ac.ebi.biostd.persistence.common.request.SubmissionListFilter
 
 @Suppress("SpreadOperator", "TooManyFunctions")
 class SubmissionDocDataRepository(

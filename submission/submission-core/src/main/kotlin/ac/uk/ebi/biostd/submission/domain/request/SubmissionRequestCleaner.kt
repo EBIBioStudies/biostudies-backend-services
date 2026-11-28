@@ -1,15 +1,5 @@
 package ac.uk.ebi.biostd.submission.domain.request
 
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.CONFLICTING
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.CONFLICTING_PAGE_TAB
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.DEPRECATED
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus.DEPRECATED_PAGE_TAB
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequest
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequestFile
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
-import ac.uk.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import ac.uk.ebi.biostd.persistence.filesystem.api.FileStorageService
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.onEach
@@ -21,6 +11,16 @@ import uk.ac.ebi.biostd.model.RequestStatus.CLEANED
 import uk.ac.ebi.biostd.model.RequestStatus.PERSISTED
 import uk.ac.ebi.biostd.model.RequestStatus.PROCESSED
 import uk.ac.ebi.biostd.model.RequestStatus.VALIDATED
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.CONFLICTING
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.CONFLICTING_PAGE_TAB
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.DEPRECATED
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus.DEPRECATED_PAGE_TAB
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequest
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequestFile
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 
 private val logger = KotlinLogging.logger {}
 

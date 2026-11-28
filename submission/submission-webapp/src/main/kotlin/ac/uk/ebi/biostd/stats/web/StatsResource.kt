@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.stats.web
 
-import ac.uk.ebi.biostd.persistence.common.request.PageRequest
 import ac.uk.ebi.biostd.submission.stats.service.SubmissionStatsService
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -19,6 +18,7 @@ import org.springframework.web.multipart.MultipartFile
 import uk.ac.ebi.biostd.model.SubmissionStat
 import uk.ac.ebi.biostd.model.UpdateResult
 import uk.ac.ebi.biostd.model.constants.MULTIPART_FORM_DATA
+import uk.ac.ebi.biostd.persistence.common.request.PageRequest
 
 @RestController
 @RequestMapping("/stats")

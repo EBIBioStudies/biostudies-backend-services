@@ -1,7 +1,5 @@
 package ac.uk.ebi.biostd.persistence.doc.service
 
-import ac.uk.ebi.biostd.persistence.common.exception.CollectionNotFoundException
-import ac.uk.ebi.biostd.persistence.common.exception.CollectionWithoutPatternException
 import ac.uk.ebi.biostd.persistence.doc.db.data.SubmissionDocDataRepository
 import ac.uk.ebi.biostd.persistence.doc.integration.MongoDbQueryConfig
 import ac.uk.ebi.biostd.persistence.doc.model.DocAttribute
@@ -33,6 +31,8 @@ import uk.ac.ebi.biostd.db.MINIMUM_RUNNING_TIME
 import uk.ac.ebi.biostd.db.MONGO_VERSION
 import uk.ac.ebi.biostd.model.constants.SubFields.ACC_NO_TEMPLATE
 import uk.ac.ebi.biostd.model.constants.SubFields.COLLECTION_VALIDATOR
+import uk.ac.ebi.biostd.persistence.common.exception.CollectionNotFoundException
+import uk.ac.ebi.biostd.persistence.common.exception.CollectionWithoutPatternException
 import java.nio.file.Files
 import java.time.Duration.ofSeconds
 import java.time.ZoneOffset.UTC

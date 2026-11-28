@@ -1,10 +1,10 @@
 package ac.uk.ebi.biostd.persistence.integration.services
 
-import ac.uk.ebi.biostd.persistence.common.model.TransferLog
-import ac.uk.ebi.biostd.persistence.common.model.TransferOperation
-import ac.uk.ebi.biostd.persistence.common.service.TransferLogDataService
 import ac.uk.ebi.biostd.persistence.model.DbTransferLog
 import ac.uk.ebi.biostd.persistence.repositories.TransferLogDataRepository
+import uk.ac.ebi.biostd.persistence.common.model.TransferLog
+import uk.ac.ebi.biostd.persistence.common.model.TransferOperation
+import uk.ac.ebi.biostd.persistence.common.service.TransferLogDataService
 import java.time.Instant
 
 internal class TransferLogSqlDataService(

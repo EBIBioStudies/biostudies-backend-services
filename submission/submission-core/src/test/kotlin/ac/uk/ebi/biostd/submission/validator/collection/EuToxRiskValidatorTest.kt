@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.submission.validator.collection
 
-import ac.uk.ebi.biostd.persistence.common.exception.CollectionValidationException
 import io.github.glytching.junit.extension.folder.TemporaryFolder
 import io.github.glytching.junit.extension.folder.TemporaryFolderExtension
 import io.mockk.called
@@ -28,6 +27,7 @@ import uk.ac.ebi.biostd.extended.model.ExtAttribute
 import uk.ac.ebi.biostd.extended.model.ExtSection
 import uk.ac.ebi.biostd.extended.model.createNfsFile
 import uk.ac.ebi.biostd.fire.client.integration.web.FireClient
+import uk.ac.ebi.biostd.persistence.common.exception.CollectionValidationException
 import uk.ac.ebi.biostd.test.basicExtSubmission
 import java.util.function.Consumer
 
