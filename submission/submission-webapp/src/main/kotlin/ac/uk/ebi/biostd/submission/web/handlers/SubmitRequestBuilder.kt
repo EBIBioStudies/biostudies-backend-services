@@ -6,13 +6,13 @@ import ac.uk.ebi.biostd.submission.model.DraftSubmitWebRequest
 import ac.uk.ebi.biostd.submission.model.FileSubmitWebRequest
 import ac.uk.ebi.biostd.submission.model.SubmissionConfig
 import ac.uk.ebi.biostd.submission.model.SubmissionFilesConfig
-import ebi.ac.uk.security.integration.model.api.SecurityUser
 import uk.ac.ebi.biostd.api.OnBehalfParameters
 import uk.ac.ebi.biostd.api.SubmitParameters
 import uk.ac.ebi.biostd.base.orFalse
 import uk.ac.ebi.biostd.common.properties.SubmissionTaskProperties
 import uk.ac.ebi.biostd.extended.model.ExtAttributeDetail
 import uk.ac.ebi.biostd.integration.SubFormat
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 import java.io.File
 
 class SubmitRequestBuilder(

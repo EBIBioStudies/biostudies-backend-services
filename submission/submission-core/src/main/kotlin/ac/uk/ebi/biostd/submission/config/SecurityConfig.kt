@@ -1,11 +1,5 @@
 package ac.uk.ebi.biostd.submission.config
 
-import ebi.ac.uk.security.integration.SecurityModuleConfig
-import ebi.ac.uk.security.integration.components.IGroupService
-import ebi.ac.uk.security.integration.components.ISecurityService
-import ebi.ac.uk.security.integration.components.IUserPrivilegesService
-import ebi.ac.uk.security.integration.components.SecurityFilter
-import ebi.ac.uk.security.integration.components.SecurityQueryService
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.Import
@@ -18,6 +12,12 @@ import uk.ac.ebi.biostd.persistence.repositories.AccessTagDataRepo
 import uk.ac.ebi.biostd.persistence.repositories.TokenDataRepository
 import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
 import uk.ac.ebi.biostd.persistence.repositories.UserGroupDataRepository
+import uk.ac.ebi.biostd.security.integration.SecurityModuleConfig
+import uk.ac.ebi.biostd.security.integration.components.IGroupService
+import uk.ac.ebi.biostd.security.integration.components.ISecurityService
+import uk.ac.ebi.biostd.security.integration.components.IUserPrivilegesService
+import uk.ac.ebi.biostd.security.integration.components.SecurityFilter
+import uk.ac.ebi.biostd.security.integration.components.SecurityQueryService
 
 @Configuration
 @Import(value = [FilePersistenceConfig::class, JmsPublishingConfig::class])

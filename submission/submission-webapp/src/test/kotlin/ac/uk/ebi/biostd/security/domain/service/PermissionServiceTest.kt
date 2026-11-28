@@ -2,7 +2,6 @@ package ac.uk.ebi.biostd.security.domain.service
 
 import ac.uk.ebi.biostd.security.domain.exception.GrantPermissionException
 import ac.uk.ebi.biostd.security.domain.exception.PermissionsUserDoesNotExistsException
-import ebi.ac.uk.security.integration.components.IUserPrivilegesService
 import io.mockk.clearAllMocks
 import io.mockk.coEvery
 import io.mockk.every
@@ -27,6 +26,7 @@ import uk.ac.ebi.biostd.persistence.model.DbUser
 import uk.ac.ebi.biostd.persistence.repositories.AccessPermissionRepository
 import uk.ac.ebi.biostd.persistence.repositories.AccessTagDataRepo
 import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
+import uk.ac.ebi.biostd.security.integration.components.IUserPrivilegesService
 
 @ExtendWith(MockKExtension::class)
 class PermissionServiceTest(

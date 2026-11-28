@@ -43,8 +43,6 @@ import ac.uk.ebi.biostd.submission.validator.collection.CollectionValidationServ
 import ac.uk.ebi.biostd.submission.validator.collection.CollectionValidator
 import ac.uk.ebi.biostd.submission.validator.collection.EuToxRiskValidator
 import ac.uk.ebi.biostd.submission.validator.filelist.FileListValidator
-import ebi.ac.uk.security.integration.components.IUserPrivilegesService
-import ebi.ac.uk.security.integration.components.SecurityQueryService
 import org.springframework.beans.factory.BeanFactory
 import org.springframework.beans.factory.annotation.Qualifier
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
@@ -78,6 +76,8 @@ import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceS
 import uk.ac.ebi.biostd.persistence.filesystem.api.FileStorageService
 import uk.ac.ebi.biostd.persistence.filesystem.pagetab.PageTabService
 import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
+import uk.ac.ebi.biostd.security.integration.components.IUserPrivilegesService
+import uk.ac.ebi.biostd.security.integration.components.SecurityQueryService
 import uk.ac.ebi.biostd.serialization.common.FilesResolver
 import java.io.File
 

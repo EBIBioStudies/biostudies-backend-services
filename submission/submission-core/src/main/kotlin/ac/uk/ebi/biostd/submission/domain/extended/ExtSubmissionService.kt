@@ -3,10 +3,6 @@ package ac.uk.ebi.biostd.submission.domain.extended
 import ac.uk.ebi.biostd.submission.domain.submitter.ExtSubmissionSubmitter
 import ac.uk.ebi.biostd.submission.exceptions.InvalidMigrationTargetException
 import ac.uk.ebi.biostd.submission.service.DoiService
-import ebi.ac.uk.security.integration.components.IUserPrivilegesService
-import ebi.ac.uk.security.integration.components.SecurityQueryService
-import ebi.ac.uk.security.integration.exception.UnauthorizedOperation
-import ebi.ac.uk.security.integration.exception.UserAlreadyRegisteredException
 import kotlinx.coroutines.flow.toList
 import mu.KotlinLogging
 import uk.ac.ebi.biostd.events.service.EventsPublisherService
@@ -30,6 +26,10 @@ import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceS
 import uk.ac.ebi.biostd.persistence.common.service.TransferLogDataService
 import uk.ac.ebi.biostd.persistence.exception.UserNotFoundException
 import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
+import uk.ac.ebi.biostd.security.integration.components.IUserPrivilegesService
+import uk.ac.ebi.biostd.security.integration.components.SecurityQueryService
+import uk.ac.ebi.biostd.security.integration.exception.UnauthorizedOperation
+import uk.ac.ebi.biostd.security.integration.exception.UserAlreadyRegisteredException
 import uk.ac.ebi.biostd.util.date.isBeforeOrEqual
 import java.time.OffsetDateTime
 import kotlin.time.Duration

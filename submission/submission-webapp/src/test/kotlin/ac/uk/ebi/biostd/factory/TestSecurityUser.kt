@@ -1,7 +1,7 @@
 package ac.uk.ebi.biostd.factory
 
-import ebi.ac.uk.security.integration.model.api.SecurityUser
 import io.mockk.mockk
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 import java.time.LocalDateTime
 
 interface TestSecurityUser {

@@ -1,7 +1,5 @@
 package uk.ac.ebi.biostd.itest.common
 
-import ebi.ac.uk.security.integration.components.SecurityQueryService
-import ebi.ac.uk.security.service.SecurityService
 import org.springframework.amqp.core.Binding
 import org.springframework.amqp.core.BindingBuilder
 import org.springframework.amqp.core.Queue
@@ -14,6 +12,8 @@ import uk.ac.ebi.biostd.persistence.repositories.AccessPermissionRepository
 import uk.ac.ebi.biostd.persistence.repositories.AccessTagDataRepo
 import uk.ac.ebi.biostd.persistence.repositories.SequenceDataRepository
 import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
+import uk.ac.ebi.biostd.security.integration.components.SecurityQueryService
+import uk.ac.ebi.biostd.security.service.SecurityService
 
 @Configuration
 class TestConfig {

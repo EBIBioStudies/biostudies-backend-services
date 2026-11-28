@@ -2,9 +2,9 @@ package ac.uk.ebi.biostd.submission.web.handlers
 
 import ac.uk.ebi.biostd.submission.domain.submission.SubmissionQueryService
 import ac.uk.ebi.biostd.submission.domain.submission.SubmissionService
-import ebi.ac.uk.security.integration.model.api.SecurityUser
 import uk.ac.ebi.biostd.persistence.common.model.BasicSubmission
 import uk.ac.ebi.biostd.persistence.common.request.SubmissionListFilter
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 
 class SubmissionsWebHandler(
     private val submissionService: SubmissionService,

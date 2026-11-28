@@ -1,8 +1,5 @@
 package uk.ac.ebi.biostd.itest.common
 
-import ebi.ac.uk.security.integration.components.SecurityQueryService
-import ebi.ac.uk.security.integration.model.api.SecurityUser
-import ebi.ac.uk.security.service.SecurityService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import uk.ac.ebi.biostd.io.FileUtils
@@ -15,6 +12,9 @@ import uk.ac.ebi.biostd.persistence.repositories.AccessPermissionRepository
 import uk.ac.ebi.biostd.persistence.repositories.AccessTagDataRepo
 import uk.ac.ebi.biostd.persistence.repositories.SequenceDataRepository
 import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
+import uk.ac.ebi.biostd.security.integration.components.SecurityQueryService
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
+import uk.ac.ebi.biostd.security.service.SecurityService
 
 class SecurityTestService(
     private val securityService: SecurityService,

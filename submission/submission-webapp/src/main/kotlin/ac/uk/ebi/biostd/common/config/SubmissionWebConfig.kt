@@ -30,8 +30,6 @@ import ac.uk.ebi.biostd.submission.web.handlers.SubmitWebHandler
 import ac.uk.ebi.biostd.submission.web.resources.ext.mapping.ExtendedFilePageMapper
 import ac.uk.ebi.biostd.submission.web.resources.ext.mapping.ExtendedLinkPageMapper
 import ac.uk.ebi.biostd.submission.web.resources.ext.mapping.ExtendedSubmissionPageMapper
-import ebi.ac.uk.security.integration.components.IUserPrivilegesService
-import ebi.ac.uk.security.integration.components.SecurityQueryService
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import uk.ac.ebi.biostd.common.properties.ApplicationProperties
@@ -43,6 +41,8 @@ import uk.ac.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
+import uk.ac.ebi.biostd.security.integration.components.IUserPrivilegesService
+import uk.ac.ebi.biostd.security.integration.components.SecurityQueryService
 import java.net.URI
 
 @Suppress("LongParameterList")

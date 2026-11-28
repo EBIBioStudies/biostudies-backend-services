@@ -1,9 +1,9 @@
 package ac.uk.ebi.biostd.submission.domain.helpers
 
-import ebi.ac.uk.security.integration.components.SecurityQueryService
-import ebi.ac.uk.security.integration.model.api.SecurityUser
 import uk.ac.ebi.biostd.api.OnBehalfParameters
 import uk.ac.ebi.biostd.base.orFalse
+import uk.ac.ebi.biostd.security.integration.components.SecurityQueryService
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 
 class OnBehalfUtils(
     private val securityQueryService: SecurityQueryService,

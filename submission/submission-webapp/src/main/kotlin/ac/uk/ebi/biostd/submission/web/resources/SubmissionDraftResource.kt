@@ -7,7 +7,6 @@ import ac.uk.ebi.biostd.submission.web.handlers.SubmitBuilderRequest
 import ac.uk.ebi.biostd.submission.web.handlers.SubmitRequestBuilder
 import ac.uk.ebi.biostd.submission.web.handlers.SubmitWebHandler
 import com.fasterxml.jackson.annotation.JsonRawValue
-import ebi.ac.uk.security.integration.model.api.SecurityUser
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import org.springframework.http.MediaType.APPLICATION_JSON_VALUE
@@ -28,6 +27,7 @@ import uk.ac.ebi.biostd.api.SubmitParameters
 import uk.ac.ebi.biostd.model.SubmissionId
 import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequest
 import uk.ac.ebi.biostd.persistence.common.request.PageRequest
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 import java.time.OffsetDateTime
 
 @RestController

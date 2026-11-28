@@ -5,9 +5,6 @@ import ac.uk.ebi.biostd.submission.domain.cleanup.LocalUserSpaceCleanUpService.C
 import ac.uk.ebi.biostd.submission.domain.cleanup.LocalUserSpaceCleanUpService.Companion.NOTIFICATION_ERROR
 import ac.uk.ebi.biostd.submission.domain.cleanup.LocalUserSpaceCleanUpService.Companion.WARNING_SUBJECT
 import ac.uk.ebi.biostd.submission.domain.cleanup.LocalUserSpaceCleanUpService.Companion.WARNING_TEMPLATE
-import ebi.ac.uk.security.integration.components.SecurityQueryService
-import ebi.ac.uk.security.integration.model.api.NfsUserFolder
-import ebi.ac.uk.security.integration.model.api.SecurityUser
 import io.mockk.clearAllMocks
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -34,6 +31,9 @@ import uk.ac.ebi.biostd.extended.events.CleanUpNotification
 import uk.ac.ebi.biostd.persistence.common.service.CleanUpLogDataService
 import uk.ac.ebi.biostd.persistence.common.service.NotificationLogDataService
 import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
+import uk.ac.ebi.biostd.security.integration.components.SecurityQueryService
+import uk.ac.ebi.biostd.security.integration.model.api.NfsUserFolder
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 import java.nio.file.Files
 import java.nio.file.Path
 import java.time.LocalDate

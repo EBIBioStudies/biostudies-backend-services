@@ -3,7 +3,6 @@ package ac.uk.ebi.biostd.submission.web.resources.ext
 import ac.uk.ebi.biostd.submission.converters.BioUser
 import ac.uk.ebi.biostd.submission.domain.extended.ExtSubmissionQueryService
 import ac.uk.ebi.biostd.submission.domain.extended.ExtSubmissionService
-import ebi.ac.uk.security.integration.model.api.SecurityUser
 import org.springframework.security.access.prepost.PreAuthorize
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
@@ -17,6 +16,7 @@ import uk.ac.ebi.biostd.extended.model.ExtSubmission
 import uk.ac.ebi.biostd.extended.model.StorageMode
 import uk.ac.ebi.biostd.model.SubmissionId
 import uk.ac.ebi.biostd.model.SubmissionTransferOptions
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 
 @RestController
 @RequestMapping("/submissions/extended")

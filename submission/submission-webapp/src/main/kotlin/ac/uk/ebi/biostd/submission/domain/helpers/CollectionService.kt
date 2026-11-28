@@ -1,12 +1,12 @@
 package ac.uk.ebi.biostd.submission.domain.helpers
 
-import ebi.ac.uk.security.integration.components.IUserPrivilegesService
-import ebi.ac.uk.security.integration.model.api.SecurityUser
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.toList
 import uk.ac.ebi.biostd.model.Collection
 import uk.ac.ebi.biostd.persistence.common.model.AccessType
 import uk.ac.ebi.biostd.persistence.common.service.CollectionDataService
+import uk.ac.ebi.biostd.security.integration.components.IUserPrivilegesService
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 
 class CollectionService(
     private val collectionSqlDataService: CollectionDataService,

@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.submission.converters
 
-import ebi.ac.uk.security.integration.model.api.SecurityUser
 import org.springframework.core.MethodParameter
 import org.springframework.security.core.annotation.AuthenticationPrincipal
 import org.springframework.security.web.method.annotation.AuthenticationPrincipalArgumentResolver
@@ -8,6 +7,7 @@ import org.springframework.web.bind.support.WebDataBinderFactory
 import org.springframework.web.context.request.NativeWebRequest
 import org.springframework.web.method.support.HandlerMethodArgumentResolver
 import org.springframework.web.method.support.ModelAndViewContainer
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 
 class BioUserResolver(
     private val principalResolver: AuthenticationPrincipalArgumentResolver,

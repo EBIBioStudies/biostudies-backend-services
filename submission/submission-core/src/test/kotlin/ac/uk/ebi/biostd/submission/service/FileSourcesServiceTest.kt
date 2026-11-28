@@ -1,9 +1,5 @@
 package ac.uk.ebi.biostd.submission.service
 
-import ebi.ac.uk.security.integration.components.IUserPrivilegesService
-import ebi.ac.uk.security.integration.model.api.GroupFolder
-import ebi.ac.uk.security.integration.model.api.NfsUserFolder
-import ebi.ac.uk.security.integration.model.api.SecurityUser
 import io.github.glytching.junit.extension.folder.TemporaryFolder
 import io.github.glytching.junit.extension.folder.TemporaryFolderExtension
 import io.mockk.clearAllMocks
@@ -25,6 +21,10 @@ import uk.ac.ebi.biostd.io.sources.SourcesList
 import uk.ac.ebi.biostd.paths.FolderType
 import uk.ac.ebi.biostd.paths.SubmissionFolderResolver
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionFilesPersistenceService
+import uk.ac.ebi.biostd.security.integration.components.IUserPrivilegesService
+import uk.ac.ebi.biostd.security.integration.model.api.GroupFolder
+import uk.ac.ebi.biostd.security.integration.model.api.NfsUserFolder
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 import uk.ac.ebi.biostd.test.basicExtSubmission
 import uk.ac.ebi.io.builder.FilesSourceListBuilder
 import java.nio.file.Paths

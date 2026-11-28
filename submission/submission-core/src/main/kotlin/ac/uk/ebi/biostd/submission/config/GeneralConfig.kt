@@ -3,7 +3,6 @@ package ac.uk.ebi.biostd.submission.config
 import ac.uk.ebi.biostd.persistence.doc.integration.MongoDbServicesConfig
 import ac.uk.ebi.biostd.submission.domain.submitter.RemoteSubmitterExecutor
 import ac.uk.ebi.biostd.submission.service.FileSourcesService
-import ebi.ac.uk.security.integration.components.IUserPrivilegesService
 import org.springframework.beans.factory.annotation.Qualifier
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.boot.context.properties.EnableConfigurationProperties
@@ -26,6 +25,7 @@ import uk.ac.ebi.biostd.ftp.FtpClient
 import uk.ac.ebi.biostd.ftp.RetryFtpClient
 import uk.ac.ebi.biostd.paths.SubmissionFolderResolver
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionFilesPersistenceService
+import uk.ac.ebi.biostd.security.integration.components.IUserPrivilegesService
 import uk.ac.ebi.biostd.serialization.common.FilesResolver
 import uk.ac.ebi.io.builder.FilesSourceListBuilder
 import uk.ac.ebi.io.config.FilesSourceConfig

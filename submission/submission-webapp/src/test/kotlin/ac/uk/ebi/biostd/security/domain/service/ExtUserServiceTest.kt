@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.security.domain.service
 
-import ebi.ac.uk.security.integration.exception.UserNotFoundByEmailException
 import io.mockk.every
 import io.mockk.impl.annotations.MockK
 import io.mockk.junit5.MockKExtension
@@ -11,6 +10,7 @@ import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.extension.ExtendWith
 import uk.ac.ebi.biostd.persistence.model.DbUser
 import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
+import uk.ac.ebi.biostd.security.integration.exception.UserNotFoundByEmailException
 
 @ExtendWith(MockKExtension::class)
 class ExtUserServiceTest(

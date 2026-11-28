@@ -1,16 +1,5 @@
 package ac.uk.ebi.biostd.security.web.exception
 
-import ebi.ac.uk.security.integration.exception.ActKeyNotFoundException
-import ebi.ac.uk.security.integration.exception.InvalidCaptchaException
-import ebi.ac.uk.security.integration.exception.InvalidSseConfiguration
-import ebi.ac.uk.security.integration.exception.LoginException
-import ebi.ac.uk.security.integration.exception.SecurityException
-import ebi.ac.uk.security.integration.exception.UnauthorizedOperation
-import ebi.ac.uk.security.integration.exception.UserAlreadyRegisteredException
-import ebi.ac.uk.security.integration.exception.UserNotFoundByEmailException
-import ebi.ac.uk.security.integration.exception.UserNotFoundByTokenException
-import ebi.ac.uk.security.integration.exception.UserPendingRegistrationException
-import ebi.ac.uk.security.integration.exception.UserWithActivationKeyNotFoundException
 import org.springframework.http.HttpStatus.BAD_REQUEST
 import org.springframework.http.HttpStatus.UNAUTHORIZED
 import org.springframework.http.ResponseEntity
@@ -21,6 +10,17 @@ import uk.ac.ebi.biostd.errors.ValidationNode
 import uk.ac.ebi.biostd.errors.ValidationNodeStatus.ERROR
 import uk.ac.ebi.biostd.errors.ValidationTree
 import uk.ac.ebi.biostd.errors.ValidationTreeStatus.FAIL
+import uk.ac.ebi.biostd.security.integration.exception.ActKeyNotFoundException
+import uk.ac.ebi.biostd.security.integration.exception.InvalidCaptchaException
+import uk.ac.ebi.biostd.security.integration.exception.InvalidSseConfiguration
+import uk.ac.ebi.biostd.security.integration.exception.LoginException
+import uk.ac.ebi.biostd.security.integration.exception.SecurityException
+import uk.ac.ebi.biostd.security.integration.exception.UnauthorizedOperation
+import uk.ac.ebi.biostd.security.integration.exception.UserAlreadyRegisteredException
+import uk.ac.ebi.biostd.security.integration.exception.UserNotFoundByEmailException
+import uk.ac.ebi.biostd.security.integration.exception.UserNotFoundByTokenException
+import uk.ac.ebi.biostd.security.integration.exception.UserPendingRegistrationException
+import uk.ac.ebi.biostd.security.integration.exception.UserWithActivationKeyNotFoundException
 
 @ControllerAdvice
 class SecurityExceptionHandler {

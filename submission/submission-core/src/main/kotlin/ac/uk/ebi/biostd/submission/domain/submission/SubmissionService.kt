@@ -4,8 +4,6 @@ import ac.uk.ebi.biostd.submission.exceptions.UserCanNotDeleteSubmission
 import ac.uk.ebi.biostd.submission.exceptions.UserCanNotDeleteSubmissions
 import ac.uk.ebi.biostd.submission.model.SubmitRequest
 import ac.uk.ebi.biostd.submission.stats.service.SubmissionStatsService
-import ebi.ac.uk.security.integration.components.IUserPrivilegesService
-import ebi.ac.uk.security.integration.model.api.SecurityUser
 import mu.KotlinLogging
 import uk.ac.ebi.biostd.events.service.EventsPublisherService
 import uk.ac.ebi.biostd.extended.model.ExtSubmission
@@ -15,6 +13,8 @@ import uk.ac.ebi.biostd.paths.SubmissionFolderResolver
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceService
 import uk.ac.ebi.biostd.persistence.filesystem.api.FileStorageService
+import uk.ac.ebi.biostd.security.integration.components.IUserPrivilegesService
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 import uk.ac.ebi.biostd.util.collections.ifNotEmpty
 
 private val logger = KotlinLogging.logger {}

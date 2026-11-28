@@ -6,7 +6,6 @@ import ac.uk.ebi.biostd.submission.exceptions.CollectionInvalidAccNoPatternExcep
 import ac.uk.ebi.biostd.submission.exceptions.UserCanNotSubmitCollectionsException
 import ac.uk.ebi.biostd.submission.model.SubmitRequest
 import ac.uk.ebi.biostd.submission.util.AccNoPatternUtil
-import ebi.ac.uk.security.integration.components.IUserPrivilegesService
 import io.mockk.clearAllMocks
 import io.mockk.every
 import io.mockk.impl.annotations.MockK
@@ -20,6 +19,7 @@ import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.extension.ExtendWith
 import uk.ac.ebi.biostd.model.extensions.accNoTemplate
 import uk.ac.ebi.biostd.persistence.common.service.PersistenceService
+import uk.ac.ebi.biostd.security.integration.components.IUserPrivilegesService
 
 @ExtendWith(MockKExtension::class)
 class CollectionProcessorTest(

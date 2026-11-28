@@ -3,8 +3,6 @@ package ac.uk.ebi.biostd.submission.domain.cleanup
 import ac.uk.ebi.biostd.submission.domain.cleanup.LocalUserSpaceCleanUpService.NotificationType.FINAL_WARNING
 import ac.uk.ebi.biostd.submission.domain.cleanup.LocalUserSpaceCleanUpService.NotificationType.FIRST_WARNING
 import ac.uk.ebi.biostd.submission.domain.cleanup.LocalUserSpaceCleanUpService.NotificationType.SECOND_WARNING
-import ebi.ac.uk.security.integration.components.SecurityQueryService
-import ebi.ac.uk.security.integration.model.api.SecurityUser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import mu.KotlinLogging
@@ -18,6 +16,8 @@ import uk.ac.ebi.biostd.io.ext.isEmpty
 import uk.ac.ebi.biostd.persistence.common.service.CleanUpLogDataService
 import uk.ac.ebi.biostd.persistence.common.service.NotificationLogDataService
 import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
+import uk.ac.ebi.biostd.security.integration.components.SecurityQueryService
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter

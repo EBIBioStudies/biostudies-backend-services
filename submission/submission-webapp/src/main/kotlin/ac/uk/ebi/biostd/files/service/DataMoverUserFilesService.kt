@@ -1,11 +1,11 @@
 package ac.uk.ebi.biostd.files.service
 
-import ebi.ac.uk.security.integration.model.api.SecurityUser
 import org.springframework.stereotype.Service
 import uk.ac.ebi.biostd.client.cluster.api.ClusterClient
 import uk.ac.ebi.biostd.client.cluster.model.DataMoverQueue
 import uk.ac.ebi.biostd.client.cluster.model.JobSpec
 import uk.ac.ebi.biostd.client.cluster.model.MemorySpec.Companion.SIXTEEN_GB
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 import java.nio.file.Path
 
 @Service

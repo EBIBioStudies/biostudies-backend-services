@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.submission.domain.request
 
-import ebi.ac.uk.security.integration.components.IUserPrivilegesService
 import mu.KotlinLogging
 import uk.ac.ebi.biostd.base.orFalse
 import uk.ac.ebi.biostd.common.properties.SecurityProperties
@@ -9,6 +8,7 @@ import uk.ac.ebi.biostd.model.RequestStatus.VALIDATED
 import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequest
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
+import uk.ac.ebi.biostd.security.integration.components.IUserPrivilegesService
 
 private val logger = KotlinLogging.logger {}
 

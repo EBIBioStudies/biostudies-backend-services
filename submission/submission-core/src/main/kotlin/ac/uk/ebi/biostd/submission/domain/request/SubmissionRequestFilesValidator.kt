@@ -2,7 +2,6 @@ package ac.uk.ebi.biostd.submission.domain.request
 
 import ac.uk.ebi.biostd.submission.service.FileSourcesRequest
 import ac.uk.ebi.biostd.submission.service.FileSourcesService
-import ebi.ac.uk.security.integration.components.SecurityQueryService
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterIsInstance
 import mu.KotlinLogging
@@ -25,6 +24,7 @@ import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequest
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import uk.ac.ebi.biostd.persistence.filesystem.pagetab.PageTabService
+import uk.ac.ebi.biostd.security.integration.components.SecurityQueryService
 
 private val logger = KotlinLogging.logger {}
 

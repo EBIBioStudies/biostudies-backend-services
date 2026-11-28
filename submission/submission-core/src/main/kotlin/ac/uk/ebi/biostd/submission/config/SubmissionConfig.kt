@@ -9,8 +9,6 @@ import ac.uk.ebi.biostd.submission.domain.submission.SubmissionSubmitter
 import ac.uk.ebi.biostd.submission.domain.submitter.ExtSubmissionSubmitter
 import ac.uk.ebi.biostd.submission.service.DoiService
 import ac.uk.ebi.biostd.submission.stats.service.SubmissionStatsService
-import ebi.ac.uk.security.integration.components.IUserPrivilegesService
-import ebi.ac.uk.security.integration.components.SecurityQueryService
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.Import
@@ -25,6 +23,8 @@ import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceS
 import uk.ac.ebi.biostd.persistence.common.service.TransferLogDataService
 import uk.ac.ebi.biostd.persistence.filesystem.api.FileStorageService
 import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
+import uk.ac.ebi.biostd.security.integration.components.IUserPrivilegesService
+import uk.ac.ebi.biostd.security.integration.components.SecurityQueryService
 
 @Suppress("LongParameterList")
 @Configuration

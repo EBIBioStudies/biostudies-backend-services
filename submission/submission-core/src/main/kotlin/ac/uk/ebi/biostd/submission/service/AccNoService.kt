@@ -4,10 +4,10 @@ import ac.uk.ebi.biostd.submission.exceptions.UserCanNotProvideAccessNumber
 import ac.uk.ebi.biostd.submission.exceptions.UserCanNotSubmitToCollectionException
 import ac.uk.ebi.biostd.submission.exceptions.UserCanNotUpdateSubmit
 import ac.uk.ebi.biostd.submission.util.AccNoPatternUtil
-import ebi.ac.uk.security.integration.components.IUserPrivilegesService
 import uk.ac.ebi.biostd.model.AccNumber
 import uk.ac.ebi.biostd.persistence.common.service.PersistenceService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
+import uk.ac.ebi.biostd.security.integration.components.IUserPrivilegesService
 
 const val DEFAULT_PATTERN = "!{S-BSST}"
 const val PATH_DIGITS = 3

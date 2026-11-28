@@ -7,13 +7,13 @@ import ac.uk.ebi.biostd.security.web.SecurityMapper
 import ac.uk.ebi.biostd.security.web.exception.SecurityAccessDeniedHandler
 import ac.uk.ebi.biostd.security.web.exception.SecurityAuthEntryPoint
 import com.fasterxml.jackson.databind.ObjectMapper
-import ebi.ac.uk.security.integration.components.IUserPrivilegesService
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
 import uk.ac.ebi.biostd.persistence.repositories.AccessPermissionRepository
 import uk.ac.ebi.biostd.persistence.repositories.AccessTagDataRepo
 import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
+import uk.ac.ebi.biostd.security.integration.components.IUserPrivilegesService
 
 @Configuration
 class SubmissionSecurityConfig(

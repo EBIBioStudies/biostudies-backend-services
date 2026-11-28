@@ -4,7 +4,6 @@ import ac.uk.ebi.biostd.files.service.DataMoverUserFilesService
 import ac.uk.ebi.biostd.files.service.FileServiceFactory
 import ac.uk.ebi.biostd.files.web.common.FilesMapper
 import ac.uk.ebi.biostd.submission.converters.BioUser
-import ebi.ac.uk.security.integration.model.api.SecurityUser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.springframework.core.io.FileSystemResource
@@ -24,6 +23,7 @@ import uk.ac.ebi.biostd.api.UserFile
 import uk.ac.ebi.biostd.model.DirFilePath
 import uk.ac.ebi.biostd.model.FilePath
 import uk.ac.ebi.biostd.model.RenameFilePath
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 import java.nio.file.Files
 
 @Suppress("TooManyFunctions")

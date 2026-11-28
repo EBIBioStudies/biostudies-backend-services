@@ -1,11 +1,6 @@
 package ac.uk.ebi.biostd.groups.web
 
 import ac.uk.ebi.biostd.submission.converters.BioUser
-import ebi.ac.uk.security.exception.GroupsGroupDescriptionMustNotBeNullException
-import ebi.ac.uk.security.exception.GroupsGroupNameMustNotBeNullException
-import ebi.ac.uk.security.exception.GroupsUserNameMustNotBeNullException
-import ebi.ac.uk.security.integration.components.IGroupService
-import ebi.ac.uk.security.integration.model.api.SecurityUser
 import org.springframework.security.access.prepost.PreAuthorize
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PostMapping
@@ -16,6 +11,11 @@ import org.springframework.web.bind.annotation.RestController
 import uk.ac.ebi.biostd.api.dto.UserGroupDto
 import uk.ac.ebi.biostd.model.Group
 import uk.ac.ebi.biostd.persistence.model.DbUserGroup
+import uk.ac.ebi.biostd.security.exception.GroupsGroupDescriptionMustNotBeNullException
+import uk.ac.ebi.biostd.security.exception.GroupsGroupNameMustNotBeNullException
+import uk.ac.ebi.biostd.security.exception.GroupsUserNameMustNotBeNullException
+import uk.ac.ebi.biostd.security.integration.components.IGroupService
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 
 @RestController
 @PreAuthorize("isAuthenticated()")

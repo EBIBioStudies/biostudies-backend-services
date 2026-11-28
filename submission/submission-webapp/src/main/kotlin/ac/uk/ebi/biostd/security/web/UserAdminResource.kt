@@ -1,8 +1,6 @@
 package ac.uk.ebi.biostd.security.web
 
 import ac.uk.ebi.biostd.security.domain.service.ExtUserService
-import ebi.ac.uk.security.integration.components.SecurityQueryService
-import ebi.ac.uk.security.service.SecurityService
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
@@ -12,6 +10,8 @@ import org.springframework.web.bind.annotation.RestController
 import uk.ac.ebi.biostd.extended.model.ExtUser
 import uk.ac.ebi.biostd.model.FolderStats
 import uk.ac.ebi.biostd.model.MigrateHomeOptions
+import uk.ac.ebi.biostd.security.integration.components.SecurityQueryService
+import uk.ac.ebi.biostd.security.service.SecurityService
 
 @RestController
 @RequestMapping("/security/users")

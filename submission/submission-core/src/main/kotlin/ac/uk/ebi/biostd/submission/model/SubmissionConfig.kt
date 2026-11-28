@@ -1,11 +1,11 @@
 package ac.uk.ebi.biostd.submission.model
 
-import ebi.ac.uk.security.integration.model.api.SecurityUser
 import uk.ac.ebi.biostd.extended.model.ExtAttributeDetail
 import uk.ac.ebi.biostd.extended.model.StorageMode
 import uk.ac.ebi.biostd.integration.SubFormat
 import uk.ac.ebi.biostd.io.sources.PreferredSource
 import uk.ac.ebi.biostd.model.SubmissionMethod
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 import java.io.File
 
 data class SubmissionConfig(

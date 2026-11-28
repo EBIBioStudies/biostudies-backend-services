@@ -1,6 +1,5 @@
 package uk.ac.ebi.biostd.itest.test.user
 
-import ebi.ac.uk.security.integration.model.api.FtpUserFolder
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.assertj.core.api.Assertions.assertThat
@@ -24,6 +23,7 @@ import uk.ac.ebi.biostd.itest.entities.TestUser
 import uk.ac.ebi.biostd.itest.itest.ITestListener.Companion.tempFolder
 import uk.ac.ebi.biostd.itest.itest.getWebClient
 import uk.ac.ebi.biostd.model.MigrateHomeOptions
+import uk.ac.ebi.biostd.security.integration.model.api.FtpUserFolder
 import java.nio.file.Files
 import java.nio.file.attribute.FileTime
 import java.time.Instant

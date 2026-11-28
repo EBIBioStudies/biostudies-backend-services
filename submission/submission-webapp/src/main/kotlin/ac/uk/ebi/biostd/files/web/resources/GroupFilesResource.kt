@@ -3,7 +3,6 @@ package ac.uk.ebi.biostd.files.web.resources
 import ac.uk.ebi.biostd.files.service.FileServiceFactory
 import ac.uk.ebi.biostd.files.web.common.FilesMapper
 import ac.uk.ebi.biostd.submission.converters.BioUser
-import ebi.ac.uk.security.integration.model.api.SecurityUser
 import org.springframework.core.io.FileSystemResource
 import org.springframework.http.HttpStatus
 import org.springframework.http.MediaType.APPLICATION_OCTET_STREAM_VALUE
@@ -20,6 +19,7 @@ import uk.ac.ebi.biostd.api.UserFile
 import uk.ac.ebi.biostd.model.DirFilePath
 import uk.ac.ebi.biostd.model.FilePath
 import uk.ac.ebi.biostd.model.RenameFilePath
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 
 @RestController
 @PreAuthorize("isAuthenticated()")

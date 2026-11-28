@@ -1,8 +1,5 @@
 package ac.uk.ebi.biostd.security.web
 
-import ebi.ac.uk.security.integration.components.ISecurityService
-import ebi.ac.uk.security.integration.components.SecurityQueryService
-import ebi.ac.uk.security.integration.model.api.SecurityUser
 import jakarta.validation.Valid
 import org.springframework.http.HttpStatus
 import org.springframework.security.access.prepost.PreAuthorize
@@ -26,6 +23,9 @@ import uk.ac.ebi.biostd.api.security.RetryActivationRequest
 import uk.ac.ebi.biostd.api.security.UserProfile
 import uk.ac.ebi.biostd.model.User
 import uk.ac.ebi.biostd.model.constants.APPLICATION_JSON
+import uk.ac.ebi.biostd.security.integration.components.ISecurityService
+import uk.ac.ebi.biostd.security.integration.components.SecurityQueryService
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 
 @RestController
 @RequestMapping("/auth", produces = [APPLICATION_JSON])

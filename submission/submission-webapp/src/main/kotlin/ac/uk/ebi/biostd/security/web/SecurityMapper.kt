@@ -1,11 +1,11 @@
 package ac.uk.ebi.biostd.security.web
 
-import ebi.ac.uk.security.integration.model.api.SecurityPermission
-import ebi.ac.uk.security.integration.model.api.SecurityUser
-import ebi.ac.uk.security.integration.model.api.UserInfo
 import uk.ac.ebi.biostd.api.security.UserProfile
 import uk.ac.ebi.biostd.model.constants.SubFields.PUBLIC_ACCESS_TAG
 import uk.ac.ebi.biostd.persistence.common.model.AccessType
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityPermission
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
+import uk.ac.ebi.biostd.security.integration.model.api.UserInfo
 
 class SecurityMapper {
     fun toUserProfile(userInfo: UserInfo): UserProfile =

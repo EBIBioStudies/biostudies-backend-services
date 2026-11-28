@@ -6,7 +6,6 @@ import ac.uk.ebi.biostd.submission.model.ContentSubmitWebRequest
 import ac.uk.ebi.biostd.submission.web.handlers.SubmitBuilderRequest
 import ac.uk.ebi.biostd.submission.web.handlers.SubmitRequestBuilder
 import ac.uk.ebi.biostd.submission.web.handlers.SubmitWebHandler
-import ebi.ac.uk.security.integration.model.api.SecurityUser
 import org.springframework.http.HttpHeaders.CONTENT_TYPE
 import org.springframework.http.MediaType.APPLICATION_JSON_VALUE
 import org.springframework.security.access.prepost.PreAuthorize
@@ -29,6 +28,7 @@ import uk.ac.ebi.biostd.model.constants.SUBMISSION
 import uk.ac.ebi.biostd.model.constants.SUBMISSIONS
 import uk.ac.ebi.biostd.model.constants.SUBMISSION_TYPE
 import uk.ac.ebi.biostd.model.constants.TEXT_PLAIN
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 
 @RestController
 @RequestMapping("/submissions")

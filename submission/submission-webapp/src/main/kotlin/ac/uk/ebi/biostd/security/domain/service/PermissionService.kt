@@ -2,7 +2,6 @@ package ac.uk.ebi.biostd.security.domain.service
 
 import ac.uk.ebi.biostd.security.domain.exception.GrantPermissionException
 import ac.uk.ebi.biostd.security.domain.exception.PermissionsUserDoesNotExistsException
-import ebi.ac.uk.security.integration.components.IUserPrivilegesService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import uk.ac.ebi.biostd.persistence.common.exception.SubmissionNotFoundException
@@ -13,6 +12,7 @@ import uk.ac.ebi.biostd.persistence.model.DbAccessTag
 import uk.ac.ebi.biostd.persistence.repositories.AccessPermissionRepository
 import uk.ac.ebi.biostd.persistence.repositories.AccessTagDataRepo
 import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
+import uk.ac.ebi.biostd.security.integration.components.IUserPrivilegesService
 
 class PermissionService(
     private val submissionQueryService: SubmissionMetaQueryService,
