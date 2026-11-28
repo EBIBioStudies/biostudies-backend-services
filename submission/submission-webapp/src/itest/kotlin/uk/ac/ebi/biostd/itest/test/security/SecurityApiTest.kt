@@ -1,6 +1,5 @@
 package uk.ac.ebi.biostd.itest.test.security
 
-import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ebi.ac.uk.security.integration.exception.UserWithActivationKeyNotFoundException
 import ebi.ac.uk.security.service.SecurityService
 import kotlinx.coroutines.test.runTest
@@ -23,6 +22,7 @@ import uk.ac.ebi.biostd.itest.common.SecurityTestService
 import uk.ac.ebi.biostd.itest.entities.FtpSuperUser
 import uk.ac.ebi.biostd.itest.entities.TestUser
 import uk.ac.ebi.biostd.itest.itest.getWebClient
+import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit.SECONDS
 import kotlin.test.assertFailsWith

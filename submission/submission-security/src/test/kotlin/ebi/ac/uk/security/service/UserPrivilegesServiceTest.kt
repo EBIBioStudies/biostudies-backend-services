@@ -1,7 +1,5 @@
 package ebi.ac.uk.security.service
 
-import ac.uk.ebi.biostd.persistence.repositories.AccessTagDataRepo
-import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ebi.ac.uk.security.integration.exception.UserNotFoundByEmailException
 import io.mockk.clearAllMocks
 import io.mockk.coEvery
@@ -22,7 +20,9 @@ import uk.ac.ebi.biostd.persistence.common.model.AccessType.UPDATE
 import uk.ac.ebi.biostd.persistence.common.model.BasicSubmission
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
 import uk.ac.ebi.biostd.persistence.common.service.UserPermissionsService
-import ac.uk.ebi.biostd.persistence.model.DbUser as UserDB
+import uk.ac.ebi.biostd.persistence.repositories.AccessTagDataRepo
+import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
+import uk.ac.ebi.biostd.persistence.model.DbUser as UserDB
 
 @ExtendWith(MockKExtension::class)
 class UserPrivilegesServiceTest(

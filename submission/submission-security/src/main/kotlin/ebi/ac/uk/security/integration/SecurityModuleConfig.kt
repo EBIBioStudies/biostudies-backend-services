@@ -1,9 +1,5 @@
 package ebi.ac.uk.security.integration
 
-import ac.uk.ebi.biostd.persistence.repositories.AccessTagDataRepo
-import ac.uk.ebi.biostd.persistence.repositories.TokenDataRepository
-import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
-import ac.uk.ebi.biostd.persistence.repositories.UserGroupDataRepository
 import com.fasterxml.jackson.databind.ObjectMapper
 import ebi.ac.uk.security.integration.components.IGroupService
 import ebi.ac.uk.security.integration.components.ISecurityService
@@ -27,6 +23,10 @@ import uk.ac.ebi.biostd.commons.http.JacksonFactory
 import uk.ac.ebi.biostd.events.service.EventsPublisherService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
 import uk.ac.ebi.biostd.persistence.common.service.UserPermissionsService
+import uk.ac.ebi.biostd.persistence.repositories.AccessTagDataRepo
+import uk.ac.ebi.biostd.persistence.repositories.TokenDataRepository
+import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
+import uk.ac.ebi.biostd.persistence.repositories.UserGroupDataRepository
 import java.nio.file.Paths
 
 @Suppress("LongParameterList")

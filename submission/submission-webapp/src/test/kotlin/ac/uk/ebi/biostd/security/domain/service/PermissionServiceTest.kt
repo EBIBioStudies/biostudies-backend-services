@@ -1,11 +1,5 @@
 package ac.uk.ebi.biostd.security.domain.service
 
-import ac.uk.ebi.biostd.persistence.model.DbAccessPermission
-import ac.uk.ebi.biostd.persistence.model.DbAccessTag
-import ac.uk.ebi.biostd.persistence.model.DbUser
-import ac.uk.ebi.biostd.persistence.repositories.AccessPermissionRepository
-import ac.uk.ebi.biostd.persistence.repositories.AccessTagDataRepo
-import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ac.uk.ebi.biostd.security.domain.exception.GrantPermissionException
 import ac.uk.ebi.biostd.security.domain.exception.PermissionsUserDoesNotExistsException
 import ebi.ac.uk.security.integration.components.IUserPrivilegesService
@@ -27,6 +21,12 @@ import org.junit.jupiter.api.extension.ExtendWith
 import uk.ac.ebi.biostd.persistence.common.exception.SubmissionNotFoundException
 import uk.ac.ebi.biostd.persistence.common.model.AccessType.READ
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
+import uk.ac.ebi.biostd.persistence.model.DbAccessPermission
+import uk.ac.ebi.biostd.persistence.model.DbAccessTag
+import uk.ac.ebi.biostd.persistence.model.DbUser
+import uk.ac.ebi.biostd.persistence.repositories.AccessPermissionRepository
+import uk.ac.ebi.biostd.persistence.repositories.AccessTagDataRepo
+import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
 
 @ExtendWith(MockKExtension::class)
 class PermissionServiceTest(

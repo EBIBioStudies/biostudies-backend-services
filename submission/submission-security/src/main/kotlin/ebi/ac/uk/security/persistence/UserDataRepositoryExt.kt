@@ -1,9 +1,9 @@
 package ebi.ac.uk.security.persistence
 
-import ac.uk.ebi.biostd.persistence.model.DbUser
-import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ebi.ac.uk.security.integration.exception.UserNotFoundByEmailException
 import ebi.ac.uk.security.integration.exception.UserWithActivationKeyNotFoundException
+import uk.ac.ebi.biostd.persistence.model.DbUser
+import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
 
 fun UserDataRepository.getInactiveByEmail(email: String): DbUser =
     findByEmailAndActive(email, false)

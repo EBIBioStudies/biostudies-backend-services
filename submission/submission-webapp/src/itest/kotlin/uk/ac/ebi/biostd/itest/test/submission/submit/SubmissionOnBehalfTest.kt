@@ -1,6 +1,5 @@
 package uk.ac.ebi.biostd.itest.test.submission.submit
 
-import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ac.uk.ebi.biostd.submission.config.FilePersistenceConfig
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
@@ -40,6 +39,7 @@ import uk.ac.ebi.biostd.model.extensions.releaseDate
 import uk.ac.ebi.biostd.model.extensions.title
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
+import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
 import uk.ac.ebi.biostd.util.date.toStringDate
 import java.time.OffsetDateTime
 

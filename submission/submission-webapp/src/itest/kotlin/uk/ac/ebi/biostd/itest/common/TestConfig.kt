@@ -1,9 +1,5 @@
 package uk.ac.ebi.biostd.itest.common
 
-import ac.uk.ebi.biostd.persistence.repositories.AccessPermissionRepository
-import ac.uk.ebi.biostd.persistence.repositories.AccessTagDataRepo
-import ac.uk.ebi.biostd.persistence.repositories.SequenceDataRepository
-import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ebi.ac.uk.security.integration.components.SecurityQueryService
 import ebi.ac.uk.security.service.SecurityService
 import org.springframework.amqp.core.Binding
@@ -14,6 +10,10 @@ import org.springframework.amqp.rabbit.core.RabbitTemplate
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import uk.ac.ebi.biostd.common.events.SUBMISSIONS_ROUTING_KEY
+import uk.ac.ebi.biostd.persistence.repositories.AccessPermissionRepository
+import uk.ac.ebi.biostd.persistence.repositories.AccessTagDataRepo
+import uk.ac.ebi.biostd.persistence.repositories.SequenceDataRepository
+import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
 
 @Configuration
 class TestConfig {

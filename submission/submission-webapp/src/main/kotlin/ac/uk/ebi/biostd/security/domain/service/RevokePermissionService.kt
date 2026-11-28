@@ -1,13 +1,13 @@
 package ac.uk.ebi.biostd.security.domain.service
 
-import ac.uk.ebi.biostd.persistence.repositories.AccessPermissionRepository
-import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ac.uk.ebi.biostd.security.domain.exception.PermissionsUserDoesNotExistsException
 import ac.uk.ebi.biostd.security.domain.exception.RevokePermissionException
 import ebi.ac.uk.security.integration.components.IUserPrivilegesService
 import kotlinx.coroutines.runBlocking
 import org.springframework.transaction.annotation.Transactional
 import uk.ac.ebi.biostd.persistence.common.model.AccessType
+import uk.ac.ebi.biostd.persistence.repositories.AccessPermissionRepository
+import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
 
 /**
  * Separate class required due to @Transactional annotation

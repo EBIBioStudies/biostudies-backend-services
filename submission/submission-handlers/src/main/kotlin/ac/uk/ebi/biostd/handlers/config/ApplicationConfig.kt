@@ -12,7 +12,6 @@ import ac.uk.ebi.biostd.persistence.doc.db.reactive.repositories.NotificationLog
 import ac.uk.ebi.biostd.persistence.doc.integration.MongoDbReposConfig
 import ac.uk.ebi.biostd.persistence.doc.integration.SerializationConfiguration
 import ac.uk.ebi.biostd.persistence.doc.service.NotificationLogMongoDataService
-import ac.uk.ebi.biostd.persistence.integration.config.NotificationPersistenceConfig
 import ebi.ac.uk.notifications.integration.NotificationConfig
 import ebi.ac.uk.notifications.service.CleanUpNotificationService
 import ebi.ac.uk.notifications.service.RtNotificationService
@@ -37,6 +36,7 @@ import uk.ac.ebi.biostd.commons.http.slack.NotificationsSender
 import uk.ac.ebi.biostd.extended.serialization.service.ExtSerializationService
 import uk.ac.ebi.biostd.persistence.common.service.NotificationLogDataService
 import uk.ac.ebi.biostd.persistence.common.service.NotificationsDataService
+import uk.ac.ebi.biostd.persistence.integration.config.NotificationPersistenceConfig
 
 @Configuration
 @Import(NotificationPersistenceConfig::class, MongoDbReposConfig::class)

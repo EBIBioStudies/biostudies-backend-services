@@ -1,6 +1,6 @@
 package ebi.ac.uk.security.integration.components
 
-import ac.uk.ebi.biostd.persistence.model.DbUserGroup
+import uk.ac.ebi.biostd.persistence.model.DbUserGroup
 
 interface IGroupService {
     fun createGroup(

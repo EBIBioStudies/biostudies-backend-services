@@ -1,7 +1,5 @@
 package ebi.ac.uk.security.service
 
-import ac.uk.ebi.biostd.persistence.model.DbUser
-import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ebi.ac.uk.security.integration.components.IUserPrivilegesService
 import ebi.ac.uk.security.integration.components.SecurityQueryService
 import ebi.ac.uk.security.integration.exception.ActKeyNotFoundException
@@ -60,6 +58,8 @@ import uk.ac.ebi.biostd.extended.events.SecurityNotificationType.PASSWORD_RESET
 import uk.ac.ebi.biostd.io.RWXRWX___
 import uk.ac.ebi.biostd.io.RWX__X___
 import uk.ac.ebi.biostd.persistence.common.model.AccessType.ADMIN
+import uk.ac.ebi.biostd.persistence.model.DbUser
+import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.attribute.PosixFilePermission

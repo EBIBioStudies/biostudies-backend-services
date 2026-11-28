@@ -1,14 +1,14 @@
 package ebi.ac.uk.security.service
 
-import ac.uk.ebi.biostd.persistence.model.DbUserGroup
-import ac.uk.ebi.biostd.persistence.model.addGroup
-import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
-import ac.uk.ebi.biostd.persistence.repositories.UserGroupDataRepository
 import ebi.ac.uk.security.exception.GroupsGroupDoesNotExistsException
 import ebi.ac.uk.security.exception.GroupsUserDoesNotExistsException
 import ebi.ac.uk.security.integration.components.IGroupService
 import uk.ac.ebi.biostd.io.FileUtils
 import uk.ac.ebi.biostd.io.RWXR_XR_X
+import uk.ac.ebi.biostd.persistence.model.DbUserGroup
+import uk.ac.ebi.biostd.persistence.model.addGroup
+import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
+import uk.ac.ebi.biostd.persistence.repositories.UserGroupDataRepository
 import java.nio.file.Paths
 import java.util.UUID
 

@@ -1,7 +1,5 @@
 package ac.uk.ebi.biostd.submission.domain.extended
 
-import ac.uk.ebi.biostd.persistence.exception.UserNotFoundException
-import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ac.uk.ebi.biostd.submission.domain.submitter.ExtSubmissionSubmitter
 import ac.uk.ebi.biostd.submission.service.DoiService
 import ebi.ac.uk.security.integration.components.IUserPrivilegesService
@@ -30,6 +28,8 @@ import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQuerySer
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import uk.ac.ebi.biostd.persistence.common.service.TransferLogDataService
+import uk.ac.ebi.biostd.persistence.exception.UserNotFoundException
+import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
 import java.time.OffsetDateTime
 import java.time.ZoneOffset.UTC
 

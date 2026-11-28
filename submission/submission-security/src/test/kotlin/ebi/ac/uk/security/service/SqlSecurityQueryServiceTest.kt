@@ -1,7 +1,5 @@
 package ebi.ac.uk.security.service
 
-import ac.uk.ebi.biostd.persistence.model.DbUser
-import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ebi.ac.uk.security.integration.exception.UserNotFoundByEmailException
 import ebi.ac.uk.security.integration.exception.UserNotFoundByTokenException
 import ebi.ac.uk.security.integration.model.api.SecurityUser
@@ -21,6 +19,8 @@ import org.junit.jupiter.api.extension.ExtendWith
 import uk.ac.ebi.biostd.common.properties.FilesProperties
 import uk.ac.ebi.biostd.common.properties.SecurityProperties
 import uk.ac.ebi.biostd.common.properties.StorageMode
+import uk.ac.ebi.biostd.persistence.model.DbUser
+import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit.SECONDS
 

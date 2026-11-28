@@ -1,7 +1,5 @@
 package ebi.ac.uk.security.service
 
-import ac.uk.ebi.biostd.persistence.model.DbUser
-import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ebi.ac.uk.security.integration.components.ISecurityService
 import ebi.ac.uk.security.integration.components.SecurityQueryService
 import ebi.ac.uk.security.integration.exception.ActKeyNotFoundException
@@ -44,6 +42,8 @@ import uk.ac.ebi.biostd.io.RWXRWX___
 import uk.ac.ebi.biostd.io.RWX__X___
 import uk.ac.ebi.biostd.model.MigrateHomeOptions
 import uk.ac.ebi.biostd.model.User
+import uk.ac.ebi.biostd.persistence.model.DbUser
+import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
 import java.nio.file.Path
 import java.nio.file.Paths
 import java.time.Duration

@@ -1,7 +1,7 @@
 package ac.uk.ebi.biostd.security.domain.service
 
-import ac.uk.ebi.biostd.persistence.repositories.AccessPermissionRepository
 import uk.ac.ebi.biostd.persistence.common.model.AccessType
+import uk.ac.ebi.biostd.persistence.repositories.AccessPermissionRepository
 
 fun AccessPermissionRepository.permissionExists(
     accessType: AccessType,

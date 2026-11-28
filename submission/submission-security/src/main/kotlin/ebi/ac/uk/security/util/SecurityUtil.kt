@@ -1,9 +1,5 @@
 package ebi.ac.uk.security.util
 
-import ac.uk.ebi.biostd.persistence.model.DbSecurityToken
-import ac.uk.ebi.biostd.persistence.model.DbUser
-import ac.uk.ebi.biostd.persistence.repositories.TokenDataRepository
-import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import com.fasterxml.jackson.databind.ObjectMapper
 import ebi.ac.uk.security.model.TokenPayload
 import io.jsonwebtoken.JwtParser
@@ -12,6 +8,10 @@ import io.jsonwebtoken.SignatureAlgorithm
 import mu.KotlinLogging
 import org.springframework.web.util.UriComponentsBuilder
 import uk.ac.ebi.biostd.common.properties.InstanceKeys
+import uk.ac.ebi.biostd.persistence.model.DbSecurityToken
+import uk.ac.ebi.biostd.persistence.model.DbUser
+import uk.ac.ebi.biostd.persistence.repositories.TokenDataRepository
+import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
 import java.security.MessageDigest
 import java.time.Clock
 import java.time.OffsetDateTime

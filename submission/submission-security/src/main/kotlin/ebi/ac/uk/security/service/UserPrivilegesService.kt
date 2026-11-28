@@ -1,7 +1,5 @@
 package ebi.ac.uk.security.service
 
-import ac.uk.ebi.biostd.persistence.repositories.AccessTagDataRepo
-import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ebi.ac.uk.security.integration.components.IUserPrivilegesService
 import ebi.ac.uk.security.integration.exception.UserNotFoundByEmailException
 import uk.ac.ebi.biostd.base.orFalse
@@ -13,6 +11,8 @@ import uk.ac.ebi.biostd.persistence.common.model.AccessType.DELETE_FILES
 import uk.ac.ebi.biostd.persistence.common.model.AccessType.UPDATE
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
 import uk.ac.ebi.biostd.persistence.common.service.UserPermissionsService
+import uk.ac.ebi.biostd.persistence.repositories.AccessTagDataRepo
+import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
 
 @SuppressWarnings("TooManyFunctions")
 internal class UserPrivilegesService(

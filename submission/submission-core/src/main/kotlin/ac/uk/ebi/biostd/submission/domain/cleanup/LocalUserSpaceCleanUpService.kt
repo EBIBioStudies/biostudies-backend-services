@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.submission.domain.cleanup
 
-import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ac.uk.ebi.biostd.submission.domain.cleanup.LocalUserSpaceCleanUpService.NotificationType.FINAL_WARNING
 import ac.uk.ebi.biostd.submission.domain.cleanup.LocalUserSpaceCleanUpService.NotificationType.FIRST_WARNING
 import ac.uk.ebi.biostd.submission.domain.cleanup.LocalUserSpaceCleanUpService.NotificationType.SECOND_WARNING
@@ -18,6 +17,7 @@ import uk.ac.ebi.biostd.extended.events.CleanUpNotification
 import uk.ac.ebi.biostd.io.ext.isEmpty
 import uk.ac.ebi.biostd.persistence.common.service.CleanUpLogDataService
 import uk.ac.ebi.biostd.persistence.common.service.NotificationLogDataService
+import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter

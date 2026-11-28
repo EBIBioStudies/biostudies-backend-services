@@ -1,7 +1,6 @@
 package ac.uk.ebi.biostd.submission.config
 
 import ac.uk.ebi.biostd.persistence.doc.integration.ToSubmissionConfig
-import ac.uk.ebi.biostd.persistence.integration.config.SqlPersistenceConfig
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.Import
@@ -22,6 +21,7 @@ import uk.ac.ebi.biostd.persistence.filesystem.nfs.NfsFtpService
 import uk.ac.ebi.biostd.persistence.filesystem.pagetab.PageTabService
 import uk.ac.ebi.biostd.persistence.filesystem.pagetab.PageTabUtil
 import uk.ac.ebi.biostd.persistence.filesystem.service.StorageService
+import uk.ac.ebi.biostd.persistence.integration.config.SqlPersistenceConfig
 import java.io.File
 
 @Configuration

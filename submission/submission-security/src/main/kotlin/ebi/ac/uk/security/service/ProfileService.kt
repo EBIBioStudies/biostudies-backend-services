@@ -1,8 +1,5 @@
 package ebi.ac.uk.security.service
 
-import ac.uk.ebi.biostd.persistence.model.DbAccessPermission
-import ac.uk.ebi.biostd.persistence.model.DbUser
-import ac.uk.ebi.biostd.persistence.model.DbUserGroup
 import ebi.ac.uk.security.integration.components.IUserPrivilegesService
 import ebi.ac.uk.security.integration.model.api.FtpUserFolder
 import ebi.ac.uk.security.integration.model.api.GroupFolder
@@ -14,6 +11,9 @@ import ebi.ac.uk.security.integration.model.api.UserInfo
 import uk.ac.ebi.biostd.common.properties.StorageMode
 import uk.ac.ebi.biostd.model.FolderStats
 import uk.ac.ebi.biostd.persistence.common.model.AccessType
+import uk.ac.ebi.biostd.persistence.model.DbAccessPermission
+import uk.ac.ebi.biostd.persistence.model.DbUser
+import uk.ac.ebi.biostd.persistence.model.DbUserGroup
 import java.io.File
 import java.nio.file.Path
 import java.nio.file.Paths

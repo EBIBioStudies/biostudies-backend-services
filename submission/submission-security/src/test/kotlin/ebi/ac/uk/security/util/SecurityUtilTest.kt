@@ -1,8 +1,5 @@
 package ebi.ac.uk.security.util
 
-import ac.uk.ebi.biostd.persistence.model.DbSecurityToken
-import ac.uk.ebi.biostd.persistence.repositories.TokenDataRepository
-import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ebi.ac.uk.security.test.SecurityTestEntities
 import ebi.ac.uk.security.test.SecurityTestEntities.Companion.adminUser
 import ebi.ac.uk.security.test.SecurityTestEntities.Companion.simpleUser
@@ -21,6 +18,9 @@ import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.extension.ExtendWith
 import uk.ac.ebi.biostd.common.properties.InstanceKeys
 import uk.ac.ebi.biostd.commons.http.JacksonFactory
+import uk.ac.ebi.biostd.persistence.model.DbSecurityToken
+import uk.ac.ebi.biostd.persistence.repositories.TokenDataRepository
+import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
 import java.util.Optional
 
 private const val TOKEN_HASH = "ABC123"
