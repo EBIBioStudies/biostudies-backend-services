@@ -3,8 +3,6 @@ package ac.uk.ebi.biostd.submission.domain.postprocessing
 import ac.uk.ebi.biostd.persistence.doc.db.data.SubmissionFilesDocDataRepository
 import ac.uk.ebi.biostd.persistence.doc.mapping.from.toDocFile
 import ac.uk.ebi.biostd.persistence.doc.model.DocSubmissionFile
-import ac.uk.ebi.biostd.persistence.filesystem.api.FileStorageService
-import ac.uk.ebi.biostd.persistence.filesystem.pagetab.PageTabService
 import ac.uk.ebi.biostd.submission.service.DoiService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collect
@@ -37,6 +35,8 @@ import uk.ac.ebi.biostd.persistence.common.model.SubmissionStatType.NON_DECLARED
 import uk.ac.ebi.biostd.persistence.common.service.StatsDataService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
+import uk.ac.ebi.biostd.persistence.filesystem.api.FileStorageService
+import uk.ac.ebi.biostd.persistence.filesystem.pagetab.PageTabService
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.concurrent.atomic.AtomicInteger

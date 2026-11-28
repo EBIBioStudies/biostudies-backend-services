@@ -9,8 +9,6 @@ import ac.uk.ebi.biostd.persistence.doc.integration.ExternalConfig
 import ac.uk.ebi.biostd.persistence.doc.integration.SerializationConfiguration
 import ac.uk.ebi.biostd.persistence.doc.service.CleanUpLogMongoDataService
 import ac.uk.ebi.biostd.persistence.doc.service.NotificationLogMongoDataService
-import ac.uk.ebi.biostd.persistence.filesystem.api.FileStorageService
-import ac.uk.ebi.biostd.persistence.filesystem.pagetab.PageTabService
 import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ac.uk.ebi.biostd.submission.config.GeneralConfig.Companion.DOI_RETRY_TEMPLATE
 import ac.uk.ebi.biostd.submission.config.SubmitterConfig.FilesHandlerConfig
@@ -78,6 +76,8 @@ import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQuerySer
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
+import uk.ac.ebi.biostd.persistence.filesystem.api.FileStorageService
+import uk.ac.ebi.biostd.persistence.filesystem.pagetab.PageTabService
 import uk.ac.ebi.biostd.serialization.common.FilesResolver
 import java.io.File
 

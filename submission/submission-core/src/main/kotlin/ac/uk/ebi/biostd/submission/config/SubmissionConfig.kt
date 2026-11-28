@@ -1,7 +1,6 @@
 package ac.uk.ebi.biostd.submission.config
 
 import ac.uk.ebi.biostd.persistence.doc.integration.LockConfig
-import ac.uk.ebi.biostd.persistence.filesystem.api.FileStorageService
 import ac.uk.ebi.biostd.persistence.repositories.UserDataRepository
 import ac.uk.ebi.biostd.submission.domain.extended.ExtSubmissionQueryService
 import ac.uk.ebi.biostd.submission.domain.extended.ExtSubmissionService
@@ -25,6 +24,7 @@ import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQuerySer
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 import uk.ac.ebi.biostd.persistence.common.service.TransferLogDataService
+import uk.ac.ebi.biostd.persistence.filesystem.api.FileStorageService
 
 @Suppress("LongParameterList")
 @Configuration

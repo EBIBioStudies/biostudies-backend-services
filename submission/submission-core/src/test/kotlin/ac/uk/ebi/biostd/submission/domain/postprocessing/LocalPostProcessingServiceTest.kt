@@ -1,8 +1,6 @@
 package ac.uk.ebi.biostd.submission.domain.postprocessing
 
 import ac.uk.ebi.biostd.persistence.doc.db.data.SubmissionFilesDocDataRepository
-import ac.uk.ebi.biostd.persistence.filesystem.api.FileStorageService
-import ac.uk.ebi.biostd.persistence.filesystem.pagetab.PageTabService
 import ac.uk.ebi.biostd.submission.service.DoiService
 import io.mockk.Called
 import io.mockk.clearAllMocks
@@ -38,6 +36,8 @@ import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequestFile
 import uk.ac.ebi.biostd.persistence.common.service.StatsDataService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestFilesPersistenceService
+import uk.ac.ebi.biostd.persistence.filesystem.api.FileStorageService
+import uk.ac.ebi.biostd.persistence.filesystem.pagetab.PageTabService
 import uk.ac.ebi.biostd.test.basicExtSubmission
 import java.nio.file.Files
 import java.nio.file.Path

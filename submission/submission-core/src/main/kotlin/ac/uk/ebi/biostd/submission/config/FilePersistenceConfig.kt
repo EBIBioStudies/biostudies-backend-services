@@ -1,15 +1,6 @@
 package ac.uk.ebi.biostd.submission.config
 
 import ac.uk.ebi.biostd.persistence.doc.integration.ToSubmissionConfig
-import ac.uk.ebi.biostd.persistence.filesystem.api.FileStorageService
-import ac.uk.ebi.biostd.persistence.filesystem.api.NfsReleaseMode
-import ac.uk.ebi.biostd.persistence.filesystem.fire.FireFilesService
-import ac.uk.ebi.biostd.persistence.filesystem.fire.FireFtpService
-import ac.uk.ebi.biostd.persistence.filesystem.nfs.NfsFilesService
-import ac.uk.ebi.biostd.persistence.filesystem.nfs.NfsFtpService
-import ac.uk.ebi.biostd.persistence.filesystem.pagetab.PageTabService
-import ac.uk.ebi.biostd.persistence.filesystem.pagetab.PageTabUtil
-import ac.uk.ebi.biostd.persistence.filesystem.service.StorageService
 import ac.uk.ebi.biostd.persistence.integration.config.SqlPersistenceConfig
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
@@ -22,6 +13,15 @@ import uk.ac.ebi.biostd.extended.serialization.service.ExtSerializationService
 import uk.ac.ebi.biostd.fire.client.integration.web.FireClient
 import uk.ac.ebi.biostd.integration.SerializationService
 import uk.ac.ebi.biostd.paths.SubmissionFolderResolver
+import uk.ac.ebi.biostd.persistence.filesystem.api.FileStorageService
+import uk.ac.ebi.biostd.persistence.filesystem.api.NfsReleaseMode
+import uk.ac.ebi.biostd.persistence.filesystem.fire.FireFilesService
+import uk.ac.ebi.biostd.persistence.filesystem.fire.FireFtpService
+import uk.ac.ebi.biostd.persistence.filesystem.nfs.NfsFilesService
+import uk.ac.ebi.biostd.persistence.filesystem.nfs.NfsFtpService
+import uk.ac.ebi.biostd.persistence.filesystem.pagetab.PageTabService
+import uk.ac.ebi.biostd.persistence.filesystem.pagetab.PageTabUtil
+import uk.ac.ebi.biostd.persistence.filesystem.service.StorageService
 import java.io.File
 
 @Configuration
