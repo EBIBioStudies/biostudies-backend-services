@@ -1,12 +1,12 @@
-package uk.ac.ebi.scheduler.pmc.exporter.cli
+package uk.ac.ebi.biostd.scheduler.pmc.exporter.cli
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import mu.KotlinLogging
 import org.apache.commons.net.PrintCommandListener
 import org.apache.commons.net.ftp.FTPClient
-import uk.ac.ebi.scheduler.pmc.exporter.config.ApplicationProperties
-import uk.ac.ebi.scheduler.pmc.exporter.config.BUFFER_SIZE
+import uk.ac.ebi.biostd.scheduler.pmc.exporter.config.ApplicationProperties
+import uk.ac.ebi.biostd.scheduler.pmc.exporter.config.BUFFER_SIZE
 import java.io.InputStream
 import java.io.PrintWriter
 import java.io.Writer

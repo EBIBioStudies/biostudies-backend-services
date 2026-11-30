@@ -1,4 +1,4 @@
-package uk.ac.ebi.scheduler.pmc.exporter.persistence
+package uk.ac.ebi.biostd.scheduler.pmc.exporter.persistence
 
 import ac.uk.ebi.biostd.persistence.doc.model.DocSubmission
 import kotlinx.coroutines.Dispatchers
@@ -15,7 +15,7 @@ import org.springframework.data.mongodb.core.ReactiveMongoTemplate
 import org.springframework.data.mongodb.core.aggregation.Aggregation
 import org.springframework.data.mongodb.core.aggregation.Aggregation.newAggregation
 import org.springframework.data.mongodb.core.query.Criteria.where
-import uk.ac.ebi.scheduler.pmc.exporter.model.PmcData
+import uk.ac.ebi.biostd.scheduler.pmc.exporter.model.PmcData
 import java.time.Duration
 import java.time.Instant
 

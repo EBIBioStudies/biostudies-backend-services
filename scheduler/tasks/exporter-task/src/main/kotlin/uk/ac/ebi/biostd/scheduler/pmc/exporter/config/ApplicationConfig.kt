@@ -1,4 +1,4 @@
-package uk.ac.ebi.scheduler.pmc.exporter.config
+package uk.ac.ebi.biostd.scheduler.pmc.exporter.config
 
 import com.fasterxml.jackson.databind.SerializationFeature.INDENT_OUTPUT
 import com.fasterxml.jackson.dataformat.xml.JacksonXmlModule
@@ -18,13 +18,13 @@ import uk.ac.ebi.biostd.extended.mapping.to.ToSubmissionMapper
 import uk.ac.ebi.biostd.extended.serialization.integration.ExtSerializationConfig
 import uk.ac.ebi.biostd.extended.serialization.service.ExtSerializationService
 import uk.ac.ebi.biostd.integration.SerializationService
+import uk.ac.ebi.biostd.scheduler.pmc.exporter.ExporterExecutor
+import uk.ac.ebi.biostd.scheduler.pmc.exporter.persistence.PmcDataRepository
+import uk.ac.ebi.biostd.scheduler.pmc.exporter.persistence.PmcRepository
+import uk.ac.ebi.biostd.scheduler.pmc.exporter.service.ExporterService
+import uk.ac.ebi.biostd.scheduler.pmc.exporter.service.PmcExporterService
+import uk.ac.ebi.biostd.scheduler.pmc.exporter.service.PublicOnlyExporterService
 import uk.ac.ebi.biostd.serialization.common.FilesResolver
-import uk.ac.ebi.scheduler.pmc.exporter.ExporterExecutor
-import uk.ac.ebi.scheduler.pmc.exporter.persistence.PmcDataRepository
-import uk.ac.ebi.scheduler.pmc.exporter.persistence.PmcRepository
-import uk.ac.ebi.scheduler.pmc.exporter.service.ExporterService
-import uk.ac.ebi.scheduler.pmc.exporter.service.PmcExporterService
-import uk.ac.ebi.scheduler.pmc.exporter.service.PublicOnlyExporterService
 import java.io.File
 
 internal const val BUFFER_SIZE = 1024 * 1024

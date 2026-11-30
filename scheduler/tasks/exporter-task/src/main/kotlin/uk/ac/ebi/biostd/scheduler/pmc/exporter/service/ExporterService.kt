@@ -1,4 +1,4 @@
-package uk.ac.ebi.scheduler.pmc.exporter.service
+package uk.ac.ebi.biostd.scheduler.pmc.exporter.service
 
 import kotlinx.coroutines.runBlocking
 

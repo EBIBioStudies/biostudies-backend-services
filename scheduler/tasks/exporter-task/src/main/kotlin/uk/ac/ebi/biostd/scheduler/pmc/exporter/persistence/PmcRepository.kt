@@ -1,11 +1,11 @@
-package uk.ac.ebi.scheduler.pmc.exporter.persistence
+package uk.ac.ebi.biostd.scheduler.pmc.exporter.persistence
 
 import ac.uk.ebi.biostd.persistence.doc.model.DocSubmission
 import kotlinx.coroutines.flow.Flow
 import org.bson.types.ObjectId
 import org.springframework.data.mongodb.repository.Query
 import org.springframework.data.repository.kotlin.CoroutineCrudRepository
-import uk.ac.ebi.scheduler.pmc.exporter.model.PmcData
+import uk.ac.ebi.biostd.scheduler.pmc.exporter.model.PmcData
 
 interface PmcRepository : CoroutineCrudRepository<DocSubmission, ObjectId> {
     @Query(

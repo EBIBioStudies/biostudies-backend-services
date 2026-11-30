@@ -1,4 +1,4 @@
-package uk.ac.ebi.scheduler.pmc.exporter.config
+package uk.ac.ebi.biostd.scheduler.pmc.exporter.config
 
 import org.springframework.boot.context.properties.ConfigurationProperties
 import org.springframework.boot.context.properties.NestedConfigurationProperty

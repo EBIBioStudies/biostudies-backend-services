@@ -1,4 +1,4 @@
-package uk.ac.ebi.scheduler.pmc.exporter.model
+package uk.ac.ebi.biostd.scheduler.pmc.exporter.model
 
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement

@@ -1,4 +1,4 @@
-package uk.ac.ebi.scheduler.pmc.exporter.service
+package uk.ac.ebi.biostd.scheduler.pmc.exporter.service
 
 import com.fasterxml.jackson.dataformat.xml.XmlMapper
 import kotlinx.coroutines.Dispatchers
@@ -11,13 +11,13 @@ import mu.KotlinLogging
 import uk.ac.ebi.biostd.coroutines.SuspendRetryTemplate
 import uk.ac.ebi.biostd.coroutines.concurrently
 import uk.ac.ebi.biostd.coroutines.every
-import uk.ac.ebi.scheduler.pmc.exporter.cli.BioStudiesFtpClient
-import uk.ac.ebi.scheduler.pmc.exporter.config.ApplicationProperties
-import uk.ac.ebi.scheduler.pmc.exporter.mapping.toLink
-import uk.ac.ebi.scheduler.pmc.exporter.model.Link
-import uk.ac.ebi.scheduler.pmc.exporter.model.Links
-import uk.ac.ebi.scheduler.pmc.exporter.model.PmcData
-import uk.ac.ebi.scheduler.pmc.exporter.persistence.PmcDataRepository
+import uk.ac.ebi.biostd.scheduler.pmc.exporter.cli.BioStudiesFtpClient
+import uk.ac.ebi.biostd.scheduler.pmc.exporter.config.ApplicationProperties
+import uk.ac.ebi.biostd.scheduler.pmc.exporter.mapping.toLink
+import uk.ac.ebi.biostd.scheduler.pmc.exporter.model.Link
+import uk.ac.ebi.biostd.scheduler.pmc.exporter.model.Links
+import uk.ac.ebi.biostd.scheduler.pmc.exporter.model.PmcData
+import uk.ac.ebi.biostd.scheduler.pmc.exporter.persistence.PmcDataRepository
 import java.util.concurrent.atomic.AtomicInteger
 
 internal const val CHUNK_SIZE = 4000

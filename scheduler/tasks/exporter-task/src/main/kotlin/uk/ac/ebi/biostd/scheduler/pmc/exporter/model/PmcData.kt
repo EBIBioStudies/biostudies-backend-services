@@ -1,4 +1,4 @@
-package uk.ac.ebi.scheduler.pmc.exporter.model
+package uk.ac.ebi.biostd.scheduler.pmc.exporter.model
 
 data class PmcData(
     val accNo: String,

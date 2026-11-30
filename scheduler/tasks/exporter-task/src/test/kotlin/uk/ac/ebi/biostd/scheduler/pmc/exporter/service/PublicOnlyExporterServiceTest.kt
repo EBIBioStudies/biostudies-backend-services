@@ -1,4 +1,4 @@
-package uk.ac.ebi.scheduler.pmc.exporter.service
+package uk.ac.ebi.biostd.scheduler.pmc.exporter.service
 
 import io.github.glytching.junit.extension.folder.TemporaryFolder
 import io.github.glytching.junit.extension.folder.TemporaryFolderExtension
@@ -21,9 +21,9 @@ import uk.ac.ebi.biostd.dsl.json.jsonObj
 import uk.ac.ebi.biostd.extended.mapping.to.ToSubmissionMapper
 import uk.ac.ebi.biostd.integration.SerializationService
 import uk.ac.ebi.biostd.integration.SubFormat.Companion.JSON_PRETTY
+import uk.ac.ebi.biostd.scheduler.pmc.exporter.config.ApplicationProperties
+import uk.ac.ebi.biostd.scheduler.pmc.exporter.config.BioStudies
 import uk.ac.ebi.biostd.test.basicExtSubmission
-import uk.ac.ebi.scheduler.pmc.exporter.config.ApplicationProperties
-import uk.ac.ebi.scheduler.pmc.exporter.config.BioStudies
 import java.nio.file.Paths
 
 @ExtendWith(MockKExtension::class, TemporaryFolderExtension::class)
