@@ -1,4 +1,4 @@
-package uk.ac.ebi.io.builder
+package uk.ac.ebi.biostd.io.builder
 
 import mu.KotlinLogging
 import uk.ac.ebi.biostd.extended.model.ExtSubmission
@@ -6,9 +6,16 @@ import uk.ac.ebi.biostd.extended.model.allInnerSubmissionFiles
 import uk.ac.ebi.biostd.fire.client.integration.web.FireClient
 import uk.ac.ebi.biostd.ftp.FtpClient
 import uk.ac.ebi.biostd.io.sources.AdminUpdateFilesSource
+import uk.ac.ebi.biostd.io.sources.DbFilesSource
 import uk.ac.ebi.biostd.io.sources.FileSourcesList
+import uk.ac.ebi.biostd.io.sources.FilesListSource
 import uk.ac.ebi.biostd.io.sources.FilesSource
+import uk.ac.ebi.biostd.io.sources.FtpSource
+import uk.ac.ebi.biostd.io.sources.GroupPathSource
+import uk.ac.ebi.biostd.io.sources.PathSource
 import uk.ac.ebi.biostd.io.sources.SourcesList
+import uk.ac.ebi.biostd.io.sources.SubmissionFilesSource
+import uk.ac.ebi.biostd.io.sources.UserPathSource
 import uk.ac.ebi.biostd.paths.FILES_PATH
 import uk.ac.ebi.biostd.paths.FolderType
 import uk.ac.ebi.biostd.paths.SubmissionFolderResolver
@@ -16,13 +23,6 @@ import uk.ac.ebi.biostd.persistence.common.service.SubmissionFilesPersistenceSer
 import uk.ac.ebi.biostd.security.integration.model.api.FtpUserFolder
 import uk.ac.ebi.biostd.security.integration.model.api.NfsUserFolder
 import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
-import uk.ac.ebi.io.sources.DbFilesSource
-import uk.ac.ebi.io.sources.FilesListSource
-import uk.ac.ebi.io.sources.FtpSource
-import uk.ac.ebi.io.sources.GroupPathSource
-import uk.ac.ebi.io.sources.PathSource
-import uk.ac.ebi.io.sources.SubmissionFilesSource
-import uk.ac.ebi.io.sources.UserPathSource
 import java.io.File
 import java.nio.file.Path
 

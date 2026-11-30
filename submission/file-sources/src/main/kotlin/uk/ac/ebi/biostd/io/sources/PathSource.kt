@@ -1,13 +1,12 @@
-package uk.ac.ebi.io.sources
+package uk.ac.ebi.biostd.io.sources
 
 import uk.ac.ebi.biostd.base.remove
 import uk.ac.ebi.biostd.extended.model.ExtAttribute
 import uk.ac.ebi.biostd.extended.model.ExtFile
 import uk.ac.ebi.biostd.extended.model.FileSourceType.USER
 import uk.ac.ebi.biostd.extended.model.NfsFile
-import uk.ac.ebi.biostd.io.sources.FilesSource
+import uk.ac.ebi.biostd.io.builder.createFile
 import uk.ac.ebi.biostd.model.constants.FileFields.DIRECTORY_TYPE
-import uk.ac.ebi.io.builder.createFile
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.Path

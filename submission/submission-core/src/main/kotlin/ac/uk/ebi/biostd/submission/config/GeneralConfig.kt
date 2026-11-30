@@ -23,12 +23,12 @@ import uk.ac.ebi.biostd.fire.client.integration.web.FireConfig
 import uk.ac.ebi.biostd.fire.client.integration.web.S3Config
 import uk.ac.ebi.biostd.ftp.FtpClient
 import uk.ac.ebi.biostd.ftp.RetryFtpClient
+import uk.ac.ebi.biostd.io.builder.FilesSourceListBuilder
+import uk.ac.ebi.biostd.io.config.FilesSourceConfig
 import uk.ac.ebi.biostd.paths.SubmissionFolderResolver
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionFilesPersistenceService
 import uk.ac.ebi.biostd.security.integration.components.IUserPrivilegesService
 import uk.ac.ebi.biostd.serialization.common.FilesResolver
-import uk.ac.ebi.io.builder.FilesSourceListBuilder
-import uk.ac.ebi.io.config.FilesSourceConfig
 import java.io.File
 import kotlin.time.Duration.Companion.minutes
 

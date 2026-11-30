@@ -1,4 +1,4 @@
-package uk.ac.ebi.io.sources
+package uk.ac.ebi.biostd.io.sources
 
 import kotlinx.coroutines.test.runTest
 import org.assertj.core.api.Assertions.assertThat

@@ -16,6 +16,7 @@ import org.junit.jupiter.api.extension.ExtendWith
 import uk.ac.ebi.biostd.extended.model.StorageMode
 import uk.ac.ebi.biostd.fire.client.integration.web.FireClient
 import uk.ac.ebi.biostd.ftp.FtpClient
+import uk.ac.ebi.biostd.io.builder.FilesSourceListBuilder
 import uk.ac.ebi.biostd.io.sources.PreferredSource.SUBMISSION
 import uk.ac.ebi.biostd.io.sources.SourcesList
 import uk.ac.ebi.biostd.paths.FolderType
@@ -26,7 +27,6 @@ import uk.ac.ebi.biostd.security.integration.model.api.GroupFolder
 import uk.ac.ebi.biostd.security.integration.model.api.NfsUserFolder
 import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 import uk.ac.ebi.biostd.test.basicExtSubmission
-import uk.ac.ebi.io.builder.FilesSourceListBuilder
 import java.nio.file.Paths
 import java.time.LocalDateTime
 

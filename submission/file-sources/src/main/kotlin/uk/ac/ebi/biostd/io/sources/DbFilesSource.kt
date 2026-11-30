@@ -1,10 +1,9 @@
-package uk.ac.ebi.io.sources
+package uk.ac.ebi.biostd.io.sources
 
 import uk.ac.ebi.biostd.extended.model.ExtAttribute
 import uk.ac.ebi.biostd.extended.model.ExtFile
 import uk.ac.ebi.biostd.extended.model.ExtFileType.FILE
 import uk.ac.ebi.biostd.extended.model.FireFile
-import uk.ac.ebi.biostd.io.sources.FilesSource
 import uk.ac.ebi.biostd.model.constants.FileFields
 import uk.ac.ebi.biostd.model.constants.FileFields.DB_ID
 import uk.ac.ebi.biostd.model.constants.FileFields.DB_MD5

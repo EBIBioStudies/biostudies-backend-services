@@ -1,4 +1,4 @@
-package uk.ac.ebi.io.builder
+package uk.ac.ebi.biostd.io.builder
 
 import uk.ac.ebi.biostd.extended.model.ExtAttribute
 import uk.ac.ebi.biostd.extended.model.ExtFileType

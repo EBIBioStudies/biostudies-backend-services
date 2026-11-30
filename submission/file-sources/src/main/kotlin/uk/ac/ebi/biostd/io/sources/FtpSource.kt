@@ -1,4 +1,4 @@
-package uk.ac.ebi.io.sources
+package uk.ac.ebi.biostd.io.sources
 
 import org.apache.commons.net.ftp.FTPFile
 import uk.ac.ebi.biostd.extended.model.ExtAttribute
@@ -6,9 +6,8 @@ import uk.ac.ebi.biostd.extended.model.ExtFile
 import uk.ac.ebi.biostd.extended.model.ExtFileType.DIR
 import uk.ac.ebi.biostd.extended.model.ExtFileType.FILE
 import uk.ac.ebi.biostd.ftp.FtpClient
-import uk.ac.ebi.biostd.io.sources.FilesSource
+import uk.ac.ebi.biostd.io.builder.createFile
 import uk.ac.ebi.biostd.model.constants.FileFields
-import uk.ac.ebi.io.builder.createFile
 import java.io.File
 import java.nio.file.Path
 import kotlin.io.path.createTempFile

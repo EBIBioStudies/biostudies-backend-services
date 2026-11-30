@@ -1,4 +1,4 @@
-package uk.ac.ebi.io.sources
+package uk.ac.ebi.biostd.io.sources
 
 import io.github.glytching.junit.extension.folder.TemporaryFolder
 import io.github.glytching.junit.extension.folder.TemporaryFolderExtension
