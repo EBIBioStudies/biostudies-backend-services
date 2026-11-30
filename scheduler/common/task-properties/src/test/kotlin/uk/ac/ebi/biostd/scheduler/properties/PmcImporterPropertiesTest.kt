@@ -1,11 +1,11 @@
-package ac.uk.ebi.scheduler.properties
+package uk.ac.ebi.biostd.scheduler.properties
 
-import ac.uk.ebi.scheduler.common.javaCmd
 import io.mockk.every
 import io.mockk.mockkStatic
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import uk.ac.ebi.biostd.scheduler.common.javaCmd
 
 const val LOAD_FOLDER = "/loadPath"
 const val LOAD_FILE = "import.gz"

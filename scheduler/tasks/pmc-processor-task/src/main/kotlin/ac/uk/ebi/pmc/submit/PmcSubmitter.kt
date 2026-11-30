@@ -3,7 +3,6 @@ package ac.uk.ebi.pmc.submit
 import ac.uk.ebi.pmc.persistence.docs.SubmissionDocument
 import ac.uk.ebi.pmc.persistence.domain.ErrorsService
 import ac.uk.ebi.pmc.persistence.domain.SubmissionService
-import ac.uk.ebi.scheduler.properties.PmcMode
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.toList
@@ -16,6 +15,7 @@ import uk.ac.ebi.biostd.coroutines.chunked
 import uk.ac.ebi.biostd.coroutines.concurrently
 import uk.ac.ebi.biostd.extended.model.StorageMode
 import uk.ac.ebi.biostd.model.SubmissionId
+import uk.ac.ebi.biostd.scheduler.properties.PmcMode
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.time.ExperimentalTime

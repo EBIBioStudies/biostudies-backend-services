@@ -1,12 +1,12 @@
-package ac.uk.ebi.scheduler.properties
+package uk.ac.ebi.biostd.scheduler.properties
 
-import ac.uk.ebi.scheduler.common.javaCmd
-import ac.uk.ebi.scheduler.properties.ReleaserMode.NOTIFY
 import io.mockk.every
 import io.mockk.mockkStatic
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import uk.ac.ebi.biostd.scheduler.common.javaCmd
+import uk.ac.ebi.biostd.scheduler.properties.ReleaserMode.NOTIFY
 
 class SubmissionReleaserPropertiesTest {
     @BeforeEach

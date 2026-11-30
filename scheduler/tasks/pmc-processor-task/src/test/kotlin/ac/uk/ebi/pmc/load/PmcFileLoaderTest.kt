@@ -14,7 +14,6 @@ import ac.uk.ebi.pmc.persistence.repository.ErrorsRepository
 import ac.uk.ebi.pmc.persistence.repository.InputFilesDocRepository
 import ac.uk.ebi.pmc.persistence.repository.SubmissionDocRepository
 import ac.uk.ebi.pmc.processedSubmission
-import ac.uk.ebi.scheduler.properties.PmcMode.LOAD
 import com.github.tomakehurst.wiremock.WireMockServer
 import com.github.tomakehurst.wiremock.client.WireMock.aResponse
 import com.github.tomakehurst.wiremock.client.WireMock.post
@@ -52,6 +51,7 @@ import uk.ac.ebi.biostd.integration.SerializationService
 import uk.ac.ebi.biostd.integration.SubFormat
 import uk.ac.ebi.biostd.io.ext.gZipTo
 import uk.ac.ebi.biostd.model.constants.APPLICATION_JSON
+import uk.ac.ebi.biostd.scheduler.properties.PmcMode.LOAD
 import uk.ac.ebi.biostd.util.collections.second
 import java.net.HttpURLConnection.HTTP_OK
 import java.time.Duration.ofSeconds

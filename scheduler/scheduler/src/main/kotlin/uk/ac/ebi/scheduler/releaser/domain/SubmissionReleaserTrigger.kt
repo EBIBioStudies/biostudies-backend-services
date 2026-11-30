@@ -1,9 +1,5 @@
 package uk.ac.ebi.scheduler.releaser.domain
 
-import ac.uk.ebi.scheduler.properties.ReleaserMode
-import ac.uk.ebi.scheduler.properties.ReleaserMode.NOTIFY
-import ac.uk.ebi.scheduler.properties.ReleaserMode.RELEASE
-import ac.uk.ebi.scheduler.properties.SubmissionReleaserProperties
 import mu.KotlinLogging
 import uk.ac.ebi.biostd.client.cluster.api.ClusterClient
 import uk.ac.ebi.biostd.client.cluster.model.CoresSpec.FOUR_CORES
@@ -12,6 +8,10 @@ import uk.ac.ebi.biostd.client.cluster.model.JobSpec
 import uk.ac.ebi.biostd.client.cluster.model.MemorySpec.Companion.EIGHT_GB
 import uk.ac.ebi.biostd.commons.http.slack.NotificationsSender
 import uk.ac.ebi.biostd.commons.http.slack.Report
+import uk.ac.ebi.biostd.scheduler.properties.ReleaserMode
+import uk.ac.ebi.biostd.scheduler.properties.ReleaserMode.NOTIFY
+import uk.ac.ebi.biostd.scheduler.properties.ReleaserMode.RELEASE
+import uk.ac.ebi.biostd.scheduler.properties.SubmissionReleaserProperties
 import uk.ac.ebi.scheduler.common.SYSTEM_NAME
 import uk.ac.ebi.scheduler.common.properties.AppProperties
 import uk.ac.ebi.scheduler.releaser.api.SubmissionReleaserProperties as SchedulerReleaserProps

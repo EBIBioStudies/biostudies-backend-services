@@ -23,7 +23,6 @@ import ac.uk.ebi.pmc.persistence.docs.SubmissionStatus.PROCESSED
 import ac.uk.ebi.pmc.persistence.repository.ErrorsRepository
 import ac.uk.ebi.pmc.persistence.repository.SubFileDocRepository
 import ac.uk.ebi.pmc.persistence.repository.SubmissionDocRepository
-import ac.uk.ebi.scheduler.properties.PmcMode
 import com.github.tomakehurst.wiremock.WireMockServer
 import com.github.tomakehurst.wiremock.client.WireMock
 import com.github.tomakehurst.wiremock.client.WireMock.aResponse
@@ -56,6 +55,7 @@ import uk.ac.ebi.biostd.db.MINIMUM_RUNNING_TIME
 import uk.ac.ebi.biostd.db.MONGO_VERSION
 import uk.ac.ebi.biostd.dsl.json.toJsonQuote
 import uk.ac.ebi.biostd.model.constants.APPLICATION_JSON
+import uk.ac.ebi.biostd.scheduler.properties.PmcMode
 import uk.ac.ebi.biostd.test.createFile
 import java.net.HttpURLConnection.HTTP_BAD_REQUEST
 import java.net.HttpURLConnection.HTTP_OK

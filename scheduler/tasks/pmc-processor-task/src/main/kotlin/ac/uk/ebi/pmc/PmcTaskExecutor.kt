@@ -3,12 +3,6 @@ package ac.uk.ebi.pmc
 import ac.uk.ebi.pmc.load.PmcFileLoader
 import ac.uk.ebi.pmc.process.PmcProcessor
 import ac.uk.ebi.pmc.submit.PmcSubmitter
-import ac.uk.ebi.scheduler.properties.PmcImporterProperties
-import ac.uk.ebi.scheduler.properties.PmcMode
-import ac.uk.ebi.scheduler.properties.PmcMode.LOAD
-import ac.uk.ebi.scheduler.properties.PmcMode.PROCESS
-import ac.uk.ebi.scheduler.properties.PmcMode.SUBMIT
-import ac.uk.ebi.scheduler.properties.PmcMode.SUBMIT_SINGLE
 import kotlinx.coroutines.runBlocking
 import mu.KotlinLogging
 import org.springframework.beans.factory.getBean
@@ -17,6 +11,12 @@ import org.springframework.context.ApplicationContextAware
 import uk.ac.ebi.biostd.commons.http.slack.Alert
 import uk.ac.ebi.biostd.commons.http.slack.NotificationsSender
 import uk.ac.ebi.biostd.commons.http.slack.Report
+import uk.ac.ebi.biostd.scheduler.properties.PmcImporterProperties
+import uk.ac.ebi.biostd.scheduler.properties.PmcMode
+import uk.ac.ebi.biostd.scheduler.properties.PmcMode.LOAD
+import uk.ac.ebi.biostd.scheduler.properties.PmcMode.PROCESS
+import uk.ac.ebi.biostd.scheduler.properties.PmcMode.SUBMIT
+import uk.ac.ebi.biostd.scheduler.properties.PmcMode.SUBMIT_SINGLE
 
 private const val SYSTEM = "PMC_PROCESSOR"
 private val logger = KotlinLogging.logger {}

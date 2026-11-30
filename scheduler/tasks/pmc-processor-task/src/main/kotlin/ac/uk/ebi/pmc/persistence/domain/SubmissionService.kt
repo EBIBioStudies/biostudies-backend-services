@@ -12,7 +12,6 @@ import ac.uk.ebi.pmc.persistence.docs.SubmissionStatus.SUBMITTING
 import ac.uk.ebi.pmc.persistence.repository.SubFileDataRepository
 import ac.uk.ebi.pmc.persistence.repository.SubmissionDataRepository
 import ac.uk.ebi.pmc.persistence.utils.PmcUtils
-import ac.uk.ebi.scheduler.properties.PmcMode
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -25,6 +24,7 @@ import uk.ac.ebi.biostd.integration.SerializationService
 import uk.ac.ebi.biostd.integration.SubFormat.Companion.JSON
 import uk.ac.ebi.biostd.model.Submission
 import uk.ac.ebi.biostd.model.SubmissionId
+import uk.ac.ebi.biostd.scheduler.properties.PmcMode
 import java.io.File
 
 private val logger = KotlinLogging.logger {}

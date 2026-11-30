@@ -9,7 +9,6 @@ import ac.uk.ebi.pmc.persistence.repository.SubFileDataRepository
 import ac.uk.ebi.pmc.persistence.repository.SubFileDocRepository
 import ac.uk.ebi.pmc.persistence.repository.SubmissionDataRepository
 import ac.uk.ebi.pmc.persistence.repository.SubmissionDocRepository
-import ac.uk.ebi.scheduler.properties.PmcImporterProperties
 import com.mongodb.reactivestreams.client.MongoClient
 import com.mongodb.reactivestreams.client.MongoClients
 import kotlinx.coroutines.runBlocking
@@ -21,6 +20,7 @@ import org.springframework.context.annotation.Configuration
 import org.springframework.data.mongodb.config.AbstractReactiveMongoConfiguration
 import org.springframework.data.mongodb.core.ReactiveMongoTemplate
 import org.springframework.data.mongodb.repository.config.EnableReactiveMongoRepositories
+import uk.ac.ebi.biostd.scheduler.properties.PmcImporterProperties
 
 const val ERRORS_COL = "pmc_errors"
 const val SUBMISSION_COL = "pmc_submissions"

@@ -1,7 +1,7 @@
-package ac.uk.ebi.scheduler.properties
+package uk.ac.ebi.biostd.scheduler.properties
 
-import ac.uk.ebi.scheduler.common.JavaAppProperties
-import ac.uk.ebi.scheduler.common.javaCmd
+import uk.ac.ebi.biostd.scheduler.common.JavaAppProperties
+import uk.ac.ebi.biostd.scheduler.common.javaCmd
 
 class StatsReporterProperties : JavaAppProperties {
     override fun asCmd(

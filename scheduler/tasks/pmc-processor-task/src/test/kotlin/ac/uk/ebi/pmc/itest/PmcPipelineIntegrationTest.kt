@@ -10,8 +10,6 @@ import ac.uk.ebi.pmc.persistence.repository.ErrorsRepository
 import ac.uk.ebi.pmc.persistence.repository.InputFilesDocRepository
 import ac.uk.ebi.pmc.persistence.repository.SubFileDocRepository
 import ac.uk.ebi.pmc.persistence.repository.SubmissionDocRepository
-import ac.uk.ebi.scheduler.properties.PmcImporterProperties
-import ac.uk.ebi.scheduler.properties.PmcMode
 import com.github.tomakehurst.wiremock.WireMockServer
 import com.github.tomakehurst.wiremock.client.WireMock.aMultipart
 import com.github.tomakehurst.wiremock.client.WireMock.aResponse
@@ -66,6 +64,8 @@ import uk.ac.ebi.biostd.model.constants.SUBFORMAT
 import uk.ac.ebi.biostd.model.constants.SUBMISSIONS
 import uk.ac.ebi.biostd.model.extensions.releaseDate
 import uk.ac.ebi.biostd.model.extensions.title
+import uk.ac.ebi.biostd.scheduler.properties.PmcImporterProperties
+import uk.ac.ebi.biostd.scheduler.properties.PmcMode
 import java.io.File
 import java.time.Duration.ofSeconds
 

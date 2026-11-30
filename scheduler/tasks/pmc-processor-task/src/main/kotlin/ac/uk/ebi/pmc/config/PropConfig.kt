@@ -1,10 +1,10 @@
 package ac.uk.ebi.pmc.config
 
-import ac.uk.ebi.scheduler.properties.PmcImporterProperties
 import org.springframework.boot.context.properties.ConfigurationProperties
 import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
+import uk.ac.ebi.biostd.scheduler.properties.PmcImporterProperties
 
 @Configuration
 @EnableConfigurationProperties

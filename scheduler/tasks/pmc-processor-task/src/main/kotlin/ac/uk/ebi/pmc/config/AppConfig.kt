@@ -13,7 +13,6 @@ import ac.uk.ebi.pmc.persistence.repository.SubmissionDataRepository
 import ac.uk.ebi.pmc.process.ProcessorConfig
 import ac.uk.ebi.pmc.process.util.FileDownloader
 import ac.uk.ebi.pmc.submit.SubmitterConfig
-import ac.uk.ebi.scheduler.properties.PmcImporterProperties
 import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
@@ -21,6 +20,7 @@ import org.springframework.context.annotation.Import
 import uk.ac.ebi.biostd.common.SerializationConfig
 import uk.ac.ebi.biostd.commons.http.slack.NotificationsSender
 import uk.ac.ebi.biostd.integration.SerializationService
+import uk.ac.ebi.biostd.scheduler.properties.PmcImporterProperties
 
 @Configuration
 @Import(

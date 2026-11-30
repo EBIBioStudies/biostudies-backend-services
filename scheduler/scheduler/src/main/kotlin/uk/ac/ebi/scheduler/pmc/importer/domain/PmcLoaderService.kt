@@ -1,11 +1,5 @@
 package uk.ac.ebi.scheduler.pmc.importer.domain
 
-import ac.uk.ebi.scheduler.properties.PmcImporterProperties
-import ac.uk.ebi.scheduler.properties.PmcMode
-import ac.uk.ebi.scheduler.properties.PmcMode.LOAD
-import ac.uk.ebi.scheduler.properties.PmcMode.PROCESS
-import ac.uk.ebi.scheduler.properties.PmcMode.SUBMIT
-import ac.uk.ebi.scheduler.properties.PmcMode.SUBMIT_SINGLE
 import mu.KotlinLogging
 import uk.ac.ebi.biostd.client.cluster.api.ClusterClient
 import uk.ac.ebi.biostd.client.cluster.model.CoresSpec.EIGHT_CORES
@@ -16,6 +10,12 @@ import uk.ac.ebi.biostd.client.cluster.model.MemorySpec
 import uk.ac.ebi.biostd.client.cluster.model.MemorySpec.Companion.EIGHT_GB
 import uk.ac.ebi.biostd.commons.http.slack.NotificationsSender
 import uk.ac.ebi.biostd.commons.http.slack.Report
+import uk.ac.ebi.biostd.scheduler.properties.PmcImporterProperties
+import uk.ac.ebi.biostd.scheduler.properties.PmcMode
+import uk.ac.ebi.biostd.scheduler.properties.PmcMode.LOAD
+import uk.ac.ebi.biostd.scheduler.properties.PmcMode.PROCESS
+import uk.ac.ebi.biostd.scheduler.properties.PmcMode.SUBMIT
+import uk.ac.ebi.biostd.scheduler.properties.PmcMode.SUBMIT_SINGLE
 import uk.ac.ebi.scheduler.common.SYSTEM_NAME
 import uk.ac.ebi.scheduler.common.properties.AppProperties
 import uk.ac.ebi.scheduler.pmc.importer.api.PmcProcessorProp

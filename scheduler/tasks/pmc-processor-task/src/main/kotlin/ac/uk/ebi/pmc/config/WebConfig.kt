@@ -1,13 +1,13 @@
 package ac.uk.ebi.pmc.config
 
 import ac.uk.ebi.pmc.client.PmcApi
-import ac.uk.ebi.scheduler.properties.PmcImporterProperties
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import okhttp3.logging.HttpLoggingInterceptor.Level.BASIC
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import retrofit2.Retrofit
+import uk.ac.ebi.biostd.scheduler.properties.PmcImporterProperties
 import java.util.concurrent.TimeUnit
 
 @Configuration

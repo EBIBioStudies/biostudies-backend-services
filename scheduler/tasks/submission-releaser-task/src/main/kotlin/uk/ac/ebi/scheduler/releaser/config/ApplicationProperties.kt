@@ -1,9 +1,9 @@
 package uk.ac.ebi.scheduler.releaser.config
 
-import ac.uk.ebi.scheduler.properties.ReleaserMode
 import org.springframework.boot.context.properties.ConfigurationProperties
 import org.springframework.boot.context.properties.NestedConfigurationProperty
 import org.springframework.stereotype.Component
+import uk.ac.ebi.biostd.scheduler.properties.ReleaserMode
 
 @ConfigurationProperties(prefix = "app")
 @Component

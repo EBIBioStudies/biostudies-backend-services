@@ -1,13 +1,13 @@
-package ac.uk.ebi.scheduler.properties
+package uk.ac.ebi.biostd.scheduler.properties
 
-import ac.uk.ebi.scheduler.common.javaCmd
-import ac.uk.ebi.scheduler.properties.ExporterMode.PMC
-import ac.uk.ebi.scheduler.properties.ExporterMode.PUBLIC_ONLY
 import io.mockk.every
 import io.mockk.mockkStatic
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import uk.ac.ebi.biostd.scheduler.common.javaCmd
+import uk.ac.ebi.biostd.scheduler.properties.ExporterMode.PMC
+import uk.ac.ebi.biostd.scheduler.properties.ExporterMode.PUBLIC_ONLY
 
 class ExporterPropertiesTest {
     @BeforeEach

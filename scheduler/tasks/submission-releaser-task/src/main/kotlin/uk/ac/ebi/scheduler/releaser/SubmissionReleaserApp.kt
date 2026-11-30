@@ -1,7 +1,5 @@
 package uk.ac.ebi.scheduler.releaser
 
-import ac.uk.ebi.scheduler.properties.ReleaserMode.NOTIFY
-import ac.uk.ebi.scheduler.properties.ReleaserMode.RELEASE
 import kotlinx.coroutines.runBlocking
 import org.springframework.boot.CommandLineRunner
 import org.springframework.boot.autoconfigure.SpringBootApplication
@@ -10,6 +8,8 @@ import org.springframework.boot.runApplication
 import org.springframework.context.ApplicationContext
 import org.springframework.context.ApplicationContextAware
 import org.springframework.data.mongodb.repository.config.EnableMongoRepositories
+import uk.ac.ebi.biostd.scheduler.properties.ReleaserMode.NOTIFY
+import uk.ac.ebi.biostd.scheduler.properties.ReleaserMode.RELEASE
 import uk.ac.ebi.scheduler.releaser.config.ApplicationProperties
 import uk.ac.ebi.scheduler.releaser.service.SubmissionReleaserService
 

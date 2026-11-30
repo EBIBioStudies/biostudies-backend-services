@@ -1,9 +1,9 @@
 package uk.ac.ebi.scheduler.pmc.exporter.config
 
-import ac.uk.ebi.scheduler.properties.ExporterMode
 import org.springframework.boot.context.properties.ConfigurationProperties
 import org.springframework.boot.context.properties.NestedConfigurationProperty
 import org.springframework.stereotype.Component
+import uk.ac.ebi.biostd.scheduler.properties.ExporterMode
 
 @ConfigurationProperties(prefix = "app")
 @Component

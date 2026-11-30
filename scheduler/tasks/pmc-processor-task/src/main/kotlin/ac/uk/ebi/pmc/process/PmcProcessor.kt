@@ -4,8 +4,6 @@ import ac.uk.ebi.pmc.persistence.docs.SubmissionDocument
 import ac.uk.ebi.pmc.persistence.domain.ErrorsService
 import ac.uk.ebi.pmc.persistence.domain.SubmissionService
 import ac.uk.ebi.pmc.process.util.FileDownloader
-import ac.uk.ebi.scheduler.properties.PmcImporterProperties
-import ac.uk.ebi.scheduler.properties.PmcMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.runBlocking
@@ -16,6 +14,8 @@ import uk.ac.ebi.biostd.coroutines.concurrently
 import uk.ac.ebi.biostd.integration.SerializationService
 import uk.ac.ebi.biostd.integration.SubFormat
 import uk.ac.ebi.biostd.model.Submission
+import uk.ac.ebi.biostd.scheduler.properties.PmcImporterProperties
+import uk.ac.ebi.biostd.scheduler.properties.PmcMode
 import java.io.File
 import java.nio.file.Paths
 

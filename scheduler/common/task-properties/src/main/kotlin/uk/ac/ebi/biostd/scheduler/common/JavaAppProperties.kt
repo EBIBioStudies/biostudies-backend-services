@@ -1,4 +1,4 @@
-package ac.uk.ebi.scheduler.common
+package uk.ac.ebi.biostd.scheduler.common
 
 interface JavaAppProperties {
     fun asCmd(
