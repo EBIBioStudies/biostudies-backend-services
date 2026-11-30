@@ -1,7 +1,6 @@
 package ac.uk.ebi.biostd.handlers.listeners
 
 import ac.uk.ebi.biostd.handlers.config.NOTIFICATIONS_FAILED_REQUEST_ROUTING_KEY
-import ebi.ac.uk.notifications.service.UrgentNotificationService
 import io.mockk.clearAllMocks
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -20,6 +19,7 @@ import uk.ac.ebi.biostd.common.events.BIOSTUDIES_EXCHANGE
 import uk.ac.ebi.biostd.commons.http.slack.Alert
 import uk.ac.ebi.biostd.commons.http.slack.NotificationsSender
 import uk.ac.ebi.biostd.extended.events.UrgentNotification
+import uk.ac.ebi.biostd.notifications.service.UrgentNotificationService
 
 @ExtendWith(MockKExtension::class)
 class UrgentNotificationListenerTest(

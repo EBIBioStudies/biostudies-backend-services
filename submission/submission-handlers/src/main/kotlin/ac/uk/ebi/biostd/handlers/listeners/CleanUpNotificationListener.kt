@@ -4,7 +4,6 @@ import ac.uk.ebi.biostd.handlers.common.HANDLERS_SUBSYSTEM
 import ac.uk.ebi.biostd.handlers.common.SYSTEM_NAME
 import ac.uk.ebi.biostd.handlers.config.CLEANUP_NOTIFICATIONS_QUEUE
 import ac.uk.ebi.biostd.handlers.config.NOTIFICATIONS_FAILED_REQUEST_ROUTING_KEY
-import ebi.ac.uk.notifications.service.CleanUpNotificationService
 import kotlinx.coroutines.runBlocking
 import mu.KotlinLogging
 import org.springframework.amqp.rabbit.annotation.RabbitListener
@@ -13,6 +12,7 @@ import uk.ac.ebi.biostd.common.events.BIOSTUDIES_EXCHANGE
 import uk.ac.ebi.biostd.commons.http.slack.Alert
 import uk.ac.ebi.biostd.commons.http.slack.NotificationsSender
 import uk.ac.ebi.biostd.extended.events.CleanUpNotification
+import uk.ac.ebi.biostd.notifications.service.CleanUpNotificationService
 import uk.ac.ebi.biostd.persistence.common.service.NotificationLogDataService
 
 private val logger = KotlinLogging.logger {}

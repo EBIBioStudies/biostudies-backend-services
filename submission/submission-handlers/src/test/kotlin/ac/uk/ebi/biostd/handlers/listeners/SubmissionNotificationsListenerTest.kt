@@ -2,7 +2,6 @@ package ac.uk.ebi.biostd.handlers.listeners
 
 import ac.uk.ebi.biostd.handlers.api.BioStudiesWebConsumer
 import ac.uk.ebi.biostd.handlers.config.NOTIFICATIONS_FAILED_REQUEST_ROUTING_KEY
-import ebi.ac.uk.notifications.service.RtNotificationService
 import io.mockk.called
 import io.mockk.clearAllMocks
 import io.mockk.coEvery
@@ -27,6 +26,7 @@ import uk.ac.ebi.biostd.extended.events.SubmissionMessage
 import uk.ac.ebi.biostd.extended.model.ExtCollection
 import uk.ac.ebi.biostd.extended.model.ExtSubmission
 import uk.ac.ebi.biostd.extended.model.ExtUser
+import uk.ac.ebi.biostd.notifications.service.RtNotificationService
 import uk.ac.ebi.biostd.persistence.common.service.NotificationLogDataService
 
 @ExtendWith(MockKExtension::class)

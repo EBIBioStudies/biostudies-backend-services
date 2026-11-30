@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.handlers.listeners
 
-import ebi.ac.uk.notifications.service.CleanUpNotificationService
 import io.mockk.clearAllMocks
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -12,6 +11,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import org.springframework.amqp.rabbit.core.RabbitTemplate
 import uk.ac.ebi.biostd.extended.events.CleanUpNotification
+import uk.ac.ebi.biostd.notifications.service.CleanUpNotificationService
 import uk.ac.ebi.biostd.persistence.common.service.NotificationLogDataService
 
 @ExtendWith(MockKExtension::class)
