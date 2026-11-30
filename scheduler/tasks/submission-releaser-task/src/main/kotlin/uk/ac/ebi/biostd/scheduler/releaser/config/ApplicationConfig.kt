@@ -1,4 +1,4 @@
-package uk.ac.ebi.scheduler.releaser.config
+package uk.ac.ebi.biostd.scheduler.releaser.config
 
 import ac.uk.ebi.biostd.persistence.doc.MongoDbReactiveConfig
 import ac.uk.ebi.biostd.persistence.doc.db.reactive.repositories.SubmissionReleaserRepository
@@ -11,9 +11,9 @@ import org.springframework.context.annotation.Import
 import uk.ac.ebi.biostd.client.integration.web.BioWebClient
 import uk.ac.ebi.biostd.client.integration.web.SecurityWebClient
 import uk.ac.ebi.biostd.events.config.EventsProperties
-import uk.ac.ebi.scheduler.releaser.SubmissionReleaserExecutor
-import uk.ac.ebi.scheduler.releaser.service.EventsPublisherService
-import uk.ac.ebi.scheduler.releaser.service.SubmissionReleaserService
+import uk.ac.ebi.biostd.scheduler.releaser.SubmissionReleaserExecutor
+import uk.ac.ebi.biostd.scheduler.releaser.service.EventsPublisherService
+import uk.ac.ebi.biostd.scheduler.releaser.service.SubmissionReleaserService
 
 @Configuration
 @Import(MongoDbReactiveConfig::class)

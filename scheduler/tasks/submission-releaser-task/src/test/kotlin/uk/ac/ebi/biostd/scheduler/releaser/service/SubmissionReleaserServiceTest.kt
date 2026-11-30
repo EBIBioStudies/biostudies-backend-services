@@ -1,4 +1,4 @@
-package uk.ac.ebi.scheduler.releaser.service
+package uk.ac.ebi.biostd.scheduler.releaser.service
 
 import ac.uk.ebi.biostd.persistence.doc.db.reactive.repositories.SubmissionReleaserRepository
 import ac.uk.ebi.biostd.persistence.doc.db.reactive.repositories.SubmissionRequestRepository
@@ -19,9 +19,9 @@ import org.junit.jupiter.api.extension.ExtendWith
 import uk.ac.ebi.biostd.client.integration.web.BioWebClient
 import uk.ac.ebi.biostd.model.RequestStatus
 import uk.ac.ebi.biostd.model.SubmissionId
+import uk.ac.ebi.biostd.scheduler.releaser.config.NotificationTimes
 import uk.ac.ebi.biostd.util.date.asOffsetAtEndOfDay
 import uk.ac.ebi.biostd.util.date.toDate
-import uk.ac.ebi.scheduler.releaser.config.NotificationTimes
 import java.time.Instant
 import java.time.OffsetDateTime
 import java.time.ZoneOffset.UTC

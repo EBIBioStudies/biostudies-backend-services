@@ -1,4 +1,4 @@
-package uk.ac.ebi.scheduler.releaser.service
+package uk.ac.ebi.biostd.scheduler.releaser.service
 
 import io.mockk.every
 import io.mockk.impl.annotations.MockK

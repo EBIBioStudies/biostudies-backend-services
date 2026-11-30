@@ -1,4 +1,4 @@
-package uk.ac.ebi.scheduler.releaser
+package uk.ac.ebi.biostd.scheduler.releaser
 
 import kotlinx.coroutines.runBlocking
 import org.springframework.boot.CommandLineRunner
@@ -10,8 +10,8 @@ import org.springframework.context.ApplicationContextAware
 import org.springframework.data.mongodb.repository.config.EnableMongoRepositories
 import uk.ac.ebi.biostd.scheduler.properties.ReleaserMode.NOTIFY
 import uk.ac.ebi.biostd.scheduler.properties.ReleaserMode.RELEASE
-import uk.ac.ebi.scheduler.releaser.config.ApplicationProperties
-import uk.ac.ebi.scheduler.releaser.service.SubmissionReleaserService
+import uk.ac.ebi.biostd.scheduler.releaser.config.ApplicationProperties
+import uk.ac.ebi.biostd.scheduler.releaser.service.SubmissionReleaserService
 
 @SpringBootApplication
 @EnableMongoRepositories

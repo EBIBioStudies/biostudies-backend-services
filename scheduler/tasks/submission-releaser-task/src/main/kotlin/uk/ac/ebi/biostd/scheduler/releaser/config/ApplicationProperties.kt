@@ -1,4 +1,4 @@
-package uk.ac.ebi.scheduler.releaser.config
+package uk.ac.ebi.biostd.scheduler.releaser.config
 
 import org.springframework.boot.context.properties.ConfigurationProperties
 import org.springframework.boot.context.properties.NestedConfigurationProperty

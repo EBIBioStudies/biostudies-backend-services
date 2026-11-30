@@ -1,4 +1,4 @@
-package uk.ac.ebi.scheduler.releaser.service
+package uk.ac.ebi.biostd.scheduler.releaser.service
 
 import org.springframework.amqp.rabbit.core.RabbitTemplate
 import uk.ac.ebi.biostd.common.events.BIOSTUDIES_EXCHANGE
