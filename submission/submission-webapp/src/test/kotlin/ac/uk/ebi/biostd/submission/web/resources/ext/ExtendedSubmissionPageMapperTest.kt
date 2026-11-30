@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.submission.web.resources.ext
 
-import ac.uk.ebi.biostd.submission.domain.extended.ExtSubPageRequest
 import ac.uk.ebi.biostd.submission.web.resources.ext.mapping.ExtendedSubmissionPageMapper
 import io.mockk.clearAllMocks
 import io.mockk.every
@@ -14,6 +13,7 @@ import org.springframework.data.domain.Page
 import org.springframework.data.domain.Pageable
 import uk.ac.ebi.biostd.extended.model.ExtSubmission
 import uk.ac.ebi.biostd.extended.model.WebExtPage
+import uk.ac.ebi.biostd.submission.domain.extended.ExtSubPageRequest
 import java.net.URI
 
 private const val BASE = "http://localhost:8080"

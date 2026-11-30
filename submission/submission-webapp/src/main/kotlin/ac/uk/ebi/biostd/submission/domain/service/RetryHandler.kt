@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.submission.domain.service
 
-import ac.uk.ebi.biostd.submission.domain.extended.ExtSubmissionService
 import kotlinx.coroutines.runBlocking
 import mu.KotlinLogging
 import org.springframework.boot.context.event.ApplicationReadyEvent
@@ -9,6 +8,7 @@ import org.springframework.scheduling.annotation.Scheduled
 import uk.ac.ebi.biostd.coroutines.chunked
 import uk.ac.ebi.biostd.model.SubmissionId
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
+import uk.ac.ebi.biostd.submission.domain.extended.ExtSubmissionService
 import java.time.Duration
 
 private val logger = KotlinLogging.logger {}

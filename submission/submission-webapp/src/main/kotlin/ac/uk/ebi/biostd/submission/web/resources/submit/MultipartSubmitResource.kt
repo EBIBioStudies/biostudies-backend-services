@@ -2,7 +2,6 @@ package ac.uk.ebi.biostd.submission.web.resources.submit
 
 import ac.uk.ebi.biostd.stats.web.TempFileGenerator
 import ac.uk.ebi.biostd.submission.converters.BioUser
-import ac.uk.ebi.biostd.submission.model.ContentSubmitWebRequest
 import ac.uk.ebi.biostd.submission.web.handlers.SubmitBuilderRequest
 import ac.uk.ebi.biostd.submission.web.handlers.SubmitRequestBuilder
 import ac.uk.ebi.biostd.submission.web.handlers.SubmitWebHandler
@@ -29,6 +28,7 @@ import uk.ac.ebi.biostd.model.constants.SUBMISSIONS
 import uk.ac.ebi.biostd.model.constants.SUBMISSION_TYPE
 import uk.ac.ebi.biostd.model.constants.TEXT_PLAIN
 import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
+import uk.ac.ebi.biostd.submission.model.ContentSubmitWebRequest
 
 @RestController
 @RequestMapping("/submissions")

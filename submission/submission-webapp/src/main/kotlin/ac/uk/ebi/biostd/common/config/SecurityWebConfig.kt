@@ -2,8 +2,6 @@ package ac.uk.ebi.biostd.common.config
 
 import ac.uk.ebi.biostd.security.web.exception.SecurityAccessDeniedHandler
 import ac.uk.ebi.biostd.security.web.exception.SecurityAuthEntryPoint
-import ac.uk.ebi.biostd.submission.config.FilePersistenceConfig
-import ac.uk.ebi.biostd.submission.config.SecurityConfig
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.Import
@@ -14,6 +12,8 @@ import org.springframework.security.config.http.SessionCreationPolicy
 import org.springframework.security.web.SecurityFilterChain
 import org.springframework.security.web.authentication.www.BasicAuthenticationFilter
 import uk.ac.ebi.biostd.security.integration.components.SecurityFilter
+import uk.ac.ebi.biostd.submission.config.FilePersistenceConfig
+import uk.ac.ebi.biostd.submission.config.SecurityConfig
 
 @Configuration
 @EnableWebSecurity

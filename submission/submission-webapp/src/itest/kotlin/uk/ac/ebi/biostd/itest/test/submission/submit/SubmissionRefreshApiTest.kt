@@ -14,7 +14,6 @@ import ac.uk.ebi.biostd.persistence.doc.db.data.FileListDocFileDocDataRepository
 import ac.uk.ebi.biostd.persistence.doc.model.DocAttribute
 import ac.uk.ebi.biostd.persistence.doc.model.DocSubmission
 import ac.uk.ebi.biostd.persistence.doc.model.FileListDocFile
-import ac.uk.ebi.biostd.submission.config.FilePersistenceConfig
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.reactive.awaitSingle
 import kotlinx.coroutines.reactor.awaitSingleOrNull
@@ -59,6 +58,7 @@ import uk.ac.ebi.biostd.model.extensions.releaseDate
 import uk.ac.ebi.biostd.model.extensions.rootPath
 import uk.ac.ebi.biostd.model.extensions.title
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
+import uk.ac.ebi.biostd.submission.config.FilePersistenceConfig
 import uk.ac.ebi.biostd.util.date.toStringDate
 import java.time.LocalDate
 import java.time.OffsetDateTime

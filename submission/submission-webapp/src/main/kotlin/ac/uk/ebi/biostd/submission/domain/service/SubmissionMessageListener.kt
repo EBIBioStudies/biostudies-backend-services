@@ -1,7 +1,6 @@
 package ac.uk.ebi.biostd.submission.domain.service
 
 import ac.uk.ebi.biostd.common.config.LISTENER_FACTORY_NAME
-import ac.uk.ebi.biostd.submission.domain.submitter.ExtSubmissionSubmitter
 import kotlinx.coroutines.runBlocking
 import mu.KotlinLogging
 import org.springframework.amqp.rabbit.annotation.RabbitHandler
@@ -20,6 +19,7 @@ import uk.ac.ebi.biostd.extended.events.RequestMessage
 import uk.ac.ebi.biostd.extended.events.RequestPersisted
 import uk.ac.ebi.biostd.extended.events.RequestToCleanIndexed
 import uk.ac.ebi.biostd.extended.events.RequestValidated
+import uk.ac.ebi.biostd.submission.domain.submitter.ExtSubmissionSubmitter
 
 private val logger = KotlinLogging.logger {}
 

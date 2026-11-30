@@ -1,7 +1,6 @@
 package ac.uk.ebi.biostd.common.config
 
 import ac.uk.ebi.biostd.submission.domain.service.SubmissionMessageListener
-import ac.uk.ebi.biostd.submission.domain.submitter.ExtSubmissionSubmitter
 import org.springframework.amqp.core.Binding
 import org.springframework.amqp.core.BindingBuilder
 import org.springframework.amqp.core.Queue
@@ -14,6 +13,7 @@ import org.springframework.context.annotation.Configuration
 import uk.ac.ebi.biostd.common.events.BIOSTUDIES_EXCHANGE
 import uk.ac.ebi.biostd.common.properties.ApplicationProperties
 import uk.ac.ebi.biostd.events.service.EventsPublisherService
+import uk.ac.ebi.biostd.submission.domain.submitter.ExtSubmissionSubmitter
 
 internal const val LISTENER_FACTORY_NAME = "processingListenerFactory"
 

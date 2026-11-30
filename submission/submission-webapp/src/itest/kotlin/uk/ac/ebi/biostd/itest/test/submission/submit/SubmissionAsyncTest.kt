@@ -1,7 +1,5 @@
 package uk.ac.ebi.biostd.itest.test.submission.submit
 
-import ac.uk.ebi.biostd.submission.config.FilePersistenceConfig
-import ac.uk.ebi.biostd.submission.domain.submitter.ExtSubmissionSubmitter
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.assertj.core.api.Assertions.assertThat
@@ -51,6 +49,8 @@ import uk.ac.ebi.biostd.persistence.common.model.action
 import uk.ac.ebi.biostd.persistence.common.request.ExtSubmitRequest
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
+import uk.ac.ebi.biostd.submission.config.FilePersistenceConfig
+import uk.ac.ebi.biostd.submission.domain.submitter.ExtSubmissionSubmitter
 import uk.ac.ebi.biostd.util.date.toStringDate
 import java.time.OffsetDateTime
 import kotlin.time.Duration.Companion.milliseconds

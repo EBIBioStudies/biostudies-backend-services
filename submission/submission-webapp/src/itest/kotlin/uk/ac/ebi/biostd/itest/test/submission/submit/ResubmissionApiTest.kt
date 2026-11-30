@@ -1,6 +1,5 @@
 package uk.ac.ebi.biostd.itest.test.submission.submit
 
-import ac.uk.ebi.biostd.submission.config.FilePersistenceConfig
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
@@ -36,6 +35,7 @@ import uk.ac.ebi.biostd.persistence.common.model.AccessType
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionFilesPersistenceService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionPersistenceQueryService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
+import uk.ac.ebi.biostd.submission.config.FilePersistenceConfig
 import uk.ac.ebi.biostd.util.date.toStringDate
 import java.io.File
 import java.time.OffsetDateTime

@@ -1,15 +1,15 @@
 package ac.uk.ebi.biostd.admin.operations
 
 import ac.uk.ebi.biostd.migration.service.MigrationService
-import ac.uk.ebi.biostd.submission.domain.cleanup.ExtUserSpaceCleanUpService
-import ac.uk.ebi.biostd.submission.domain.cleanup.ExtUserSpaceCleanUpService.CleanUpMode.CLEAN_UP
-import ac.uk.ebi.biostd.submission.domain.cleanup.ExtUserSpaceCleanUpService.CleanUpMode.NOTIFY
-import ac.uk.ebi.biostd.submission.pmc.PmcLinksProcessor
-import ac.uk.ebi.biostd.submission.pmc.ProcessConfig
-import ac.uk.ebi.biostd.submission.stats.service.StatsReporterService
 import kotlinx.coroutines.runBlocking
 import org.springframework.scheduling.annotation.Scheduled
 import uk.ac.ebi.biostd.common.properties.ApplicationProperties
+import uk.ac.ebi.biostd.submission.domain.cleanup.ExtUserSpaceCleanUpService
+import uk.ac.ebi.biostd.submission.domain.cleanup.ExtUserSpaceCleanUpService.CleanUpMode.CLEAN_UP
+import uk.ac.ebi.biostd.submission.domain.cleanup.ExtUserSpaceCleanUpService.CleanUpMode.NOTIFY
+import uk.ac.ebi.biostd.submission.pmc.PmcLinksProcessor
+import uk.ac.ebi.biostd.submission.pmc.ProcessConfig
+import uk.ac.ebi.biostd.submission.stats.service.StatsReporterService
 
 class OperationsScheduler(
     private val properties: ApplicationProperties,

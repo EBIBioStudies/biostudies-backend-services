@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.submission.web.exception
 
-import ac.uk.ebi.biostd.submission.exceptions.InvalidSubmissionException
 import mu.KotlinLogging
 import org.springframework.core.Ordered
 import org.springframework.core.annotation.Order
@@ -15,6 +14,7 @@ import uk.ac.ebi.biostd.errors.ValidationTree
 import uk.ac.ebi.biostd.errors.ValidationTreeStatus.FAIL
 import uk.ac.ebi.biostd.exception.EmptyPageTabFileException
 import uk.ac.ebi.biostd.exception.InvalidFileListException
+import uk.ac.ebi.biostd.submission.exceptions.InvalidSubmissionException
 
 private val logger = KotlinLogging.logger {}
 

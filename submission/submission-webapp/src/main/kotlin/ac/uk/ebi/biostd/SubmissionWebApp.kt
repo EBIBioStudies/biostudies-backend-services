@@ -4,8 +4,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.boot.runApplication
 import uk.ac.ebi.biostd.common.properties.ApplicationProperties
+import uk.ac.ebi.biostd.submission.config.SubmissionConfig
 
-@SpringBootApplication
+@SpringBootApplication(scanBasePackageClasses = [SubmissionWebApp::class, SubmissionConfig::class])
 @EnableConfigurationProperties(value = [ApplicationProperties::class])
 class SubmissionWebApp
 

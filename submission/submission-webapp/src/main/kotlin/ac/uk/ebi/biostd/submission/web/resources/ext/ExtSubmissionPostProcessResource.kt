@@ -1,12 +1,12 @@
 package ac.uk.ebi.biostd.submission.web.resources.ext
 
-import ac.uk.ebi.biostd.submission.domain.postprocessing.ExtPostProcessingService
-import ac.uk.ebi.biostd.submission.domain.postprocessing.ExtPostProcessingService.PostProcessMode
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
+import uk.ac.ebi.biostd.submission.domain.postprocessing.ExtPostProcessingService
+import uk.ac.ebi.biostd.submission.domain.postprocessing.ExtPostProcessingService.PostProcessMode
 
 @RestController
 @RequestMapping("/submissions/extended")

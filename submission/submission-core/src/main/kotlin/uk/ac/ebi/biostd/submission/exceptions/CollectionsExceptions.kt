@@ -1,0 +1,11 @@
+package uk.ac.ebi.biostd.submission.exceptions
+
+class CollectionInvalidAccNoPatternException(message: String) : RuntimeException(message)
+
+class CollectionAlreadyExistingException(
+    collection: String,
+) : RuntimeException("The collection '$collection' already exists")
+
+class CollectionAccNoTemplateAlreadyExistsException(
+    pattern: String,
+) : RuntimeException("There is a collection already using the accNo template '$pattern'")

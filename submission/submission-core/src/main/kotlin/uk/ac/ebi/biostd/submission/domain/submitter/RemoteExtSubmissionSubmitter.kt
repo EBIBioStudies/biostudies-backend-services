@@ -1,0 +1,69 @@
+package uk.ac.ebi.biostd.submission.domain.submitter
+
+import mu.KotlinLogging
+import uk.ac.ebi.biostd.common.properties.Mode
+import uk.ac.ebi.biostd.coroutines.waitUntil
+import uk.ac.ebi.biostd.extended.model.ExtSubmission
+import uk.ac.ebi.biostd.model.SubmissionId
+import uk.ac.ebi.biostd.persistence.common.request.ExtSubmitRequest
+import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
+import uk.ac.ebi.biostd.submission.domain.extended.ExtSubmissionQueryService
+import kotlin.time.Duration
+
+private val logger = KotlinLogging.logger {}
+
+@Suppress("TooManyFunctions")
+class RemoteExtSubmissionSubmitter(
+    private val remoteSubmitterExecutor: RemoteSubmitterExecutor,
+    private val submissionQueryService: ExtSubmissionQueryService,
+    private val requestService: SubmissionRequestPersistenceService,
+) : ExtSubmissionSubmitter {
+    override suspend fun createRqt(rqt: ExtSubmitRequest): SubmissionId {
+        TODO("Not yet implemented")
+    }
+
+    override suspend fun handleRequest(
+        accNo: String,
+        version: Int,
+        waitTime: Duration,
+    ): ExtSubmission {
+        val args = listOf(SubmissionId(accNo, version))
+        remoteSubmitterExecutor.executeRemotely(asExecutionArgs(args), Mode.HANDLE_REQUEST)
+
+        waitUntil(timeout = waitTime) { requestService.isRequestCompleted(accNo, version) }
+        return submissionQueryService.getExtendedSubmission(accNo)
+    }
+
+    override suspend fun handleMany(
+        submissions: List<SubmissionId>,
+        waitTime: Duration,
+    ): List<ExtSubmission> {
+        if (submissions.isEmpty()) return emptyList()
+        val job = remoteSubmitterExecutor.executeRemotely(asExecutionArgs(submissions), Mode.HANDLE_REQUEST)
+        remoteSubmitterExecutor.waitForJob(job, waitTime.times(submissions.size))
+        return submissions
+            .filter { requestService.isRequestCompleted(it.accNo, it.version) }
+            .map { submissionQueryService.getExtendedSubmission(it.accNo) }
+    }
+
+    override suspend fun handleRequestAsync(
+        accNo: String,
+        version: Int,
+    ) {
+        val args = listOf(SubmissionId(accNo, version))
+        remoteSubmitterExecutor.executeRemotely(asExecutionArgs(args), Mode.HANDLE_REQUEST)
+    }
+
+    override suspend fun handleManyAsync(submissions: List<SubmissionId>) {
+        val args = asExecutionArgs(submissions)
+        remoteSubmitterExecutor.executeRemotely(args, Mode.HANDLE_REQUEST)
+    }
+
+    private fun asExecutionArgs(submissions: List<SubmissionId>): List<ExecutionArg> =
+        buildList {
+            submissions.forEachIndexed { index, submissionId ->
+                add(ExecutionArg("submissions[$index].accNo", submissionId.accNo))
+                add(ExecutionArg("submissions[$index].version", submissionId.version))
+            }
+        }
+}

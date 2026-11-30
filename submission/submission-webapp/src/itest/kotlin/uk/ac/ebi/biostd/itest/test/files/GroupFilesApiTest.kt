@@ -1,6 +1,5 @@
 package uk.ac.ebi.biostd.itest.test.files
 
-import ac.uk.ebi.biostd.submission.config.SubmitterConfig
 import kotlinx.coroutines.test.runTest
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeAll
@@ -20,6 +19,7 @@ import uk.ac.ebi.biostd.itest.common.SecurityTestService
 import uk.ac.ebi.biostd.itest.entities.TestUser
 import uk.ac.ebi.biostd.itest.itest.ITestListener.Companion.tempFolder
 import uk.ac.ebi.biostd.itest.itest.getWebClient
+import uk.ac.ebi.biostd.submission.config.SubmitterConfig
 import java.io.File
 import java.nio.file.Paths
 

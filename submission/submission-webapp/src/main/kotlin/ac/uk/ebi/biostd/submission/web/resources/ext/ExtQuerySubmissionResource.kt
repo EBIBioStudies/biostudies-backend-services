@@ -1,10 +1,5 @@
 package ac.uk.ebi.biostd.submission.web.resources.ext
 
-import ac.uk.ebi.biostd.submission.domain.extended.ExtFileListFilesRequest
-import ac.uk.ebi.biostd.submission.domain.extended.ExtLinkListFilesRequest
-import ac.uk.ebi.biostd.submission.domain.extended.ExtPageRequest
-import ac.uk.ebi.biostd.submission.domain.extended.ExtSubPageRequest
-import ac.uk.ebi.biostd.submission.domain.extended.ExtSubmissionQueryService
 import ac.uk.ebi.biostd.submission.web.resources.ext.mapping.ExtendedFilePageMapper
 import ac.uk.ebi.biostd.submission.web.resources.ext.mapping.ExtendedLinkPageMapper
 import ac.uk.ebi.biostd.submission.web.resources.ext.mapping.ExtendedSubmissionPageMapper
@@ -17,6 +12,11 @@ import uk.ac.ebi.biostd.extended.model.ExtFile
 import uk.ac.ebi.biostd.extended.model.ExtLink
 import uk.ac.ebi.biostd.extended.model.ExtSubmission
 import uk.ac.ebi.biostd.extended.model.WebExtPage
+import uk.ac.ebi.biostd.submission.domain.extended.ExtFileListFilesRequest
+import uk.ac.ebi.biostd.submission.domain.extended.ExtLinkListFilesRequest
+import uk.ac.ebi.biostd.submission.domain.extended.ExtPageRequest
+import uk.ac.ebi.biostd.submission.domain.extended.ExtSubPageRequest
+import uk.ac.ebi.biostd.submission.domain.extended.ExtSubmissionQueryService
 
 @RestController
 @RequestMapping("/submissions/extended")

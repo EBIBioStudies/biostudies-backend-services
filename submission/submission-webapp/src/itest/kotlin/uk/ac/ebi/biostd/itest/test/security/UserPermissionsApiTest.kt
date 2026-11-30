@@ -1,6 +1,5 @@
 package uk.ac.ebi.biostd.itest.test.security
 
-import ac.uk.ebi.biostd.submission.config.FilePersistenceConfig
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.assertj.core.api.Assertions.assertThat
@@ -36,6 +35,7 @@ import uk.ac.ebi.biostd.persistence.model.DbAccessPermission
 import uk.ac.ebi.biostd.persistence.model.DbUser
 import uk.ac.ebi.biostd.persistence.repositories.AccessPermissionRepository
 import uk.ac.ebi.biostd.persistence.repositories.UserDataRepository
+import uk.ac.ebi.biostd.submission.config.FilePersistenceConfig
 import uk.ac.ebi.biostd.util.collections.second
 import uk.ac.ebi.biostd.util.date.toStringDate
 import java.time.LocalDateTime

@@ -1,17 +1,17 @@
 package ac.uk.ebi.biostd.stats.web
 
-import ac.uk.ebi.biostd.submission.stats.service.StatsReporterService.Companion.AE_REPORT_NAME
-import ac.uk.ebi.biostd.submission.stats.service.StatsReporterService.Companion.COUNT_REPORT_DIR
-import ac.uk.ebi.biostd.submission.stats.service.StatsReporterService.Companion.DELTA_REPORT_DIR
-import ac.uk.ebi.biostd.submission.stats.service.StatsReporterService.Companion.IMAGING_REPORT_NAME
-import ac.uk.ebi.biostd.submission.stats.service.StatsReporterService.Companion.NON_IMAGING_REPORT_NAME
-import ac.uk.ebi.biostd.submission.stats.service.StatsReporterService.Companion.PUBLIC_REPORT_DIR
-import ac.uk.ebi.biostd.submission.stats.service.StatsReporterService.Companion.TOTAL_REPORT_DIR
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
 import uk.ac.ebi.biostd.common.properties.ApplicationProperties
 import uk.ac.ebi.biostd.model.constants.TEXT_PLAIN
+import uk.ac.ebi.biostd.submission.stats.service.StatsReporterService.Companion.AE_REPORT_NAME
+import uk.ac.ebi.biostd.submission.stats.service.StatsReporterService.Companion.COUNT_REPORT_DIR
+import uk.ac.ebi.biostd.submission.stats.service.StatsReporterService.Companion.DELTA_REPORT_DIR
+import uk.ac.ebi.biostd.submission.stats.service.StatsReporterService.Companion.IMAGING_REPORT_NAME
+import uk.ac.ebi.biostd.submission.stats.service.StatsReporterService.Companion.NON_IMAGING_REPORT_NAME
+import uk.ac.ebi.biostd.submission.stats.service.StatsReporterService.Companion.PUBLIC_REPORT_DIR
+import uk.ac.ebi.biostd.submission.stats.service.StatsReporterService.Companion.TOTAL_REPORT_DIR
 import java.nio.file.Paths
 
 @RestController

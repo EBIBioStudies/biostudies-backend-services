@@ -2,8 +2,6 @@ package ac.uk.ebi.biostd.submission.web.resources
 
 import ac.uk.ebi.biostd.submission.converters.BioUser
 import ac.uk.ebi.biostd.submission.domain.helpers.OnBehalfUtils
-import ac.uk.ebi.biostd.submission.validator.filelist.FileListValidationRequest
-import ac.uk.ebi.biostd.submission.validator.filelist.FileListValidator
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
@@ -13,6 +11,8 @@ import uk.ac.ebi.biostd.model.constants.ACC_NO
 import uk.ac.ebi.biostd.model.constants.FILE_LIST_NAME
 import uk.ac.ebi.biostd.model.constants.ROOT_PATH
 import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
+import uk.ac.ebi.biostd.submission.validator.filelist.FileListValidationRequest
+import uk.ac.ebi.biostd.submission.validator.filelist.FileListValidator
 
 @RestController
 @RequestMapping("/submissions/fileLists")

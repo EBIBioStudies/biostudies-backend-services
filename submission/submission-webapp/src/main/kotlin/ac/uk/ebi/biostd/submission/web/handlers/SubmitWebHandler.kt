@@ -1,18 +1,7 @@
 package ac.uk.ebi.biostd.submission.web.handlers
 
 import ac.uk.ebi.biostd.files.service.FileServiceFactory
-import ac.uk.ebi.biostd.submission.domain.extended.ExtSubmissionQueryService
 import ac.uk.ebi.biostd.submission.domain.service.SubmissionRequestDraftService
-import ac.uk.ebi.biostd.submission.domain.submission.SubmissionService
-import ac.uk.ebi.biostd.submission.model.ContentSubmitWebRequest
-import ac.uk.ebi.biostd.submission.model.DraftSubmitWebRequest
-import ac.uk.ebi.biostd.submission.model.FileSubmitWebRequest
-import ac.uk.ebi.biostd.submission.model.SubmitRequest
-import ac.uk.ebi.biostd.submission.model.SubmitWebRequest
-import ac.uk.ebi.biostd.submission.model.method
-import ac.uk.ebi.biostd.submission.service.AccNoService
-import ac.uk.ebi.biostd.submission.service.FileSourcesRequest
-import ac.uk.ebi.biostd.submission.service.FileSourcesService
 import uk.ac.ebi.biostd.base.nullIfBlank
 import uk.ac.ebi.biostd.common.properties.ApplicationProperties
 import uk.ac.ebi.biostd.extended.model.ExtSubmission
@@ -29,6 +18,17 @@ import uk.ac.ebi.biostd.paths.FolderType
 import uk.ac.ebi.biostd.persistence.common.exception.ConcurrentSubException
 import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequest
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionMetaQueryService
+import uk.ac.ebi.biostd.submission.domain.extended.ExtSubmissionQueryService
+import uk.ac.ebi.biostd.submission.domain.submission.SubmissionService
+import uk.ac.ebi.biostd.submission.model.ContentSubmitWebRequest
+import uk.ac.ebi.biostd.submission.model.DraftSubmitWebRequest
+import uk.ac.ebi.biostd.submission.model.FileSubmitWebRequest
+import uk.ac.ebi.biostd.submission.model.SubmitRequest
+import uk.ac.ebi.biostd.submission.model.SubmitWebRequest
+import uk.ac.ebi.biostd.submission.model.method
+import uk.ac.ebi.biostd.submission.service.AccNoService
+import uk.ac.ebi.biostd.submission.service.FileSourcesRequest
+import uk.ac.ebi.biostd.submission.service.FileSourcesService
 
 private const val DIRECT_UPLOAD_PATH = "direct-uploads"
 
