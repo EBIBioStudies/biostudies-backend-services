@@ -75,5 +75,5 @@ Invalid submissions during LOAD go to `pmc_errors`; the archive continues. PROCE
 `ERROR_SUBMIT`. SUBMIT retries its errors on the next run; PROCESS selects only `LOADED`, so its failures require
 investigation and a deliberate reset before retrying.
 
-The [pipeline integration test](src/test/kotlin/ac/uk/ebi/pmc/itest/PmcPipelineIntegrationTest.kt) covers all three stages,
+The [pipeline integration test](src/test/kotlin/uk/ac/ebi/biostd/pmc/itest/PmcPipelineIntegrationTest.kt) covers all three stages,
 normalization, downloads, multipart uploads, and the returned version.

@@ -3,7 +3,6 @@ package ac.uk.ebi.pmc.migrations
 import ac.uk.ebi.pmc.config.ERRORS_COL
 import ac.uk.ebi.pmc.config.INPUT_FILES_COL
 import ac.uk.ebi.pmc.config.PersistenceConfig
-import ac.uk.ebi.pmc.config.PropConfig
 import ac.uk.ebi.pmc.config.SUBMISSION_COL
 import ac.uk.ebi.pmc.config.SUB_FILES_COL
 import ac.uk.ebi.pmc.persistence.docs.SubFileDocument.Fields.FILE_DOC_ACC_NO
@@ -43,6 +42,7 @@ import org.testcontainers.junit.jupiter.Testcontainers
 import org.testcontainers.utility.DockerImageName
 import uk.ac.ebi.biostd.db.MINIMUM_RUNNING_TIME
 import uk.ac.ebi.biostd.db.MONGO_VERSION
+import uk.ac.ebi.biostd.pmc.config.PropConfig
 import java.time.Duration.ofSeconds
 
 @ExtendWith(SpringExtension::class)
