@@ -1,0 +1,80 @@
+package uk.ac.ebi.biostd.submission.web.handlers
+
+import uk.ac.ebi.biostd.api.OnBehalfParameters
+import uk.ac.ebi.biostd.api.SubmitParameters
+import uk.ac.ebi.biostd.base.orFalse
+import uk.ac.ebi.biostd.common.properties.SubmissionTaskProperties
+import uk.ac.ebi.biostd.extended.model.ExtAttributeDetail
+import uk.ac.ebi.biostd.integration.SubFormat
+import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
+import uk.ac.ebi.biostd.submission.domain.helpers.OnBehalfUtils
+import uk.ac.ebi.biostd.submission.model.ContentSubmitWebRequest
+import uk.ac.ebi.biostd.submission.model.DraftSubmitWebRequest
+import uk.ac.ebi.biostd.submission.model.FileSubmitWebRequest
+import uk.ac.ebi.biostd.submission.model.SubmissionConfig
+import uk.ac.ebi.biostd.submission.model.SubmissionFilesConfig
+import java.io.File
+
+class SubmitRequestBuilder(
+    private val onBehalfUtils: OnBehalfUtils,
+    private val submissionTaskProperties: SubmissionTaskProperties,
+) {
+    fun buildContentRequest(
+        submission: String,
+        format: SubFormat,
+        request: SubmitBuilderRequest,
+    ): ContentSubmitWebRequest {
+        val submitConfig = submitConfig(request)
+        return ContentSubmitWebRequest(
+            submission = submission,
+            format = format,
+            submissionConfig = submitConfig.first,
+            filesConfig = submitConfig.second,
+        )
+    }
+
+    fun buildFileRequest(
+        submission: File,
+        request: SubmitBuilderRequest,
+    ): FileSubmitWebRequest {
+        val submitConfig = submitConfig(request)
+        return FileSubmitWebRequest(submission, submitConfig.first, submitConfig.second)
+    }
+
+    fun buildDraftRequest(
+        key: String,
+        owner: String,
+        request: SubmitBuilderRequest,
+    ): DraftSubmitWebRequest {
+        val submitConfig = submitConfig(request)
+        return DraftSubmitWebRequest(key, owner, submitConfig.first, submitConfig.second)
+    }
+
+    private fun submitConfig(request: SubmitBuilderRequest): Pair<SubmissionConfig, SubmissionFilesConfig> {
+        val (preferredSource, attributes, storageMode, silentMode, singleJobMode) = request.submissionRequestParameters
+        val submissionConfig =
+            SubmissionConfig(
+                submitter = request.user,
+                onBehalfUser = request.onBehalfRequest?.let { onBehalfUtils.getOnBehalfUser(it) },
+                attrs = attributes.map { ExtAttributeDetail(it.name, it.value) },
+                storageMode = storageMode,
+                silentMode = silentMode.orFalse(),
+                singleJobMode = singleJobMode ?: submissionTaskProperties.singleJobMode,
+            )
+        val filesConfig =
+            SubmissionFilesConfig(
+                files = request.files,
+                preferredSources = preferredSource,
+            )
+        return submissionConfig to filesConfig
+    }
+}
+
+data class SubmitBuilderRequest(
+    val user: SecurityUser,
+    val onBehalfRequest: OnBehalfParameters?,
+    val submissionRequestParameters: SubmitParameters,
+    val draftKey: String? = null,
+    val draftContent: String? = null,
+    val files: List<File>? = null,
+)
