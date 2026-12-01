@@ -350,7 +350,7 @@ class UserFileApiTest(
         override val email = "files-biostudiesftp--mgmt@ebi.ac.uk"
         override val password = "12345"
         override val superUser = true
-        override val storageMode = StorageMode.NFS
+        override val storageMode = StorageMode.FTP
     }
 
     private companion object {

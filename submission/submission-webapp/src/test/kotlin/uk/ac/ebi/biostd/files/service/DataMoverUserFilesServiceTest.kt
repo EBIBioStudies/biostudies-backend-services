@@ -22,6 +22,7 @@ import uk.ac.ebi.biostd.client.cluster.model.JobSpec
 import uk.ac.ebi.biostd.files.exception.UserFolderNotFound
 import uk.ac.ebi.biostd.files.service.DataMoverUserFilesService.Companion.JOB_MINUTES
 import uk.ac.ebi.biostd.ftp.FtpClient
+import uk.ac.ebi.biostd.security.integration.model.api.FtpUserFolder
 import uk.ac.ebi.biostd.security.integration.model.api.NfsUserFolder
 import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 import java.nio.file.Path
@@ -62,6 +63,20 @@ internal class DataMoverUserFilesServiceTest(
                 .contains("find -L \"\$source\" -type f")
                 .contains("--partial-dir=.rsync-partial")
             coVerify(exactly = 1) { clusterClient.triggerJobAsync(any()) }
+        }
+
+    @Test
+    fun `trigger datamover job when the FTP user folder is only accessible remotely`() =
+        runTest {
+            val ftpPath = Path.of("ftp-root", "user")
+            val clusterPath = userFolder.resolve("datamover-only")
+            every { user.userFolder } returns FtpUserFolder(ftpPath, clusterPath)
+            coEvery { ftpClient.directoryExists(ftpPath) } returns true
+            val spec = slot<JobSpec>()
+            coEvery { clusterClient.triggerJobAsync(capture(spec)) } returns Result.success(JOB)
+
+            assertThat(testInstance.upload(user, SOURCE.toString(), RELATIVE_PATH)).isEqualTo(JOB.id)
+            assertThat(spec.captured.command).contains("target='$clusterPath/$RELATIVE_PATH'")
         }
 
     @Test

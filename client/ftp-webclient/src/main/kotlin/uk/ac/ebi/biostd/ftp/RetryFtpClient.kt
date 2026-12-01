@@ -27,6 +27,9 @@ class RetryFtpClient(
 
     override suspend fun createFolder(path: Path) = retryTemplate.execute("createFolder $'$path'") { ftpClient.createFolder(path) }
 
+    override suspend fun directoryExists(path: Path): Boolean =
+        retryTemplate.execute("directoryExists '$path'") { ftpClient.directoryExists(path) }
+
     override suspend fun listFiles(path: Path): List<FTPFile> = retryTemplate.execute("listFiles '$path'") { ftpClient.listFiles(path) }
 
     override suspend fun deleteFile(path: Path) = retryTemplate.execute("deleteFile '$path'") { ftpClient.deleteFile(path) }

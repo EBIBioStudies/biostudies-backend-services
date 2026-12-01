@@ -50,6 +50,20 @@ class FtpClientTest(
         }
 
     @RetryingTest(TEST_RETRY)
+    fun `directory existence distinguishes empty directories from files and missing paths`() =
+        runTest {
+            val folder = Paths.get("parent", "empty-folder")
+            val file = folder.resolveSibling("file.txt")
+            val tempFile = temporaryFolder.createFile("test-directory-exists", "content")
+            testInstance.createFolder(folder)
+            testInstance.uploadFile(file) { tempFile.inputStream() }
+
+            assertThat(testInstance.directoryExists(folder)).isTrue()
+            assertThat(testInstance.directoryExists(file)).isFalse()
+            assertThat(testInstance.directoryExists(folder.resolveSibling("missing"))).isFalse()
+        }
+
+    @RetryingTest(TEST_RETRY)
     fun findFile() =
         runTest {
             val tempFile = temporaryFolder.createFile("test-file-1", "content")

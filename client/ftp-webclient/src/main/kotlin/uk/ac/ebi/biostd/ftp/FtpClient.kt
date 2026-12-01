@@ -46,6 +46,11 @@ interface FtpClient {
     suspend fun createFolder(path: Path)
 
     /**
+     * Check whether the FTP session can enter the given directory.
+     */
+    suspend fun directoryExists(path: Path): Boolean
+
+    /**
      * List the files in the given path.
      */
     suspend fun listFiles(path: Path): List<FTPFile>
@@ -136,6 +141,11 @@ private class SimpleFtpClient(
             ftpClient().execute { ftp -> ftp.createFtpFolder(path) }
         }
     }
+
+    override suspend fun directoryExists(path: Path): Boolean =
+        withContext(Dispatchers.IO) {
+            ftpClient().execute { ftp -> ftp.changeWorkingDirectory(path.toString()) }
+        }
 
     override suspend fun listFiles(path: Path): List<FTPFile> =
         withContext(Dispatchers.IO) {
