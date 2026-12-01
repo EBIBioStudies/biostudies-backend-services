@@ -21,6 +21,7 @@ class FileServiceFactory(private val ftpClient: FtpClient) {
         return PathFilesService(getGroupPath(user, groupName))
     }
 
+    // TODO Add proper integration test for accessibility once we have them running in the cluster
     suspend fun forUser(user: SecurityUser): FileService =
         when (val folder = user.userFolder) {
             is FtpUserFolder -> {
