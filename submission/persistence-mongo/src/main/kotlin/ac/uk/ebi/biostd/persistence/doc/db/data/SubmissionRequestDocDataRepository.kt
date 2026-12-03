@@ -1,9 +1,5 @@
 package ac.uk.ebi.biostd.persistence.doc.db.data
 
-import ac.uk.ebi.biostd.persistence.common.exception.SubmissionRequestNotFoundException
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionRequestFile
-import ac.uk.ebi.biostd.persistence.common.model.action
-import ac.uk.ebi.biostd.persistence.common.request.SubmissionListFilter
 import ac.uk.ebi.biostd.persistence.doc.commons.collection
 import ac.uk.ebi.biostd.persistence.doc.db.converters.shared.DocRequestFields.RQT_ACC_NO
 import ac.uk.ebi.biostd.persistence.doc.db.converters.shared.DocRequestFields.RQT_DRAFT
@@ -45,10 +41,6 @@ import com.mongodb.client.model.Filters
 import com.mongodb.client.model.UpdateOneModel
 import com.mongodb.client.model.UpdateOptions
 import com.mongodb.client.model.Updates
-import ebi.ac.uk.model.RequestStatus
-import ebi.ac.uk.model.RequestStatus.Companion.ACTIVE_STATUS
-import ebi.ac.uk.model.RequestStatus.Companion.PROCESSED_STATUS
-import ebi.ac.uk.model.RequestStatus.DRAFT
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.reactive.asFlow
 import kotlinx.coroutines.reactive.awaitFirstOrNull
@@ -77,7 +69,15 @@ import org.springframework.data.mongodb.core.query.Update.update
 import org.springframework.data.mongodb.core.updateFirst
 import org.springframework.data.mongodb.core.updateMulti
 import org.springframework.data.mongodb.core.upsert
-import uk.ac.ebi.extended.serialization.service.ExtSerializationService
+import uk.ac.ebi.biostd.extended.serialization.service.ExtSerializationService
+import uk.ac.ebi.biostd.model.RequestStatus
+import uk.ac.ebi.biostd.model.RequestStatus.Companion.ACTIVE_STATUS
+import uk.ac.ebi.biostd.model.RequestStatus.Companion.PROCESSED_STATUS
+import uk.ac.ebi.biostd.model.RequestStatus.DRAFT
+import uk.ac.ebi.biostd.persistence.common.exception.SubmissionRequestNotFoundException
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionRequestFile
+import uk.ac.ebi.biostd.persistence.common.model.action
+import uk.ac.ebi.biostd.persistence.common.request.SubmissionListFilter
 import java.time.Instant
 
 @Suppress("TooManyFunctions")

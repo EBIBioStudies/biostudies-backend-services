@@ -1,0 +1,146 @@
+package uk.ac.ebi.biostd.submission.domain.service
+
+import kotlinx.coroutines.runBlocking
+import mu.KotlinLogging
+import org.springframework.amqp.rabbit.annotation.RabbitHandler
+import org.springframework.amqp.rabbit.annotation.RabbitListener
+import uk.ac.ebi.biostd.common.config.LISTENER_FACTORY_NAME
+import uk.ac.ebi.biostd.common.properties.SubmissionNotificationsProperties
+import uk.ac.ebi.biostd.events.service.EventsPublisherService
+import uk.ac.ebi.biostd.extended.events.RequestCheckedReleased
+import uk.ac.ebi.biostd.extended.events.RequestCleaned
+import uk.ac.ebi.biostd.extended.events.RequestCreated
+import uk.ac.ebi.biostd.extended.events.RequestFilesCopied
+import uk.ac.ebi.biostd.extended.events.RequestFilesValidated
+import uk.ac.ebi.biostd.extended.events.RequestFinalized
+import uk.ac.ebi.biostd.extended.events.RequestIndexed
+import uk.ac.ebi.biostd.extended.events.RequestLoaded
+import uk.ac.ebi.biostd.extended.events.RequestMessage
+import uk.ac.ebi.biostd.extended.events.RequestPersisted
+import uk.ac.ebi.biostd.extended.events.RequestToCleanIndexed
+import uk.ac.ebi.biostd.extended.events.RequestValidated
+import uk.ac.ebi.biostd.submission.domain.submitter.ExtSubmissionSubmitter
+
+private val logger = KotlinLogging.logger {}
+
+@Suppress("TooManyFunctions")
+@RabbitListener(queues = ["\${app.notifications.requestQueue}"], containerFactory = LISTENER_FACTORY_NAME)
+class SubmissionMessageListener(
+    private val submissionSubmitter: ExtSubmissionSubmitter,
+    private val properties: SubmissionNotificationsProperties,
+    private val eventsPublisherService: EventsPublisherService,
+) {
+    @RabbitHandler
+    fun indexRequest(rqt: RequestCreated) {
+        processSafely(rqt) {
+            val (accNo, version) = rqt
+            logger.info { "$accNo, Received validates files message for submission $accNo, version: $version" }
+            submissionSubmitter.handleRequestAsync(accNo, version)
+        }
+    }
+
+    @RabbitHandler
+    fun loadRequest(rqt: RequestFilesValidated) {
+        processSafely(rqt) {
+            val (accNo, version) = rqt
+            logger.info { "$accNo, Received index message for submission $accNo, version: $version" }
+            submissionSubmitter.handleRequestAsync(accNo, version)
+        }
+    }
+
+    @RabbitHandler
+    fun loadRequest(rqt: RequestIndexed) {
+        processSafely(rqt) {
+            val (accNo, version) = rqt
+            logger.info { "$accNo, Received load message for submission $accNo, version: $version" }
+            submissionSubmitter.handleRequestAsync(accNo, version)
+        }
+    }
+
+    @RabbitHandler
+    fun indexToClean(rqt: RequestLoaded) {
+        processSafely(rqt) {
+            val (accNo, version) = rqt
+            logger.info { "$accNo, Received index to clean message for submission $accNo, version: $version" }
+            submissionSubmitter.handleRequestAsync(accNo, version)
+        }
+    }
+
+    @RabbitHandler
+    fun validate(rqt: RequestToCleanIndexed) {
+        processSafely(rqt) {
+            val (accNo, version) = rqt
+            logger.info { "$accNo, Received validation message for submission $accNo, version: $version" }
+            submissionSubmitter.handleRequestAsync(accNo, version)
+        }
+    }
+
+    @RabbitHandler
+    fun cleanRequest(rqt: RequestValidated) {
+        processSafely(rqt) {
+            val (accNo, version) = rqt
+            logger.info { "$accNo, Received clean message for submission $accNo, version: $version" }
+            submissionSubmitter.handleRequestAsync(accNo, version)
+        }
+    }
+
+    @RabbitHandler
+    fun copyRequestFiles(rqt: RequestCleaned) {
+        processSafely(rqt) {
+            val (accNo, version) = rqt
+            logger.info { "$accNo, Received persist files message for submission $accNo, version: $version" }
+            submissionSubmitter.handleRequestAsync(accNo, version)
+        }
+    }
+
+    @RabbitHandler
+    fun checkReleased(rqt: RequestFilesCopied) {
+        processSafely(rqt) {
+            val (accNo, version) = rqt
+            logger.info { "$accNo, Received check release status message for submission $accNo, version: $version" }
+            submissionSubmitter.handleRequestAsync(accNo, version)
+        }
+    }
+
+    @RabbitHandler
+    fun saveSubmission(rqt: RequestCheckedReleased) {
+        processSafely(rqt) {
+            val (accNo, version) = rqt
+            logger.info { "$accNo, Received save submission message for submission $accNo, version: $version" }
+            submissionSubmitter.handleRequestAsync(accNo, version)
+        }
+    }
+
+    @RabbitHandler
+    fun finalizeRequest(rqt: RequestPersisted) {
+        processSafely(rqt) {
+            val (accNo, version) = rqt
+            logger.info { "$accNo, Received finalize submission message for submission $accNo, version: $version" }
+            submissionSubmitter.handleRequestAsync(accNo, version)
+        }
+    }
+
+    @RabbitHandler
+    fun postProcess(rqt: RequestFinalized) {
+        processSafely(rqt) {
+            val (accNo, version) = rqt
+            logger.info { "$accNo, Received post process message for submission $accNo, version: $version" }
+            submissionSubmitter.handleRequestAsync(accNo, version)
+        }
+    }
+
+    private fun processSafely(
+        request: RequestMessage,
+        process: suspend RequestMessage.() -> Unit,
+    ) = runBlocking {
+        runCatching { process(request) }.onFailure { onError(it, request) }
+    }
+
+    private fun onError(
+        exception: Throwable,
+        rqt: RequestMessage,
+    ) {
+        logger.error(exception) { "${rqt.accNo}, Problem processing request '${rqt.accNo}': ${exception.message}" }
+        if (properties.errorNotificationsEnabled) eventsPublisherService.submissionFailed(rqt)
+    }
+}

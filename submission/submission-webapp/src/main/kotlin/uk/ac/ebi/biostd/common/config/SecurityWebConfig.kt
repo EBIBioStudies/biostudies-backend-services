@@ -1,0 +1,67 @@
+package uk.ac.ebi.biostd.common.config
+
+import org.springframework.context.annotation.Bean
+import org.springframework.context.annotation.Configuration
+import org.springframework.context.annotation.Import
+import org.springframework.http.HttpMethod.GET
+import org.springframework.security.config.annotation.web.builders.HttpSecurity
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity
+import org.springframework.security.config.http.SessionCreationPolicy
+import org.springframework.security.web.SecurityFilterChain
+import org.springframework.security.web.authentication.www.BasicAuthenticationFilter
+import uk.ac.ebi.biostd.security.integration.components.SecurityFilter
+import uk.ac.ebi.biostd.security.web.exception.SecurityAccessDeniedHandler
+import uk.ac.ebi.biostd.security.web.exception.SecurityAuthEntryPoint
+import uk.ac.ebi.biostd.submission.config.FilePersistenceConfig
+import uk.ac.ebi.biostd.submission.config.SecurityConfig
+
+@Configuration
+@EnableWebSecurity
+@Import(value = [SecurityConfig::class, FilePersistenceConfig::class])
+class SecurityWebConfig(
+    private val securityFilter: SecurityFilter,
+    private val accessDeniedHandler: SecurityAccessDeniedHandler,
+    private val authEntryPoint: SecurityAuthEntryPoint,
+) {
+    @Bean
+    fun securityFilterChain(http: HttpSecurity): SecurityFilterChain {
+        http
+            .csrf { it.disable() }
+            .addFilterBefore(securityFilter, BasicAuthenticationFilter::class.java)
+            .sessionManagement { session ->
+                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+            }.authorizeHttpRequests { auth ->
+                auth
+                    .requestMatchers(GET, "/security/users/extended/**")
+                    .permitAll()
+                    .requestMatchers(GET, "/submissions/extended/**")
+                    .permitAll()
+                    .requestMatchers(GET, "/submissions/*")
+                    .permitAll()
+                    .requestMatchers(GET, "/stats/report/**")
+                    .permitAll()
+                    .requestMatchers("/submissions/ftp/*")
+                    .permitAll()
+                    .requestMatchers("/auth/**")
+                    .permitAll()
+                    .requestMatchers("/v2/**")
+                    .permitAll()
+                    .requestMatchers("/webjars/**")
+                    .permitAll()
+                    .requestMatchers("/actuator/**")
+                    .permitAll()
+                    .requestMatchers("/fire/**")
+                    .permitAll()
+                    .requestMatchers("/pmc/**")
+                    .permitAll()
+                    .anyRequest()
+                    .fullyAuthenticated()
+            }.exceptionHandling { exceptions ->
+                exceptions
+                    .accessDeniedHandler(accessDeniedHandler)
+                    .authenticationEntryPoint(authEntryPoint)
+            }
+
+        return http.build()
+    }
+}

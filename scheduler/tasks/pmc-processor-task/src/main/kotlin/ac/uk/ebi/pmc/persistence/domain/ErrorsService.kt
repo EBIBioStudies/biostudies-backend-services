@@ -3,7 +3,7 @@ package ac.uk.ebi.pmc.persistence.domain
 import ac.uk.ebi.pmc.persistence.docs.SubmissionDocument
 import ac.uk.ebi.pmc.persistence.docs.SubmissionErrorDocument
 import ac.uk.ebi.pmc.persistence.repository.ErrorsDataRepository
-import ac.uk.ebi.scheduler.properties.PmcMode
+import uk.ac.ebi.biostd.scheduler.properties.PmcMode
 import java.io.PrintWriter
 import java.io.StringWriter
 

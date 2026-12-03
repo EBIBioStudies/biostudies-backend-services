@@ -1,16 +1,5 @@
 package ac.uk.ebi.biostd.persistence.doc.service
 
-import ac.uk.ebi.biostd.persistence.common.exception.StatNotFoundException
-import ac.uk.ebi.biostd.persistence.common.exception.StatsNotFoundException
-import ac.uk.ebi.biostd.persistence.common.model.CollectionStats
-import ac.uk.ebi.biostd.persistence.common.model.CollectionStatsReport
-import ac.uk.ebi.biostd.persistence.common.model.StatsReportResult
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionStat
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionStatType
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionStatType.FILES_SIZE
-import ac.uk.ebi.biostd.persistence.common.model.SubmissionStats
-import ac.uk.ebi.biostd.persistence.common.request.PageRequest
-import ac.uk.ebi.biostd.persistence.common.service.StatsDataService
 import ac.uk.ebi.biostd.persistence.doc.db.converters.shared.DocStatsFields.STATS_COLLECTIONS
 import ac.uk.ebi.biostd.persistence.doc.db.converters.shared.DocStatsFields.STATS_LAST_UPDATED
 import ac.uk.ebi.biostd.persistence.doc.db.converters.shared.DocStatsFields.STATS_RELEASED
@@ -27,7 +16,6 @@ import com.mongodb.client.model.Filters
 import com.mongodb.client.model.UpdateOneModel
 import com.mongodb.client.model.UpdateOptions
 import com.mongodb.client.model.Updates
-import ebi.ac.uk.extended.model.ExtSubmission
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
@@ -46,6 +34,18 @@ import org.springframework.data.mongodb.core.query.Criteria
 import org.springframework.data.mongodb.core.query.Criteria.where
 import org.springframework.data.mongodb.core.query.Query
 import org.springframework.data.mongodb.core.query.Update
+import uk.ac.ebi.biostd.extended.model.ExtSubmission
+import uk.ac.ebi.biostd.persistence.common.exception.StatNotFoundException
+import uk.ac.ebi.biostd.persistence.common.exception.StatsNotFoundException
+import uk.ac.ebi.biostd.persistence.common.model.CollectionStats
+import uk.ac.ebi.biostd.persistence.common.model.CollectionStatsReport
+import uk.ac.ebi.biostd.persistence.common.model.StatsReportResult
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionStat
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionStatType
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionStatType.FILES_SIZE
+import uk.ac.ebi.biostd.persistence.common.model.SubmissionStats
+import uk.ac.ebi.biostd.persistence.common.request.PageRequest
+import uk.ac.ebi.biostd.persistence.common.service.StatsDataService
 import java.time.Instant
 import org.springframework.data.domain.PageRequest as DataPageRequest
 

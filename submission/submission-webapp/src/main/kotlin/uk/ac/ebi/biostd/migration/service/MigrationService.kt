@@ -1,0 +1,45 @@
+package uk.ac.ebi.biostd.migration.service
+
+import ac.uk.ebi.biostd.persistence.doc.db.data.SubmissionRequestDocDataRepository
+import ac.uk.ebi.biostd.persistence.doc.db.data.SubmissionStatsDataRepository
+import ac.uk.ebi.biostd.persistence.doc.db.repositories.MigrationData
+import kotlinx.coroutines.flow.filterNot
+import kotlinx.coroutines.flow.take
+import mu.KotlinLogging
+import uk.ac.ebi.biostd.common.properties.MigrationProperties
+import uk.ac.ebi.biostd.extended.model.StorageMode.FIRE
+import uk.ac.ebi.biostd.model.RequestStatus.Companion.PROCESSING_STATUS
+import uk.ac.ebi.biostd.submission.domain.extended.ExtSubmissionService
+import java.time.Instant
+import java.time.temporal.ChronoUnit
+
+private val logger = KotlinLogging.logger {}
+
+class MigrationService(
+    private val properties: MigrationProperties,
+    private val statsRepository: SubmissionStatsDataRepository,
+    private val submissionRequestRepository: SubmissionRequestDocDataRepository,
+    private val extSubmissionService: ExtSubmissionService,
+) {
+    suspend fun migrateSubmissions() {
+        logger.info { "Running submission FIRE migration" }
+        val limit = Instant.now().minus(properties.minModificationDays.toLong(), ChronoUnit.DAYS)
+        statsRepository
+            .findReadyToMigrate(limit)
+            .filterNot { submissionRequestRepository.existsByAccNoAndStatusIn(it.accNo, PROCESSING_STATUS) }
+            .take(properties.limit)
+            .collect { migrateSafely(it) }
+    }
+
+    private suspend fun migrateSafely(migrationData: MigrationData) {
+        suspend fun migrate() {
+            logger.info { "Started migrating submission ${migrationData.accNo} to FIRE" }
+            val submissionId = extSubmissionService.migrateSubmission(properties.user, migrationData.accNo, FIRE)
+            logger.info { "Trigger transfer of submission $submissionId" }
+        }
+
+        runCatching { migrate() }
+            .onFailure { logger.error(it) { "Failed to migrate submission ${migrationData.accNo} to FIRE" } }
+            .onSuccess { logger.info { "Migrated submission ${migrationData.accNo} to FIRE" } }
+    }
+}

@@ -4,10 +4,10 @@ import ac.uk.ebi.pmc.config.ERRORS_COL
 import ac.uk.ebi.pmc.config.INPUT_FILES_COL
 import ac.uk.ebi.pmc.config.SUBMISSION_COL
 import ac.uk.ebi.pmc.config.SUB_FILES_COL
-import ac.uk.ebi.scheduler.properties.PmcMode
 import org.bson.types.ObjectId
 import org.springframework.data.annotation.Id
 import org.springframework.data.mongodb.core.mapping.Document
+import uk.ac.ebi.biostd.scheduler.properties.PmcMode
 import java.time.Instant
 
 @Document(collection = ERRORS_COL)
