@@ -8,14 +8,12 @@ import uk.ac.ebi.biostd.io.RW_RW____
 import java.nio.file.Path
 
 internal fun transferTo(
-    basePath: Path,
+    target: Path,
     file: MultipartFile,
 ) {
-    val expectedFilePath = basePath.resolve(file.originalFilename!!)
-    FileUtils.createParentFolders(expectedFilePath, RWXRWX___)
     FileUtils.copyOrReplaceFile(
         source = file,
-        target = expectedFilePath.toFile(),
+        target = target.toFile(),
         permissions = Permissions(RW_RW____, RWXRWX___),
     )
 }

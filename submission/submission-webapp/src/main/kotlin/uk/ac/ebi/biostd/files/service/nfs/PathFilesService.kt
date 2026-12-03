@@ -15,6 +15,7 @@ import uk.ac.ebi.biostd.io.RW_RW____
 import uk.ac.ebi.biostd.io.ext.listFilesOrEmpty
 import uk.ac.ebi.biostd.io.ext.size
 import java.io.File
+import java.nio.file.Path
 
 class PathFilesService internal constructor(
     private val basePath: File,
@@ -25,7 +26,7 @@ class PathFilesService internal constructor(
     ) = withContext(Dispatchers.IO) {
         FileUtils.copyOrReplaceFile(
             source = file,
-            target = basePath.safeResolve(path).safeResolve(file.name),
+            target = uploadTarget(path, file.name).toFile(),
             permissions = Permissions(RW_RW____, RWXRWX___),
         )
     }
@@ -34,7 +35,7 @@ class PathFilesService internal constructor(
         path: String,
         files: List<MultipartFile>,
     ) = withContext(Dispatchers.IO) {
-        files.forEach { file -> transferTo(basePath.safeResolve(path).toPath(), file) }
+        files.forEach { file -> transferTo(uploadTarget(path, requireNotNull(file.originalFilename)), file) }
     }
 
     override suspend fun getFile(
@@ -98,6 +99,26 @@ class PathFilesService internal constructor(
         check(sourceFile.renameTo(targetFile)) {
             "Failed to rename file from '$originalName' to '$newName'"
         }
+    }
+
+    private fun uploadTarget(
+        path: String,
+        filename: String,
+    ): Path {
+        val directory = basePath.toPath().toAbsolutePath().normalize().resolveUploadPath(path)
+        val target = directory.resolveUploadPath(filename)
+        require(target != directory) { "Upload filename is required" }
+        return target
+    }
+
+    private fun Path.resolveUploadPath(value: String): Path {
+        val relative = Path.of(value)
+        require(!relative.isAbsolute && relative.none { it.toString() == ".." }) {
+            "Upload paths must be relative and must not contain '..' segments"
+        }
+        val target = resolve(relative).normalize()
+        if (target.startsWith(this)) return target
+        throw IllegalArgumentException("Upload path escapes the target directory")
     }
 
     private fun File.safeResolve(path: String): File {
