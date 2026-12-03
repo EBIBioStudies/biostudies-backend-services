@@ -45,7 +45,6 @@ import uk.ac.ebi.biostd.security.persistence.getInactiveByActivationKey
 import uk.ac.ebi.biostd.security.persistence.getInactiveByEmail
 import uk.ac.ebi.biostd.security.util.SecurityUtil
 import java.nio.file.Path
-import java.nio.file.Paths
 import java.time.Duration
 import kotlin.io.path.absolutePathString
 import kotlin.time.Duration.Companion.seconds
@@ -296,26 +295,38 @@ open class SecurityService(
         email: String,
         nfsFolder: NfsUserFolder,
     ) {
+        val link = symLinkPath(email)
         FileUtils.getOrCreateFolder(nfsFolder.path.parent, RWX__X___)
         FileUtils.getOrCreateFolder(nfsFolder.path, RWXRWX___)
-        FileUtils.createSymbolicLink(symLinkPath(email), nfsFolder.path, RWXRWX___)
+        FileUtils.createSymbolicLink(link, nfsFolder.path, RWXRWX___)
     }
 
     private fun symLinkPath(userEmail: String): Path {
-        val prefixFolder = userEmail.substring(0, 1).lowercase()
-        return Paths.get("${props.filesProperties.magicDirPath}/$prefixFolder/$userEmail")
+        val name = Path.of(userEmail)
+        require(name.fileName?.toString() == userEmail && userEmail !in setOf("", ".", "..")) {
+            "The email must be a single filename component"
+        }
+        val root = Path.of(props.filesProperties.magicDirPath).toAbsolutePath().normalize()
+        val link = root.resolve(userEmail.take(1).lowercase()).resolve(name).normalize()
+        if (link.startsWith(root)) return link
+        throw IllegalArgumentException("The account symlink path escapes the configured directory")
     }
 
-    private fun asUser(rqt: RegisterRequest) =
-        DbUser(
-            email = rqt.email.lowercase(),
+    private fun asUser(rqt: RegisterRequest): DbUser {
+        val email = rqt.email.lowercase()
+        val storageMode = rqt.storageMode?.let { StorageMode.valueOf(it) } ?: props.filesProperties.defaultMode
+        if (storageMode == StorageMode.NFS) symLinkPath(email)
+
+        return DbUser(
+            email = email,
             fullName = rqt.name,
             orcid = rqt.orcid,
             secret = securityUtil.newKey(),
             notificationsEnabled = rqt.notificationsEnabled,
-            storageMode = rqt.storageMode?.let { StorageMode.valueOf(it) } ?: props.filesProperties.defaultMode,
+            storageMode = storageMode,
             passwordDigest = securityUtil.getPasswordDigest(rqt.password),
         )
+    }
 
     companion object {
         internal const val UNIX_RWX__X___ = 710

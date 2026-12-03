@@ -8,6 +8,7 @@ import io.mockk.every
 import io.mockk.impl.annotations.MockK
 import io.mockk.junit5.MockKExtension
 import io.mockk.slot
+import io.mockk.verify
 import kotlinx.coroutines.test.runTest
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.AfterEach
@@ -18,6 +19,7 @@ import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.extension.ExtendWith
 import uk.ac.ebi.biostd.api.security.ChangePasswordRequest
 import uk.ac.ebi.biostd.api.security.LoginRequest
+import uk.ac.ebi.biostd.api.security.RegisterRequest
 import uk.ac.ebi.biostd.client.cluster.api.ClusterClient
 import uk.ac.ebi.biostd.client.cluster.model.DataMoverQueue
 import uk.ac.ebi.biostd.client.cluster.model.Job
@@ -80,6 +82,7 @@ internal class SecurityServiceTest(
     @param:MockK private val securityQueryService: SecurityQueryService,
     @param:MockK private val clusterClient: ClusterClient,
     @param:MockK private val userPrivilegesService: IUserPrivilegesService,
+    @param:MockK private val registrationFilesProperties: FilesProperties,
 ) {
     private val testInstance: SecurityService =
         SecurityService(
@@ -145,6 +148,33 @@ internal class SecurityServiceTest(
             every { securityProps.checkCaptcha } returns true
             every { captchaVerifier.verifyCaptcha(CAPTCHA) } returns Unit
         }
+
+        @Test
+        fun `rejects invalid NFS link names before saving the user`() =
+            runTest {
+                every { securityProps.filesProperties } returns registrationFilesProperties
+                every { registrationFilesProperties.defaultMode } returns StorageMode.NFS
+                every { userRepository.existsByEmail(any()) } returns false
+
+                val invalidEmails = listOf("", ".", "..", "/user@example.org", "folder/user@example.org", "user@example.org/")
+                for (requiresActivation in listOf(false, true)) {
+                    every { securityProps.requireActivation } returns requiresActivation
+                    for (invalidEmail in invalidEmails) {
+                        val request =
+                            RegisterRequest(
+                                name = NAME,
+                                email = invalidEmail,
+                                password = PASSWORD,
+                                instanceKey = INSTANCE_KEY,
+                                path = PATH,
+                                captcha = CAPTCHA,
+                            )
+                        assertThrows<IllegalArgumentException> { testInstance.registerUser(request) }
+                    }
+                }
+
+                verify(exactly = 0) { userRepository.save(any<DbUser>()) }
+            }
 
         @Test
         fun `register a user when activation is not required NFS mode`(
