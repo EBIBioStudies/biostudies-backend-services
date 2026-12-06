@@ -1,7 +1,5 @@
 package ac.uk.ebi.biostd.persistence.doc.db.data
 
-import ac.uk.ebi.biostd.persistence.common.model.RequestFileStatus
-import ac.uk.ebi.biostd.persistence.common.model.action
 import ac.uk.ebi.biostd.persistence.doc.db.converters.shared.DocRequestFields.RQT_ACC_NO
 import ac.uk.ebi.biostd.persistence.doc.db.converters.shared.DocRequestFields.RQT_VERSION
 import ac.uk.ebi.biostd.persistence.doc.integration.MongoDbReposConfig
@@ -12,10 +10,6 @@ import ac.uk.ebi.biostd.persistence.doc.model.DocRequestProcessing
 import ac.uk.ebi.biostd.persistence.doc.model.DocSubmissionRequest
 import ac.uk.ebi.biostd.persistence.doc.model.DocSubmissionRequestFile
 import com.mongodb.BasicDBObject
-import ebi.ac.uk.dsl.json.jsonObj
-import ebi.ac.uk.extended.model.FileSourceType
-import ebi.ac.uk.model.RequestStatus.CLEANED
-import ebi.ac.uk.model.RequestStatus.REQUESTED
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.reactive.asFlow
 import kotlinx.coroutines.runBlocking
@@ -42,6 +36,12 @@ import org.testcontainers.junit.jupiter.Testcontainers
 import org.testcontainers.utility.DockerImageName
 import uk.ac.ebi.biostd.db.MINIMUM_RUNNING_TIME
 import uk.ac.ebi.biostd.db.MONGO_VERSION
+import uk.ac.ebi.biostd.dsl.json.jsonObj
+import uk.ac.ebi.biostd.extended.model.FileSourceType
+import uk.ac.ebi.biostd.model.RequestStatus.CLEANED
+import uk.ac.ebi.biostd.model.RequestStatus.REQUESTED
+import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus
+import uk.ac.ebi.biostd.persistence.common.model.action
 import java.time.Duration.ofSeconds
 import java.time.Instant
 import java.time.temporal.ChronoUnit

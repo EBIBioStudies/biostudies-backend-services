@@ -1,0 +1,69 @@
+package uk.ac.ebi.biostd.common.config
+
+import org.springframework.context.annotation.Bean
+import org.springframework.context.annotation.Configuration
+import org.springframework.format.FormatterRegistry
+import org.springframework.http.MediaType
+import org.springframework.http.converter.HttpMessageConverter
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity
+import org.springframework.security.web.method.annotation.AuthenticationPrincipalArgumentResolver
+import org.springframework.web.method.support.HandlerMethodArgumentResolver
+import org.springframework.web.servlet.config.annotation.ContentNegotiationConfigurer
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer
+import uk.ac.ebi.biostd.common.properties.ApplicationProperties
+import uk.ac.ebi.biostd.extended.model.ExtFile
+import uk.ac.ebi.biostd.extended.model.ExtSubmission
+import uk.ac.ebi.biostd.extended.serialization.service.ExtSerializationService
+import uk.ac.ebi.biostd.files.web.common.GroupPathDescriptorResolver
+import uk.ac.ebi.biostd.integration.SerializationService
+import uk.ac.ebi.biostd.stats.web.TempFileGenerator
+import uk.ac.ebi.biostd.submission.converters.BioUserResolver
+import uk.ac.ebi.biostd.submission.converters.ExtFileTableConverter
+import uk.ac.ebi.biostd.submission.converters.ExtPageSubmissionConverter
+import uk.ac.ebi.biostd.submission.converters.ExtSubmissionConverter
+import uk.ac.ebi.biostd.submission.converters.JsonPagetabConverter
+import uk.ac.ebi.biostd.submission.converters.OnBehalfUserRequestResolver
+import uk.ac.ebi.biostd.submission.converters.SubmitAttributeConverter
+import java.time.Clock
+
+@Configuration
+@Suppress("MagicNumber")
+@EnableMethodSecurity(prePostEnabled = true)
+internal class WebConfig(
+    private val serializationService: SerializationService,
+    private val extSerializationService: ExtSerializationService,
+) : WebMvcConfigurer {
+    @Bean
+    fun submitterResolver() = BioUserResolver(principalResolver())
+
+    @Bean
+    fun principalResolver() = AuthenticationPrincipalArgumentResolver()
+
+    @Bean
+    fun tempFileGenerator(
+        properties: ApplicationProperties,
+        clock: Clock,
+    ): TempFileGenerator = TempFileGenerator(properties.persistence.tempDirPath, clock)
+
+    override fun configureContentNegotiation(configurer: ContentNegotiationConfigurer) {
+        configurer.defaultContentType(MediaType.APPLICATION_JSON)
+    }
+
+    override fun extendMessageConverters(converters: MutableList<HttpMessageConverter<*>>) {
+        converters.add(0, JsonPagetabConverter(serializationService))
+        converters.add(1, ExtSubmissionConverter(extSerializationService))
+        converters.add(2, ExtPageSubmissionConverter<ExtSubmission>(extSerializationService))
+        converters.add(3, ExtPageSubmissionConverter<ExtFile>(extSerializationService))
+        converters.add(4, ExtFileTableConverter(extSerializationService))
+    }
+
+    override fun addArgumentResolvers(argumentResolvers: MutableList<HandlerMethodArgumentResolver>) {
+        argumentResolvers.add(GroupPathDescriptorResolver())
+        argumentResolvers.add(submitterResolver())
+        argumentResolvers.add(OnBehalfUserRequestResolver())
+    }
+
+    override fun addFormatters(registry: FormatterRegistry) {
+        registry.addConverter(SubmitAttributeConverter())
+    }
+}

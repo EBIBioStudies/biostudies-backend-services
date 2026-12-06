@@ -1,11 +1,11 @@
 package ac.uk.ebi.biostd.persistence.doc.service
 
-import ac.uk.ebi.biostd.persistence.common.service.NotificationLogDataService
 import ac.uk.ebi.biostd.persistence.doc.db.reactive.repositories.NotificationErrorMongoRepository
 import ac.uk.ebi.biostd.persistence.doc.db.reactive.repositories.NotificationLogMongoRepository
 import ac.uk.ebi.biostd.persistence.doc.model.DocNotificationError
 import ac.uk.ebi.biostd.persistence.doc.model.DocNotificationLog
 import org.bson.types.ObjectId
+import uk.ac.ebi.biostd.persistence.common.service.NotificationLogDataService
 import java.io.Serializable
 import java.time.Instant
 
