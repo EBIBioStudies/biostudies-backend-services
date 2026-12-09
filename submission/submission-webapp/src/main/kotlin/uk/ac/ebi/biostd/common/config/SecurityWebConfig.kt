@@ -9,7 +9,11 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.http.SessionCreationPolicy
 import org.springframework.security.web.SecurityFilterChain
 import org.springframework.security.web.authentication.www.BasicAuthenticationFilter
+import org.springframework.web.util.WebUtils
+import uk.ac.ebi.biostd.common.properties.ApplicationProperties
 import uk.ac.ebi.biostd.security.integration.components.SecurityFilter
+import uk.ac.ebi.biostd.security.web.COOKIE_NAME
+import uk.ac.ebi.biostd.security.web.HEADER_NAME
 import uk.ac.ebi.biostd.security.web.exception.SecurityAccessDeniedHandler
 import uk.ac.ebi.biostd.security.web.exception.SecurityAuthEntryPoint
 import uk.ac.ebi.biostd.submission.config.FilePersistenceConfig
@@ -22,11 +26,22 @@ class SecurityWebConfig(
     private val securityFilter: SecurityFilter,
     private val accessDeniedHandler: SecurityAccessDeniedHandler,
     private val authEntryPoint: SecurityAuthEntryPoint,
+    properties: ApplicationProperties,
 ) {
+    private val sessionCookieName = "$COOKIE_NAME-${properties.security.environment}"
+
     @Bean
     fun securityFilterChain(http: HttpSecurity): SecurityFilterChain {
         http
-            .csrf { it.disable() }
+            .csrf { csrf ->
+                csrf.ignoringRequestMatchers(
+                    { request ->
+                        WebUtils.getCookie(request, sessionCookieName) == null ||
+                            !request.getHeader(HEADER_NAME).isNullOrBlank() ||
+                            request.getHeader(SEC_FETCH_SITE) == FETCH_SITE_SAME_ORIGIN
+                    },
+                )
+            }
             .addFilterBefore(securityFilter, BasicAuthenticationFilter::class.java)
             .sessionManagement { session ->
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
@@ -63,5 +78,10 @@ class SecurityWebConfig(
             }
 
         return http.build()
+    }
+
+    private companion object {
+        const val SEC_FETCH_SITE = "Sec-Fetch-Site"
+        const val FETCH_SITE_SAME_ORIGIN = "same-origin"
     }
 }
