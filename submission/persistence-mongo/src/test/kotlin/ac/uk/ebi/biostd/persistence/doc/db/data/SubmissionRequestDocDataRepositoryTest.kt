@@ -40,8 +40,10 @@ import uk.ac.ebi.biostd.dsl.json.jsonObj
 import uk.ac.ebi.biostd.extended.model.FileSourceType
 import uk.ac.ebi.biostd.model.RequestStatus.CLEANED
 import uk.ac.ebi.biostd.model.RequestStatus.REQUESTED
+import uk.ac.ebi.biostd.model.RequestStatus.SUBMITTED
 import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus
 import uk.ac.ebi.biostd.persistence.common.model.action
+import uk.ac.ebi.biostd.persistence.common.request.SubmissionListFilter
 import java.time.Duration.ofSeconds
 import java.time.Instant
 import java.time.temporal.ChronoUnit
@@ -308,6 +310,55 @@ class SubmissionRequestDocDataRepositoryTest(
             assertThat(statusChange.startTime).isNotNull()
             assertThat(statusChange.endTime).isNull()
         }
+
+    @Test
+    fun `find active requests returns the total number of active requests and not the page size`() =
+        runTest {
+            (1..5).forEach { saveActiveRequest("R-$it", modification = it) }
+            val filter = SubmissionListFilter(filterUser = "owner@mail.org", limit = 2, offset = 3)
+
+            val (total, page) = testInstance.findActiveRequests(filter)
+
+            assertThat(page).hasSize(2)
+            assertThat(total).isEqualTo(5)
+        }
+
+    @Test
+    fun `find active requests beyond the last request returns the total and no requests`() =
+        runTest {
+            (1..5).forEach { saveActiveRequest("R-$it", modification = it) }
+            val filter = SubmissionListFilter(filterUser = "owner@mail.org", limit = 2, offset = 9)
+
+            val (total, page) = testInstance.findActiveRequests(filter)
+
+            assertThat(page).isEmpty()
+            assertThat(total).isEqualTo(5)
+        }
+
+    private suspend fun saveActiveRequest(
+        accNo: String,
+        modification: Int,
+    ) {
+        val time = Instant.parse("2026-01-01T00:00:00Z").plusSeconds(modification.toLong())
+        testInstance.save(
+            DocSubmissionRequest(
+                id = ObjectId(),
+                accNo = accNo,
+                version = 1,
+                owner = "owner@mail.org",
+                draft = "draft-content",
+                status = SUBMITTED,
+                creationTime = time,
+                modificationTime = time,
+                newSubmission = true,
+                onBehalfUser = null,
+                files = emptyList(),
+                preferredSources = emptyList(),
+                errors = emptyList(),
+                process = null,
+            ),
+        )
+    }
 
     private companion object {
         @Container
