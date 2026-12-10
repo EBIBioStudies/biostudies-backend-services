@@ -129,7 +129,14 @@ internal class SubmissionMongoPersistenceQueryServiceTest(
         accNo = accNo,
         version = 1,
         owner = OWNER,
-        draft = """{"accno": "$accNo", "section": {"type": "Study"}}""",
+        draft =
+            """
+            {
+                "accno": "$accNo",
+                "attributes": [{"name": "ReleaseDate", "value": "2026-01-01"}],
+                "section": {"type": "Study"}
+            }
+            """.trimIndent(),
         status = SUBMITTED,
         creationTime = modification,
         modificationTime = modification,

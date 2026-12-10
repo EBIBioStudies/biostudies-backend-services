@@ -38,7 +38,9 @@ import uk.ac.ebi.biostd.db.MINIMUM_RUNNING_TIME
 import uk.ac.ebi.biostd.db.MONGO_VERSION
 import uk.ac.ebi.biostd.dsl.json.jsonObj
 import uk.ac.ebi.biostd.extended.model.FileSourceType
+import uk.ac.ebi.biostd.model.RequestStatus
 import uk.ac.ebi.biostd.model.RequestStatus.CLEANED
+import uk.ac.ebi.biostd.model.RequestStatus.POST_PROCESSED
 import uk.ac.ebi.biostd.model.RequestStatus.REQUESTED
 import uk.ac.ebi.biostd.model.RequestStatus.SUBMITTED
 import uk.ac.ebi.biostd.persistence.common.model.RequestFileStatus
@@ -335,9 +337,24 @@ class SubmissionRequestDocDataRepositoryTest(
             assertThat(total).isEqualTo(5)
         }
 
+    @Test
+    fun `find active requests accNo covers every active request of the user whatever the page`() =
+        runTest {
+            (1..5).forEach { saveActiveRequest("R-$it", modification = it) }
+            saveActiveRequest("R-6", modification = 6, status = POST_PROCESSED)
+            saveActiveRequest("R-7", modification = 7, owner = "another@mail.org")
+            val filter = SubmissionListFilter(filterUser = "owner@mail.org", limit = 2, offset = 3)
+
+            val accNos = testInstance.findActiveRequestsAccNo(filter)
+
+            assertThat(accNos).containsExactlyInAnyOrder("R-1", "R-2", "R-3", "R-4", "R-5")
+        }
+
     private suspend fun saveActiveRequest(
         accNo: String,
         modification: Int,
+        status: RequestStatus = SUBMITTED,
+        owner: String = "owner@mail.org",
     ) {
         val time = Instant.parse("2026-01-01T00:00:00Z").plusSeconds(modification.toLong())
         testInstance.save(
@@ -345,9 +362,9 @@ class SubmissionRequestDocDataRepositoryTest(
                 id = ObjectId(),
                 accNo = accNo,
                 version = 1,
-                owner = "owner@mail.org",
+                owner = owner,
                 draft = "draft-content",
-                status = SUBMITTED,
+                status = status,
                 creationTime = time,
                 modificationTime = time,
                 newSubmission = true,

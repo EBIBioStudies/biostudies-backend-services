@@ -188,9 +188,20 @@ class SubmissionRequestDocDataRepository(
         val requestCount = mongoTemplate.count<DocSubmissionRequest>(query).awaitSingle()
         return when {
             requestCount <= filter.offset -> requestCount.toInt() to emptyList()
-            else -> findActiveRequests(query, filter.offset, filter.limit)
+            else -> requestCount.toInt() to findActiveRequests(query, filter.offset, filter.limit)
         }
     }
+
+    suspend fun findActiveRequestsAccNo(filter: SubmissionListFilter): Set<String> =
+        mongoTemplate
+            .findDistinct(
+                Query().addCriteria(createQuery(filter)),
+                RQT_ACC_NO,
+                DocSubmissionRequest::class.java,
+                String::class.java,
+            ).asFlow()
+            .toList()
+            .toSet()
 
     suspend fun getRequest(
         accNo: String,
@@ -240,14 +251,11 @@ class SubmissionRequestDocDataRepository(
         query: Query,
         skip: Long,
         limit: Int,
-    ): Pair<Int, List<DocSubmissionRequest>> {
-        val result =
-            mongoTemplate
-                .find<DocSubmissionRequest>(query.skip(skip).limit(limit))
-                .asFlow()
-                .toList()
-        return result.count() to result
-    }
+    ): List<DocSubmissionRequest> =
+        mongoTemplate
+            .find<DocSubmissionRequest>(query.skip(skip).limit(limit))
+            .asFlow()
+            .toList()
 
     @Suppress("SpreadOperator")
     private fun createQuery(filter: SubmissionListFilter): Criteria {
