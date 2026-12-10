@@ -187,6 +187,7 @@ Contains test related to resubmission
 | SubmissionListApiTest       | 13-9    | submission with spaces                            |
 | SubmissionListApiTest       | 13-10   | latest updated submission should appear first     |
 | SubmissionListSubmittedTest | 13-11   | list submission request in SUBMITTED stage        |
+| SubmissionListApiTest       | 13-12   | paginate across active requests and processed submissions |
 
 | Class                           | Test No | Test name                                                                        | Description                                                                                   |
 |---------------------------------|---------|----------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------
