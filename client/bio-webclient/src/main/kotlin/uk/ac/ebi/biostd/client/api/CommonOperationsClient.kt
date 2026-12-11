@@ -10,7 +10,7 @@ import uk.ac.ebi.biostd.model.Collection
 import uk.ac.ebi.biostd.model.Group
 
 private const val GROUP_URL = "/groups"
-private const val PROJECTS_URL = "/projects"
+private const val COLLECTIONS_URL = "/collections"
 
 class CommonOperationsClient(
     private val client: WebClient,
@@ -25,7 +25,7 @@ class CommonOperationsClient(
     override suspend fun getCollections(): List<Collection> =
         client
             .get()
-            .uri(PROJECTS_URL)
+            .uri(COLLECTIONS_URL)
             .retrieve()
             .awaitBody()
 

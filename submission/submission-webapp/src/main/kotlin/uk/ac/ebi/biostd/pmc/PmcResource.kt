@@ -13,7 +13,7 @@ import uk.ac.ebi.biostd.submission.pmc.ProcessConfig
 import uk.ac.ebi.biostd.submission.pmc.ProcessingResult
 
 @RestController
-@RequestMapping("/pmc")
+@RequestMapping("/internal/pmc")
 class PmcResource(
     private val pmcLinksProcessor: PmcLinksProcessor,
     private val pmcRemoteLinksLoader: PmcRemoteLinksLoader,

@@ -27,7 +27,7 @@ class SubmissionMessage(
             SubmissionMessage(
                 accNo = accNo,
                 pagetabUrl = "$instanceBaseUrl/submissions/$accNo.json",
-                extTabUrl = "$instanceBaseUrl/submissions/extended/$accNo",
+                extTabUrl = "$instanceBaseUrl/internal/submissions/extended/$accNo",
                 extUserUrl = "$instanceBaseUrl/security/users/extended/$owner",
                 eventTime = OffsetDateTime.now().asIsoTime(),
             )

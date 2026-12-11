@@ -19,7 +19,7 @@ import uk.ac.ebi.biostd.submission.web.resources.ext.mapping.ExtendedLinkPageMap
 import uk.ac.ebi.biostd.submission.web.resources.ext.mapping.ExtendedSubmissionPageMapper
 
 @RestController
-@RequestMapping("/submissions/extended")
+@RequestMapping("/internal/submissions/extended")
 @Suppress("TooManyFunctions")
 class ExtQuerySubmissionResource(
     private val extendedFilePageMapper: ExtendedFilePageMapper,

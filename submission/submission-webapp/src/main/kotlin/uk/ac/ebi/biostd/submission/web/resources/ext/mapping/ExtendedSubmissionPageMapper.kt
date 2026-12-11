@@ -40,7 +40,7 @@ class ExtendedSubmissionPageMapper(
         request: ExtSubPageRequest,
     ): String =
         UriComponentsBuilder
-            .fromUriString("$instanceBase/submissions/extended")
+            .fromUriString("$instanceBase/internal/submissions/extended")
             .queryParam("offset", pageable.offset)
             .queryParam("limit", pageable.pageSize)
             .optionalQueryParam("fromRTime", request.fromRTime)

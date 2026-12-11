@@ -37,7 +37,7 @@ class EventsPublisherServiceTest(
         val notification = notificationSlot.captured
         Assertions.assertThat(notification.accNo).isEqualTo("S-BSST0")
         Assertions.assertThat(notification.pagetabUrl).isEqualTo("http://biostudies:8788/submissions/S-BSST0.json")
-        Assertions.assertThat(notification.extTabUrl).isEqualTo("http://biostudies:8788/submissions/extended/S-BSST0")
+        Assertions.assertThat(notification.extTabUrl).isEqualTo("http://biostudies:8788/internal/submissions/extended/S-BSST0")
         Assertions.assertThat(notification.extUserUrl)
             .isEqualTo("http://biostudies:8788/security/users/extended/test@ebi.ac.uk")
 

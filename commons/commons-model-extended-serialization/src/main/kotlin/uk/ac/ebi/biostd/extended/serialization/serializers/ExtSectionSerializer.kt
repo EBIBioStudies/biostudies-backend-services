@@ -24,7 +24,7 @@ import uk.ac.ebi.biostd.extended.serialization.constants.ExtSerializationFields.
 import uk.ac.ebi.biostd.extended.serialization.constants.ExtType
 import java.nio.charset.StandardCharsets.UTF_8
 
-const val FILE_LIST_URL = "submissions/extended"
+const val FILE_LIST_URL = "internal/submissions/extended"
 
 class ExtSectionSerializer : JsonSerializer<ExtSection>() {
     override fun serialize(
