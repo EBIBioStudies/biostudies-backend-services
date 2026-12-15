@@ -138,12 +138,12 @@ internal class SubmissionMongoPersistenceQueryService(
     ) : ExtSubmissionInfo
 
     override suspend fun getSubmissionsByUser(filter: SubmissionListFilter): List<BasicSubmission> {
-        val (requestsCount, requests) = requestRepository.findActiveRequests(filter)
+        val (activeRequests, requests) = requestRepository.findActiveRequests(filter)
         val submissionFilter =
             filter.copy(
                 limit = filter.limit - requests.size,
-                offset = max(0, filter.offset - requestsCount),
-                notIncludeAccNo = requests.map { it.accNo }.toSet(),
+                offset = max(0, filter.offset - activeRequests),
+                notIncludeAccNo = requestRepository.findActiveRequestsAccNo(filter),
             )
 
         return requests
