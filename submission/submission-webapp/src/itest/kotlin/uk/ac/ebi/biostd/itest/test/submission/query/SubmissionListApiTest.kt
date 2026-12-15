@@ -18,6 +18,7 @@ import uk.ac.ebi.biostd.api.SubmitParameters
 import uk.ac.ebi.biostd.asserts.assertThat
 import uk.ac.ebi.biostd.asserts.submitAndWait
 import uk.ac.ebi.biostd.asserts.submitMultipartAndWait
+import uk.ac.ebi.biostd.client.dto.ExtSubPageQuery
 import uk.ac.ebi.biostd.client.integration.commons.SubmissionFormat.TSV
 import uk.ac.ebi.biostd.client.integration.web.BioWebClient
 import uk.ac.ebi.biostd.common.properties.StorageMode
@@ -145,6 +146,26 @@ class SubmissionListApiTest(
             assertThat((firstPage + secondPage).map { it.accno })
                 .doesNotHaveDuplicates()
                 .containsExactlyElementsOf(complete.map { it.accno })
+        }
+
+    @Test
+    fun `13-13 extended submissions report the requested offset`() =
+        runTest {
+            val query =
+                ExtSubPageQuery(
+                    limit = 5,
+                    fromRTime = OffsetDateTime.parse("2119-01-11T00:00:00Z"),
+                    toRTime = OffsetDateTime.parse("2119-01-16T00:00:00Z").minusSeconds(1),
+                )
+            val complete = superUserClient.getExtSubmissions(query)
+
+            val page = superUserClient.getExtSubmissions(query.copy(offset = 1, limit = 2))
+
+            assertThat(complete.totalElements).isEqualTo(5)
+            val accNos = complete.content.map { it.accNo }
+            assertThat(accNos).containsExactlyInAnyOrderElementsOf((11..15).map { "LIST-API-$it" })
+            assertThat(page.content.map { it.accNo }).containsExactlyElementsOf(accNos.subList(1, 3))
+            assertThat(page.offset).isEqualTo(1L)
         }
 
     @Test

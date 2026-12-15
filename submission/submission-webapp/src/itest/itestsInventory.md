@@ -182,6 +182,7 @@ Contains test related to resubmission
 | SubmissionListApiTest       | 13-4    | get submission list by keywords                   |
 | SubmissionListApiTest       | 13-5    | get submission list by release date               |
 | SubmissionListApiTest       | 13-6    | get submission list pagination                    |
+| SubmissionListApiTest       | 13-13   | extended submissions report the requested offset  |
 | SubmissionListApiTest       | 13-7    | get submissions with submission title superuser   |
 | SubmissionListApiTest       | 13-8    | get submissions with submission title normal user |
 | SubmissionListApiTest       | 13-9    | submission with spaces                            |
@@ -271,6 +272,7 @@ Contains test related to resubmission
 | SubmissionDraftListApiTest      | 23-1    | get draft by key                                                                 | Shows how to get drafts, paginated or not.                                                    |
 | SubmissionDraftListApiTest      | 23-2    | get drafts without pagination                                                    |                                                                                               |
 | SubmissionDraftListApiTest      | 23-3    | get drafts with pagination                                                       |                                                                                               |
+| SubmissionDraftListApiTest      | 23-4    | get drafts with an offset that is not a multiple of the limit                    |                                                                                               |
 | UserGroupsApiTest               | 24-1    | get user groups                                                                  | Shows belonging behaviour of users in groups, and exceptions                                  |
 | UserGroupsApiTest               | 24-2    | trying to add a user to un-existing group                                        |                                                                                               |
 | UserGroupsApiTest               | 24-3    | trying to add a user that does not exist                                         |                                                                                               |

@@ -1,24 +1,20 @@
 package uk.ac.ebi.biostd.persistence.common.request
 
-import org.springframework.data.domain.PageRequest
+import org.springframework.data.domain.Pageable
 import java.time.OffsetDateTime
 
 data class PageRequest(
     val limit: Int = 15,
     val offset: Long = 0,
 ) {
-    val pageNumber: Int
-        get() = (offset / limit).toInt()
-
-    fun asDataPageRequest(): PageRequest = PageRequest.of(pageNumber, limit)
+    fun asDataPageRequest(): Pageable = OffsetBasedPageRequest.fromOffsetAndLimit(offset, limit)
 }
 
 sealed interface SubmissionFilter {
     val limit: Int
     val offset: Long
 
-    val pageNumber: Int
-        get() = (offset / limit).toInt()
+    fun asPageable(): Pageable = OffsetBasedPageRequest.fromOffsetAndLimit(offset, limit)
 }
 
 data class SimpleFilter(

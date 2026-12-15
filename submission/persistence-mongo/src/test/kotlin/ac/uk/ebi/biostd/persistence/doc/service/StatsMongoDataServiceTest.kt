@@ -9,6 +9,7 @@ import ac.uk.ebi.biostd.persistence.doc.model.DocSubmissionMethod.PAGE_TAB
 import ac.uk.ebi.biostd.persistence.doc.model.DocSubmissionStats
 import ac.uk.ebi.biostd.persistence.doc.service.StatsMongoDataService.Companion.IMAGING_COLLECTION
 import ac.uk.ebi.biostd.persistence.doc.test.beans.TestConfig
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import org.assertj.core.api.Assertions.assertThat
 import org.bson.types.ObjectId
@@ -32,6 +33,7 @@ import uk.ac.ebi.biostd.db.MONGO_VERSION
 import uk.ac.ebi.biostd.extended.model.StorageMode.FIRE
 import uk.ac.ebi.biostd.persistence.common.model.SubmissionStatType.FILES_SIZE
 import uk.ac.ebi.biostd.persistence.common.model.SubmissionStatType.VIEWS
+import uk.ac.ebi.biostd.persistence.common.request.PageRequest
 import uk.ac.ebi.biostd.persistence.common.service.StatsDataService
 import java.time.Duration.ofSeconds
 import java.time.Instant
@@ -71,6 +73,17 @@ class StatsMongoDataServiceTest(
             assertThat(aeStats.all.filesSize).isEqualTo(16L)
             assertThat(aeStats.public.count).isEqualTo(1)
             assertThat(aeStats.public.filesSize).isEqualTo(7L)
+        }
+
+    @Test
+    fun `find stats by type with an offset that is not a multiple of the limit`() =
+        runTest {
+            val complete = testInstance.findStatsByType(FILES_SIZE, PageRequest(limit = 5, offset = 0)).toList()
+            assertThat(complete).hasSize(5)
+
+            val window = testInstance.findStatsByType(FILES_SIZE, PageRequest(limit = 2, offset = 1)).toList()
+
+            assertThat(window).containsExactlyElementsOf(complete.drop(1).take(2))
         }
 
     private fun setUpSubmissions() {

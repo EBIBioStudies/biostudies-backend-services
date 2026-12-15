@@ -1,8 +1,9 @@
-package ac.uk.ebi.biostd.persistence.doc.commons
+package uk.ac.ebi.biostd.persistence.common.request
 
 import org.springframework.data.domain.Pageable
 import org.springframework.data.domain.Sort
 
+/** A [Pageable] that preserves the exact offset for requests between page boundaries. */
 class OffsetBasedPageRequest(
     private val offset: Long,
     private val limit: Int,

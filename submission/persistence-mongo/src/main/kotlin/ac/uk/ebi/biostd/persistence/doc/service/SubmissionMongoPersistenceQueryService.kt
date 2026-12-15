@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.toList
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.PageImpl
-import org.springframework.data.domain.PageRequest
 import uk.ac.ebi.biostd.extended.model.ExtSubmission
 import uk.ac.ebi.biostd.extended.model.ExtSubmissionInfo
 import uk.ac.ebi.biostd.extended.model.StorageMode
@@ -111,7 +110,7 @@ internal class SubmissionMongoPersistenceQueryService(
             page.content.map {
                 toExtSubmissionMapper.toExtSubmission(it, includeFileListFiles = false, includeLinkListLinks = false)
             }
-        return PageImpl(items.toList(), PageRequest.of(filter.pageNumber, filter.limit), page.totalElements)
+        return PageImpl(items, page.pageable, page.totalElements)
     }
 
     override suspend fun findCoreInfo(accNo: String): ExtSubmissionInfo? {
