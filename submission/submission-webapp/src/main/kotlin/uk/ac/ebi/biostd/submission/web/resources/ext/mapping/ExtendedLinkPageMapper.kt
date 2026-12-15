@@ -39,7 +39,7 @@ class ExtendedLinkPageMapper(
         request: ExtLinkListFilesRequest,
     ): String =
         UriComponentsBuilder
-            .fromUriString("$instanceBase/submissions/extended/${request.accNo}/linkList/${request.linkListName}")
+            .fromUriString("$instanceBase/internal/submissions/extended/${request.accNo}/linkList/${request.linkListName}")
             .pathSegment()
             .queryParam("offset", pageable.offset)
             .queryParam("limit", pageable.pageSize)

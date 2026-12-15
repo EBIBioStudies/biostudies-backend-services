@@ -12,7 +12,7 @@ import uk.ac.ebi.biostd.submission.converters.BioUser
 import uk.ac.ebi.biostd.submission.domain.helpers.CollectionService
 
 @RestController
-@RequestMapping(value = ["/projects", "/collections"])
+@RequestMapping("/collections")
 @PreAuthorize("isAuthenticated()")
 class CollectionResource(private val collectionService: CollectionService) {
     @GetMapping

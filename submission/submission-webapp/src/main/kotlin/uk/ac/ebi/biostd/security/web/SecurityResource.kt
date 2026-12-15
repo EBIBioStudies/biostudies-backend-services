@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.ResponseBody
 import org.springframework.web.bind.annotation.ResponseStatus
 import org.springframework.web.bind.annotation.RestController
-import uk.ac.ebi.biostd.api.security.ActivateByEmailRequest
 import uk.ac.ebi.biostd.api.security.ChangePasswordRequest
 import uk.ac.ebi.biostd.api.security.CheckUserRequest
 import uk.ac.ebi.biostd.api.security.LoginRequest
@@ -60,12 +59,6 @@ class SecurityResource(
     fun logout(
         @RequestBody logoutRequest: LogoutRequest,
     ) = securityService.logout(logoutRequest.sessid)
-
-    @PostMapping("/activate")
-    @ResponseBody
-    fun activate(
-        @RequestBody request: ActivateByEmailRequest,
-    ): Unit = securityService.generateActivationKey(request)
 
     @PostMapping("/activate/{activationKey}")
     @ResponseBody

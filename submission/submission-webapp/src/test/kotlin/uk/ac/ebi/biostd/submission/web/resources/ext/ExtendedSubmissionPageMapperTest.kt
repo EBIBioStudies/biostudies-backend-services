@@ -41,7 +41,7 @@ class ExtendedSubmissionPageMapperTest {
 
         val page = testInstance.asExtPage(currentPage, request)
         assertBasicPageAttributes(page, extSubmission)
-        assertThat(page.next).isEqualTo("$BASE/submissions/extended?offset=2&limit=1&released=true")
+        assertThat(page.next).isEqualTo("$BASE/internal/submissions/extended?offset=2&limit=1&released=true")
         assertThat(page.previous).isNull()
     }
 
@@ -63,8 +63,8 @@ class ExtendedSubmissionPageMapperTest {
 
         val page = testInstance.asExtPage(currentPage, request)
         assertBasicPageAttributes(page, extSubmission)
-        assertThat(page.next).isEqualTo("$BASE/submissions/extended?offset=2&limit=1&fromRTime=$from&toRTime=$to")
-        assertThat(page.previous).isEqualTo("$BASE/submissions/extended?offset=0&limit=1&fromRTime=$from&toRTime=$to")
+        assertThat(page.next).isEqualTo("$BASE/internal/submissions/extended?offset=2&limit=1&fromRTime=$from&toRTime=$to")
+        assertThat(page.previous).isEqualTo("$BASE/internal/submissions/extended?offset=0&limit=1&fromRTime=$from&toRTime=$to")
     }
 
     private fun assertBasicPageAttributes(

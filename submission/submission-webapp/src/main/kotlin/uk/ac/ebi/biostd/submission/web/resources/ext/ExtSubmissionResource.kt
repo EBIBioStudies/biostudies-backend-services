@@ -19,7 +19,7 @@ import uk.ac.ebi.biostd.submission.domain.extended.ExtSubmissionQueryService
 import uk.ac.ebi.biostd.submission.domain.extended.ExtSubmissionService
 
 @RestController
-@RequestMapping("/submissions/extended")
+@RequestMapping("/internal/submissions/extended")
 @Suppress("TooManyFunctions")
 class ExtSubmissionResource(
     private val extSubmissionService: ExtSubmissionService,

@@ -4,6 +4,7 @@ import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.Import
 import org.springframework.http.HttpMethod.GET
+import org.springframework.http.HttpMethod.POST
 import org.springframework.security.config.annotation.web.builders.HttpSecurity
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity
 import org.springframework.security.config.http.SessionCreationPolicy
@@ -49,7 +50,7 @@ class SecurityWebConfig(
                 auth
                     .requestMatchers(GET, "/security/users/extended/**")
                     .permitAll()
-                    .requestMatchers(GET, "/submissions/extended/**")
+                    .requestMatchers(GET, "/internal/submissions/extended/**")
                     .permitAll()
                     .requestMatchers(GET, "/submissions/*")
                     .permitAll()
@@ -67,7 +68,13 @@ class SecurityWebConfig(
                     .permitAll()
                     .requestMatchers("/fire/**")
                     .permitAll()
-                    .requestMatchers("/pmc/**")
+                    .requestMatchers(
+                        POST,
+                        "/internal/auth/activate",
+                        "/internal/pmc/loadDbLinks",
+                        "/internal/pmc/loadLinks",
+                        "/internal/pmc/loadLinksRemotly",
+                    )
                     .permitAll()
                     .anyRequest()
                     .fullyAuthenticated()

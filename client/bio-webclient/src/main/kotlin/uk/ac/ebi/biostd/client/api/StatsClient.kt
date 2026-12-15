@@ -56,7 +56,7 @@ class StatsClient(
         val multiPartBody = linkedMultiValueMapOf("stats" to FileSystemResource(statsFile))
         return client
             .post()
-            .uri("$STATS_URL/$type/increment")
+            .uri("/internal$STATS_URL/$type/increment")
             .body(BodyInserters.fromMultipartData(multiPartBody))
             .headers { it.addAll(headers) }
             .retrieve()
