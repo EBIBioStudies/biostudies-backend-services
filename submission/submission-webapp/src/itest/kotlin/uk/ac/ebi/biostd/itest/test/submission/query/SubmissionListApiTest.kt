@@ -288,47 +288,45 @@ class SubmissionListApiTest(
                 val client = getWebClient(asyncServerPort, user)
                 val processedAccNos = mutableListOf<String>()
 
-                try {
-                    repeat(6) {
-                        val result = client.submitAndWait(paginationSubmission(), TSV)
-                        assertThat(result).isSuccessful()
-                        processedAccNos.add(result.body.accNo)
-                    }
-
-                    val invalidResubmissions =
-                        processedAccNos.take(2).map { accNo ->
-                            client.submit(paginationSubmission(accNo, missingFile = true), TSV)
-                        }
-                    val invalidSubmissions = List(4) { client.submit(paginationSubmission(missingFile = true), TSV) }
-                    val invalidRequests = invalidResubmissions + invalidSubmissions
-                    waitUntil(timeout = 10.seconds) {
-                        invalidRequests.all { client.getSubmissionRequestStatus(it.accNo, it.version) == INVALID }
-                    }
-
-                    val complete = client.getSubmissions(mapOf("limit" to 20))
-                    val expectedAccNos = invalidRequests.map { it.accNo }.toSet() + processedAccNos
-                    val completeAccNos = complete.map { it.accno }
-
-                    assertThat(completeAccNos).containsExactlyInAnyOrderElementsOf(expectedAccNos)
-                    assertThat(complete.map { it.status })
-                        .containsExactlyElementsOf(List(6) { "INVALID" } + List(4) { "PROCESSED" })
-
-                    val pages =
-                        listOf(0, 4, 8).map { offset ->
-                            client.getSubmissions(mapOf("offset" to offset, "limit" to 4)).map { it.accno }
-                        }
-                    assertThat(pages.map { it.size }).containsExactly(4, 4, 2)
-                    assertThat(pages.flatten()).doesNotHaveDuplicates().containsExactlyElementsOf(completeAccNos)
-
-                    listOf(1 to 3, 5 to 4, 6 to 4, 8 to 4, 11 to 4).forEach { (offset, limit) ->
-                        val page = client.getSubmissions(mapOf("offset" to offset, "limit" to limit))
-                        assertThat(page.map { it.accno })
-                            .describedAs("offset=%s, limit=%s", offset, limit)
-                            .containsExactlyElementsOf(completeAccNos.drop(offset).take(limit))
-                    }
-                } finally {
-                    processedAccNos.forEach { client.deleteSubmission(it) }
+                repeat(6) {
+                    val result = client.submitAndWait(paginationSubmission(), TSV)
+                    assertThat(result).isSuccessful()
+                    processedAccNos.add(result.body.accNo)
                 }
+
+                val invalidResubmissions =
+                    processedAccNos.take(2).map { accNo ->
+                        client.submit(paginationSubmission(accNo, missingFile = true), TSV)
+                    }
+                val invalidSubmissions = List(4) { client.submit(paginationSubmission(missingFile = true), TSV) }
+                val invalidRequests = invalidResubmissions + invalidSubmissions
+                waitUntil(timeout = 10.seconds) {
+                    invalidRequests.all { client.getSubmissionRequestStatus(it.accNo, it.version) == INVALID }
+                }
+
+                val complete = client.getSubmissions(mapOf("limit" to 20))
+                val expectedAccNos = invalidRequests.map { it.accNo }.toSet() + processedAccNos
+                val completeAccNos = complete.map { it.accno }
+
+                assertThat(completeAccNos).containsExactlyInAnyOrderElementsOf(expectedAccNos)
+                assertThat(complete.map { it.status })
+                    .containsExactlyElementsOf(List(6) { "INVALID" } + List(4) { "PROCESSED" })
+
+                val pages =
+                    listOf(0, 4, 8).map { offset ->
+                        client.getSubmissions(mapOf("offset" to offset, "limit" to 4)).map { it.accno }
+                    }
+                assertThat(pages.map { it.size }).containsExactly(4, 4, 2)
+                assertThat(pages.flatten()).doesNotHaveDuplicates().containsExactlyElementsOf(completeAccNos)
+
+                listOf(1 to 3, 5 to 4, 6 to 4, 8 to 4, 11 to 4).forEach { (offset, limit) ->
+                    val page = client.getSubmissions(mapOf("offset" to offset, "limit" to limit))
+                    assertThat(page.map { it.accno })
+                        .describedAs("offset=%s, limit=%s", offset, limit)
+                        .containsExactlyElementsOf(completeAccNos.drop(offset).take(limit))
+                }
+
+                processedAccNos.forEach { client.deleteSubmission(it) }
             }
 
         private fun paginationSubmission(
