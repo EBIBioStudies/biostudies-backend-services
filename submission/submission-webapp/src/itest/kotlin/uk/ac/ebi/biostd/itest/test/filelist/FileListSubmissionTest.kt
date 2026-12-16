@@ -345,7 +345,7 @@ class FileListSubmissionTest(
         }
 
     @Test
-    fun `3-9 Filelist file Pagination API`() =
+    fun `3-9 file list pagination links`() =
         runTest {
             val submission =
                 tsv {
@@ -365,6 +365,8 @@ class FileListSubmissionTest(
                     line("File391.txt", "391")
                     line("File392.txt", "392")
                     line("File393.txt", "393")
+                    line("File394.txt", "394")
+                    line("File395.txt", "395")
                 }.toString()
 
             webClient.uploadFiles(
@@ -372,6 +374,8 @@ class FileListSubmissionTest(
                     tempFolder.createFile("File391.txt", "file 391 content"),
                     tempFolder.createFile("File392.txt", "file 392 content"),
                     tempFolder.createFile("File393.txt", "file 393 content"),
+                    tempFolder.createFile("File394.txt", "file 394 content"),
+                    tempFolder.createFile("File395.txt", "file 395 content"),
                     tempFolder.createFile("file-list-3-9.tsv", fileList),
                 ),
             )
@@ -388,6 +392,15 @@ class FileListSubmissionTest(
             assertThat(otherFiles.content).hasSize(2)
             assertThat(otherFiles.content.first().filePath).isEqualTo("File392.txt")
             assertThat(otherFiles.content.second().filePath).isEqualTo("File393.txt")
+            val path = "/submissions/extended/$accNo/fileList/file-list-3-9"
+            assertThat(otherFiles.offset).isEqualTo(1L)
+            assertThat(otherFiles.previous).endsWith("$path?offset=0&limit=2")
+            assertThat(otherFiles.next).endsWith("$path?offset=3&limit=2")
+
+            val last = webClient.getFileListFiles(accNo, "file-list-3-9", ExtPageRequest(limit = 2, offset = 3))
+            assertThat(last.content.map { it.filePath }).containsExactly("File394.txt", "File395.txt")
+            assertThat(last.previous).endsWith("$path?offset=1&limit=2")
+            assertThat(last.next).isNull()
         }
 
     @Test
