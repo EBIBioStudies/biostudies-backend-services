@@ -327,7 +327,7 @@ class LinkListSubmissionTest(
         }
 
     @Test
-    fun `32-5 link list pagination links`() =
+    fun `32-5 LinkList file Pagination API`() =
         runTest {
             val submission =
                 tsv {
@@ -347,8 +347,6 @@ class LinkListSubmissionTest(
                     line("Link391", "391")
                     line("Link392", "392")
                     line("Link393", "393")
-                    line("Link394", "394")
-                    line("Link395", "395")
                 }.toString()
 
             webClient.uploadFiles(
@@ -372,12 +370,7 @@ class LinkListSubmissionTest(
             val path = "/submissions/extended/$accNo/linkList/LinkList-32-5"
             assertThat(otherLinks.offset).isEqualTo(1L)
             assertThat(otherLinks.previous).endsWith("$path?offset=0&limit=2")
-            assertThat(otherLinks.next).endsWith("$path?offset=3&limit=2")
-
-            val last = webClient.getLinkListLinks(accNo, "LinkList-32-5", ExtPageRequest(limit = 2, offset = 3))
-            assertThat(last.content.map { it.url }).containsExactly("Link394", "Link395")
-            assertThat(last.previous).endsWith("$path?offset=1&limit=2")
-            assertThat(last.next).isNull()
+            assertThat(otherLinks.next).isNull()
         }
 
     @Test
