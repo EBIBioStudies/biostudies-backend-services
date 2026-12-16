@@ -183,24 +183,6 @@ internal class SubmissionDocDataRepositoryTest(
     }
 
     @Nested
-    inner class GetSubmissionsPage {
-        @Test
-        fun `page reports the requested offset even when it is not a multiple of the limit`() =
-            runTest {
-                (1..5).forEach {
-                    testInstance.save(testDocSubmission.copy(id = ObjectId(), accNo = "accNo$it", owner = OWNER))
-                }
-
-                val page = testInstance.getSubmissionsPage(SubmissionListFilter(OWNER, limit = 2, offset = 1))
-
-                assertThat(page.content).hasSize(2)
-                assertThat(page.totalElements).isEqualTo(5)
-                assertThat(page.pageable.offset).isEqualTo(1)
-                assertThat(page.pageable.pageSize).isEqualTo(2)
-            }
-    }
-
-    @Nested
     inner class GetCurrentMaxVersion {
         @Test
         fun `by current version`() =

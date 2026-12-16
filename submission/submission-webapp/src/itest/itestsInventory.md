@@ -162,6 +162,7 @@ Contains test related to resubmission
 | SubmissionStatsTest | 26-1    | find stats                                     |
 | SubmissionStatsTest | 26-2    | increment stats by file                        |
 | SubmissionStatsTest | 26-3    | stats for non existing submissions are ignored |
+| SubmissionStatsTest | 26-4    | stats use the requested offset even between page boundaries |
 
 ### Async submission Test suite
 
