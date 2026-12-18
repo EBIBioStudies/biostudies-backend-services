@@ -182,6 +182,12 @@ interface StatsOperations {
 
     fun findByType(type: String): Flow<SubmissionStat>
 
+    fun findByType(
+        type: String,
+        offset: Long,
+        limit: Int,
+    ): Flow<SubmissionStat>
+
     suspend fun findByTypeAndAccNo(
         type: String,
         accNo: String,

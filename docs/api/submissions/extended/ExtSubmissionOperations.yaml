@@ -13,7 +13,7 @@ get:
       type: string
     - in: query
       name: offset
-      description: Page number
+      description: Number of records to skip
       required: true
       type: number
     - in: query

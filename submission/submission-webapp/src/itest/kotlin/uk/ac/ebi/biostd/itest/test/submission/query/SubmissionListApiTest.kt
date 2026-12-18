@@ -5,6 +5,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeAll
+import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import org.springframework.beans.factory.annotation.Autowired
@@ -17,9 +18,11 @@ import uk.ac.ebi.biostd.api.SubmitParameters
 import uk.ac.ebi.biostd.asserts.assertThat
 import uk.ac.ebi.biostd.asserts.submitAndWait
 import uk.ac.ebi.biostd.asserts.submitMultipartAndWait
+import uk.ac.ebi.biostd.client.dto.ExtSubPageQuery
 import uk.ac.ebi.biostd.client.integration.commons.SubmissionFormat.TSV
 import uk.ac.ebi.biostd.client.integration.web.BioWebClient
 import uk.ac.ebi.biostd.common.properties.StorageMode
+import uk.ac.ebi.biostd.coroutines.waitUntil
 import uk.ac.ebi.biostd.dsl.tsv.line
 import uk.ac.ebi.biostd.dsl.tsv.tsv
 import uk.ac.ebi.biostd.io.ext.createFile
@@ -29,10 +32,13 @@ import uk.ac.ebi.biostd.itest.entities.TestUser
 import uk.ac.ebi.biostd.itest.itest.ITestListener.Companion.storageMode
 import uk.ac.ebi.biostd.itest.itest.ITestListener.Companion.tempFolder
 import uk.ac.ebi.biostd.itest.itest.getWebClient
+import uk.ac.ebi.biostd.model.RequestStatus.INVALID
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.ADMIN
 import uk.ac.ebi.biostd.submission.config.FilePersistenceConfig
 import uk.ac.ebi.biostd.util.date.toStringDate
 import java.net.URLEncoder.encode
 import java.time.OffsetDateTime
+import kotlin.time.Duration.Companion.seconds
 
 @Import(FilePersistenceConfig::class)
 @ExtendWith(SpringExtension::class)
@@ -131,14 +137,35 @@ class SubmissionListApiTest(
     @Test
     fun `13-6 get submission list pagination`() =
         runTest {
-            val submissionList =
-                superUserClient.getSubmissions(
-                    mapOf(
-                        "offset" to 15,
-                    ),
-                )
+            val complete = superUserClient.getSubmissions(mapOf("limit" to 20))
+            val firstPage = superUserClient.getSubmissions(mapOf("offset" to 0, "limit" to 15))
+            val secondPage = superUserClient.getSubmissions(mapOf("offset" to 15, "limit" to 15))
 
-            assertThat(submissionList).hasSize(5)
+            assertThat(firstPage).hasSize(15)
+            assertThat(secondPage).hasSize(5)
+            assertThat((firstPage + secondPage).map { it.accno })
+                .doesNotHaveDuplicates()
+                .containsExactlyElementsOf(complete.map { it.accno })
+        }
+
+    @Test
+    fun `13-13 extended submissions report the requested offset`() =
+        runTest {
+            val query =
+                ExtSubPageQuery(
+                    limit = 5,
+                    fromRTime = OffsetDateTime.parse("2119-01-11T00:00:00Z"),
+                    toRTime = OffsetDateTime.parse("2119-01-16T00:00:00Z").minusSeconds(1),
+                )
+            val complete = superUserClient.getExtSubmissions(query)
+
+            val page = superUserClient.getExtSubmissions(query.copy(offset = 1, limit = 2))
+
+            assertThat(complete.totalElements).isEqualTo(5)
+            val accNos = complete.content.map { it.accNo }
+            assertThat(accNos).containsExactlyInAnyOrderElementsOf((11..15).map { "LIST-API-$it" })
+            assertThat(page.content.map { it.accNo }).containsExactlyElementsOf(accNos.subList(1, 3))
+            assertThat(page.offset).isEqualTo(1L)
         }
 
     @Test
@@ -269,6 +296,86 @@ class SubmissionListApiTest(
             assertThat(submissionList.first().accno).isEqualTo("LIST-API-19")
         }
 
+    @Nested
+    @SpringBootTest(webEnvironment = RANDOM_PORT, properties = ["app.asyncMode=true"])
+    inner class SubmissionListWithAsyncValidation(
+        @param:LocalServerPort private val asyncServerPort: Int,
+    ) {
+        @Test
+        fun `13-12 paginate across active requests and processed submissions`() =
+            runTest {
+                val collection = "PaginationApiCollection"
+                val project =
+                    tsv {
+                        line("Submission", collection)
+                        line("AccNoTemplate", "!{S-LIST-PAGE}")
+                        line("ReleaseDate", "2119-01-01")
+                        line()
+                        line("Project")
+                    }.toString()
+                assertThat(superUserClient.submitAndWait(project, TSV)).isSuccessful()
+                securityTestService.ensureUserRegistration(PaginationUser)
+                superUserClient.grantPermission(PaginationUser.email, collection, ADMIN.name)
+                val client = getWebClient(asyncServerPort, PaginationUser)
+
+                val resubmittedAccNo = "LIST-PAGE-01"
+                val processedAccNos = listOf(resubmittedAccNo, "LIST-PAGE-02", "LIST-PAGE-03")
+                processedAccNos.forEach { accNo ->
+                    val submission =
+                        tsv {
+                            line("Submission", accNo)
+                            line("AttachTo", collection)
+                            line("Title", "Pagination submission")
+                            line("ReleaseDate", "2119-01-01")
+                            line()
+                            line("Study")
+                        }.toString()
+                    assertThat(client.submitAndWait(submission, TSV)).isSuccessful()
+                }
+
+                // Reuse one persisted accession to check that its invalid update appears only once in the list.
+                val activeAccNos = listOf(resubmittedAccNo, "LIST-PAGE-04", "LIST-PAGE-05")
+                activeAccNos.forEach { accNo ->
+                    val submission =
+                        tsv {
+                            line("Submission", accNo)
+                            line("AttachTo", collection)
+                            line("Title", "Invalid pagination submission")
+                            line("ReleaseDate", "2119-01-01")
+                            line()
+                            line("Study")
+                            line()
+                            line("File", "missing_file.txt")
+                        }.toString()
+                    val request = client.submit(submission, TSV)
+                    waitUntil(timeout = 10.seconds) {
+                        client.getSubmissionRequestStatus(request.accNo, request.version) == INVALID
+                    }
+                }
+
+                val complete = client.getSubmissions(mapOf("limit" to 10))
+                val completeAccNos = complete.map { it.accno }
+                assertThat(complete.map { it.status })
+                    .containsExactly("INVALID", "INVALID", "INVALID", "PROCESSED", "PROCESSED", "PROCESSED")
+                assertThat(completeAccNos.take(3)).containsExactlyInAnyOrderElementsOf(activeAccNos)
+                assertThat(completeAccNos.drop(3)).containsExactly("LIST-PAGE-03", "LIST-PAGE-02", collection)
+
+                val pages =
+                    listOf(0, 2, 4).map { offset ->
+                        client.getSubmissions(mapOf("offset" to offset, "limit" to 2)).map { it.accno }
+                    }
+                assertThat(pages.map { it.size }).containsExactly(2, 2, 2)
+                assertThat(pages.flatten()).containsExactlyElementsOf(completeAccNos)
+
+                listOf(1 to 3, 3 to 4, 7 to 2).forEach { (offset, limit) ->
+                    val page = client.getSubmissions(mapOf("offset" to offset, "limit" to limit))
+                    assertThat(page.map { it.accno })
+                        .describedAs("offset=%s, limit=%s", offset, limit)
+                        .containsExactlyElementsOf(completeAccNos.drop(offset).take(limit))
+                }
+            }
+    }
+
     private fun getSimpleSubmission(idx: Int) =
         tsv {
             line("Submission", "LIST-API-$idx")
@@ -280,6 +387,14 @@ class SubmissionListApiTest(
     object RegularUser : TestUser {
         override val username = "Regular Collection User"
         override val email = "regular-for-listing@ebi.ac.uk"
+        override val password = "12345"
+        override val superUser = false
+        override val storageMode = StorageMode.NFS
+    }
+
+    private object PaginationUser : TestUser {
+        override val username = "Pagination User"
+        override val email = "submission-pagination@ebi.ac.uk"
         override val password = "12345"
         override val superUser = false
         override val storageMode = StorageMode.NFS
