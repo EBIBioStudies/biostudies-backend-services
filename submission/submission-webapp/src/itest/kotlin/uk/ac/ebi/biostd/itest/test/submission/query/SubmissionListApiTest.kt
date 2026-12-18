@@ -33,11 +33,11 @@ import uk.ac.ebi.biostd.itest.itest.ITestListener.Companion.storageMode
 import uk.ac.ebi.biostd.itest.itest.ITestListener.Companion.tempFolder
 import uk.ac.ebi.biostd.itest.itest.getWebClient
 import uk.ac.ebi.biostd.model.RequestStatus.INVALID
+import uk.ac.ebi.biostd.persistence.common.model.AccessType.ADMIN
 import uk.ac.ebi.biostd.submission.config.FilePersistenceConfig
 import uk.ac.ebi.biostd.util.date.toStringDate
 import java.net.URLEncoder.encode
 import java.time.OffsetDateTime
-import java.util.UUID
 import kotlin.time.Duration.Companion.seconds
 
 @Import(FilePersistenceConfig::class)
@@ -304,67 +304,76 @@ class SubmissionListApiTest(
         @Test
         fun `13-12 paginate across active requests and processed submissions`() =
             runTest {
-                val user = PaginationUser()
-                securityTestService.ensureUserRegistration(user)
-                val client = getWebClient(asyncServerPort, user)
-                val processedAccNos = mutableListOf<String>()
+                val collection = "PaginationApiCollection"
+                val project =
+                    tsv {
+                        line("Submission", collection)
+                        line("AccNoTemplate", "!{S-LIST-PAGE}")
+                        line("ReleaseDate", "2119-01-01")
+                        line()
+                        line("Project")
+                    }.toString()
+                assertThat(superUserClient.submitAndWait(project, TSV)).isSuccessful()
+                securityTestService.ensureUserRegistration(PaginationUser)
+                superUserClient.grantPermission(PaginationUser.email, collection, ADMIN.name)
+                val client = getWebClient(asyncServerPort, PaginationUser)
 
-                repeat(6) {
-                    val result = client.submitAndWait(paginationSubmission(), TSV)
-                    assertThat(result).isSuccessful()
-                    processedAccNos.add(result.body.accNo)
+                val resubmittedAccNo = "LIST-PAGE-01"
+                val processedAccNos = listOf(resubmittedAccNo, "LIST-PAGE-02", "LIST-PAGE-03")
+                processedAccNos.forEach { accNo ->
+                    val submission =
+                        tsv {
+                            line("Submission", accNo)
+                            line("AttachTo", collection)
+                            line("Title", "Pagination submission")
+                            line("ReleaseDate", "2119-01-01")
+                            line()
+                            line("Study")
+                        }.toString()
+                    assertThat(client.submitAndWait(submission, TSV)).isSuccessful()
                 }
 
-                val invalidResubmissions =
-                    processedAccNos.take(2).map { accNo ->
-                        client.submit(paginationSubmission(accNo, missingFile = true), TSV)
+                // Reuse one persisted accession to check that its invalid update appears only once in the list.
+                val activeAccNos = listOf(resubmittedAccNo, "LIST-PAGE-04", "LIST-PAGE-05")
+                activeAccNos.forEach { accNo ->
+                    val submission =
+                        tsv {
+                            line("Submission", accNo)
+                            line("AttachTo", collection)
+                            line("Title", "Invalid pagination submission")
+                            line("ReleaseDate", "2119-01-01")
+                            line()
+                            line("Study")
+                            line()
+                            line("File", "missing_file.txt")
+                        }.toString()
+                    val request = client.submit(submission, TSV)
+                    waitUntil(timeout = 10.seconds) {
+                        client.getSubmissionRequestStatus(request.accNo, request.version) == INVALID
                     }
-                val invalidSubmissions = List(4) { client.submit(paginationSubmission(missingFile = true), TSV) }
-                val invalidRequests = invalidResubmissions + invalidSubmissions
-                waitUntil(timeout = 10.seconds) {
-                    invalidRequests.all { client.getSubmissionRequestStatus(it.accNo, it.version) == INVALID }
                 }
 
-                val complete = client.getSubmissions(mapOf("limit" to 20))
-                val expectedAccNos = invalidRequests.map { it.accNo }.toSet() + processedAccNos
+                val complete = client.getSubmissions(mapOf("limit" to 10))
                 val completeAccNos = complete.map { it.accno }
-
-                assertThat(completeAccNos).containsExactlyInAnyOrderElementsOf(expectedAccNos)
                 assertThat(complete.map { it.status })
-                    .containsExactlyElementsOf(List(6) { "INVALID" } + List(4) { "PROCESSED" })
+                    .containsExactly("INVALID", "INVALID", "INVALID", "PROCESSED", "PROCESSED", "PROCESSED")
+                assertThat(completeAccNos.take(3)).containsExactlyInAnyOrderElementsOf(activeAccNos)
+                assertThat(completeAccNos.drop(3)).containsExactly("LIST-PAGE-03", "LIST-PAGE-02", collection)
 
                 val pages =
-                    listOf(0, 4, 8).map { offset ->
-                        client.getSubmissions(mapOf("offset" to offset, "limit" to 4)).map { it.accno }
+                    listOf(0, 2, 4).map { offset ->
+                        client.getSubmissions(mapOf("offset" to offset, "limit" to 2)).map { it.accno }
                     }
-                assertThat(pages.map { it.size }).containsExactly(4, 4, 2)
-                assertThat(pages.flatten()).doesNotHaveDuplicates().containsExactlyElementsOf(completeAccNos)
+                assertThat(pages.map { it.size }).containsExactly(2, 2, 2)
+                assertThat(pages.flatten()).containsExactlyElementsOf(completeAccNos)
 
-                listOf(1 to 3, 5 to 4, 6 to 4, 8 to 4, 11 to 4).forEach { (offset, limit) ->
+                listOf(1 to 3, 3 to 4, 7 to 2).forEach { (offset, limit) ->
                     val page = client.getSubmissions(mapOf("offset" to offset, "limit" to limit))
                     assertThat(page.map { it.accno })
                         .describedAs("offset=%s, limit=%s", offset, limit)
                         .containsExactlyElementsOf(completeAccNos.drop(offset).take(limit))
                 }
-
-                processedAccNos.forEach { client.deleteSubmission(it) }
             }
-
-        private fun paginationSubmission(
-            accNo: String = "",
-            missingFile: Boolean = false,
-        ) = tsv {
-            line("Submission", accNo)
-            line("Title", "Pagination submission")
-            line("ReleaseDate", "2119-01-01")
-            line()
-            line("Study")
-
-            if (missingFile) {
-                line()
-                line("File", "missing_file.txt")
-            }
-        }.toString()
     }
 
     private fun getSimpleSubmission(idx: Int) =
@@ -383,9 +392,9 @@ class SubmissionListApiTest(
         override val storageMode = StorageMode.NFS
     }
 
-    private class PaginationUser : TestUser {
+    private object PaginationUser : TestUser {
         override val username = "Pagination User"
-        override val email = "submission-pagination-${UUID.randomUUID()}@ebi.ac.uk"
+        override val email = "submission-pagination@ebi.ac.uk"
         override val password = "12345"
         override val superUser = false
         override val storageMode = StorageMode.NFS

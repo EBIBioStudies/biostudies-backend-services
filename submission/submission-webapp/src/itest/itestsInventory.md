@@ -185,13 +185,13 @@ Contains test related to resubmission
 | SubmissionListApiTest       | 13-4    | get submission list by keywords                   |
 | SubmissionListApiTest       | 13-5    | get submission list by release date               |
 | SubmissionListApiTest       | 13-6    | get submission list pagination                    |
-| SubmissionListApiTest       | 13-13   | extended submissions report the requested offset  |
 | SubmissionListApiTest       | 13-7    | get submissions with submission title superuser   |
 | SubmissionListApiTest       | 13-8    | get submissions with submission title normal user |
 | SubmissionListApiTest       | 13-9    | submission with spaces                            |
 | SubmissionListApiTest       | 13-10   | latest updated submission should appear first     |
 | SubmissionListSubmittedTest | 13-11   | list submission request in SUBMITTED stage        |
 | SubmissionListApiTest.SubmissionListWithAsyncValidation | 13-12   | paginate across active requests and processed submissions |
+| SubmissionListApiTest       | 13-13   | extended submissions report the requested offset  |
 | ExtendedSubmissionLinksApiTest | 13-14 | extended submission links follow the requested offset window |
 
 | Class                           | Test No | Test name                                                                        | Description                                                                                   |
