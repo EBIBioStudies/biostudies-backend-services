@@ -28,7 +28,6 @@ import kotlinx.coroutines.reactive.awaitFirstOrNull
 import kotlinx.coroutines.reactor.awaitSingleOrNull
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.PageImpl
-import org.springframework.data.domain.PageRequest
 import org.springframework.data.domain.Sort
 import org.springframework.data.mongodb.core.ReactiveMongoTemplate
 import org.springframework.data.mongodb.core.aggregate
@@ -170,7 +169,7 @@ class SubmissionDocDataRepository(
         val result = mongoTemplate.aggregate<CountResult>(aggregation)
         return PageImpl(
             getSubmissions(filter).toList(),
-            PageRequest.of(filter.pageNumber, filter.limit),
+            filter.asPageable(),
             result.awaitFirstOrNull()?.submissions ?: 0,
         )
     }

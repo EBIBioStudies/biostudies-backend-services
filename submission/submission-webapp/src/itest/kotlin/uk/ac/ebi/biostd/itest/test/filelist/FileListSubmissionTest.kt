@@ -388,6 +388,10 @@ class FileListSubmissionTest(
             assertThat(otherFiles.content).hasSize(2)
             assertThat(otherFiles.content.first().filePath).isEqualTo("File392.txt")
             assertThat(otherFiles.content.second().filePath).isEqualTo("File393.txt")
+            val path = "/submissions/extended/$accNo/fileList/file-list-3-9"
+            assertThat(otherFiles.offset).isEqualTo(1L)
+            assertThat(otherFiles.previous).endsWith("$path?offset=0&limit=2")
+            assertThat(otherFiles.next).isNull()
         }
 
     @Test

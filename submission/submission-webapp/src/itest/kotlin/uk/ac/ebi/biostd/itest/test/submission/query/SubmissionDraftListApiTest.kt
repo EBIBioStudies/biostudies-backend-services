@@ -70,6 +70,17 @@ class SubmissionDraftListApiTest(
             assertDraft(testDrafts.third().key, "ABC-2", page2.first())
         }
 
+    @Test
+    fun `23-4 get drafts with an offset that is not a multiple of the limit`() =
+        runTest {
+            val baseline = webClient.getAllSubmissionDrafts(offset = 0, limit = 3)
+
+            val page = webClient.getAllSubmissionDrafts(offset = 1, limit = 2)
+
+            assertThat(baseline).hasSize(3)
+            assertThat(page.map { it.key }).containsExactlyElementsOf(baseline.drop(1).map { it.key })
+        }
+
     private suspend fun createDrafts(): List<WebSubmissionDraft> {
         val drafts = mutableListOf<WebSubmissionDraft>()
 

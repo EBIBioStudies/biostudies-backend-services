@@ -151,4 +151,30 @@ class SubmissionStatsTest(
             assertThat(error)
                 .hasMessageContaining("There is no submission stat registered with AccNo NON-EXISTING and type VIEWS")
         }
+
+    @Test
+    fun `26-4 stats use the requested offset even between page boundaries`() =
+        runTest {
+            val accessions = (1..3).map { "STATS-PAGE-$it" }
+            accessions.forEach { accNo ->
+                val submission =
+                    tsv {
+                        line("Submission", accNo)
+                        line("ReleaseDate", OffsetDateTime.now().toStringDate())
+                        line()
+                    }.toString()
+                webClient.submitAndWait(submission, TSV)
+            }
+            waitUntil(10.seconds) { accessions.all { webClient.findByAccNo(it).toList().isNotEmpty() } }
+
+            val records = tsv { accessions.forEach { line(it, "10") } }.toString()
+            val statsFile = tempFolder.createFile("pagination-views.tsv", records)
+            assertThat(webClient.incrementStats(VIEWS.value, statsFile).modifiedRecords).isEqualTo(3)
+
+            val complete = webClient.findByType(VIEWS.value, offset = 0, limit = 3).toList()
+            val page = webClient.findByType(VIEWS.value, offset = 1, limit = 2).toList()
+
+            assertThat(complete.map { it.accNo }).containsExactlyInAnyOrderElementsOf(accessions)
+            assertThat(page).containsExactlyElementsOf(complete.drop(1))
+        }
 }

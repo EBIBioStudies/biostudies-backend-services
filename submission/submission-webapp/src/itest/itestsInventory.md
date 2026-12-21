@@ -90,6 +90,7 @@ Contains test related to the file list functionality.
 | FileListSubmissionTest | 3-6     | Filelist Submission with an empty file list                       |
 | FileListSubmissionTest | 3-7     | Filelist Submission with a file list with an empty attribute name |
 | FileListSubmissionTest | 3-8     | Filelist Submission with empty accNo                              |
+| FileListSubmissionTest | 3-9     | Filelist file Pagination API                                      |
 | FileListSubmissionTest | 3-10    | File list reused by sections and elements are de-duplicated       |
 | FileListValidationTest | 11-1    | Filelist validation when blank file list                          |
 | FileListValidationTest | 11-2    | Filelist validation when empty file list                          |
@@ -109,6 +110,7 @@ Contains test related to link list.
 | LinkListSubmissionTest | 32-2    | JSON submission with link list |
 | LinkListSubmissionTest | 32-3    | resubmission modifying links   |
 | LinkListSubmissionTest | 32-4    | resubmission reusing link list |
+| LinkListSubmissionTest | 32-5    | LinkList file Pagination API   |
 | LinkListSubmissionTest | 32-6    | Link list reused by sections and elements are de-duplicated |
 
 ## Submission/Resubmission Test Suite
@@ -162,6 +164,7 @@ Contains test related to resubmission
 | SubmissionStatsTest | 26-1    | find stats                                     |
 | SubmissionStatsTest | 26-2    | increment stats by file                        |
 | SubmissionStatsTest | 26-3    | stats for non existing submissions are ignored |
+| SubmissionStatsTest | 26-4    | stats use the requested offset even between page boundaries |
 
 ### Async submission Test suite
 
@@ -187,6 +190,9 @@ Contains test related to resubmission
 | SubmissionListApiTest       | 13-9    | submission with spaces                            |
 | SubmissionListApiTest       | 13-10   | latest updated submission should appear first     |
 | SubmissionListSubmittedTest | 13-11   | list submission request in SUBMITTED stage        |
+| SubmissionListApiTest.SubmissionListWithAsyncValidation | 13-12   | paginate across active requests and processed submissions |
+| SubmissionListApiTest       | 13-13   | extended submissions report the requested offset  |
+| ExtendedSubmissionLinksApiTest | 13-14 | extended submission links follow the requested offset window |
 
 | Class                           | Test No | Test name                                                                        | Description                                                                                   |
 |---------------------------------|---------|----------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------
@@ -270,6 +276,7 @@ Contains test related to resubmission
 | SubmissionDraftListApiTest      | 23-1    | get draft by key                                                                 | Shows how to get drafts, paginated or not.                                                    |
 | SubmissionDraftListApiTest      | 23-2    | get drafts without pagination                                                    |                                                                                               |
 | SubmissionDraftListApiTest      | 23-3    | get drafts with pagination                                                       |                                                                                               |
+| SubmissionDraftListApiTest      | 23-4    | get drafts with an offset that is not a multiple of the limit                    |                                                                                               |
 | UserGroupsApiTest               | 24-1    | get user groups                                                                  | Shows belonging behaviour of users in groups, and exceptions                                  |
 | UserGroupsApiTest               | 24-2    | trying to add a user to un-existing group                                        |                                                                                               |
 | UserGroupsApiTest               | 24-3    | trying to add a user that does not exist                                         |                                                                                               |

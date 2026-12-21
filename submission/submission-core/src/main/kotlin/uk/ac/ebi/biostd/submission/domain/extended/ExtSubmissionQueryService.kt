@@ -1,6 +1,5 @@
 package uk.ac.ebi.biostd.submission.domain.extended
 
-import ac.uk.ebi.biostd.persistence.doc.commons.OffsetBasedPageRequest
 import kotlinx.coroutines.flow.toList
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.PageImpl
@@ -8,6 +7,7 @@ import uk.ac.ebi.biostd.extended.model.ExtFile
 import uk.ac.ebi.biostd.extended.model.ExtLink
 import uk.ac.ebi.biostd.extended.model.ExtLinkTable
 import uk.ac.ebi.biostd.extended.model.ExtSubmission
+import uk.ac.ebi.biostd.persistence.common.request.OffsetBasedPageRequest
 import uk.ac.ebi.biostd.persistence.common.request.SimpleFilter
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionFilesPersistenceService
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionLinksPersistenceService
