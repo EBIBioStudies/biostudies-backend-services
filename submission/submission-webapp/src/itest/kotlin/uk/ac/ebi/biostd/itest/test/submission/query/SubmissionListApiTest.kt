@@ -318,24 +318,17 @@ class SubmissionListApiTest(
                 superUserClient.grantPermission(PaginationUser.email, collection, ADMIN.name)
                 val client = getWebClient(asyncServerPort, PaginationUser)
 
-                val resubmittedAccNo = "LIST-PAGE-01"
-                val processedAccNos = listOf(resubmittedAccNo, "LIST-PAGE-02", "LIST-PAGE-03")
-                processedAccNos.forEach { accNo ->
-                    val submission =
-                        tsv {
-                            line("Submission", accNo)
-                            line("AttachTo", collection)
-                            line("Title", "Pagination submission")
-                            line("ReleaseDate", "2119-01-01")
-                            line()
-                            line("Study")
-                        }.toString()
-                    assertThat(client.submitAndWait(submission, TSV)).isSuccessful()
-                }
+                fun submission(accNo: String) =
+                    tsv {
+                        line("Submission", accNo)
+                        line("AttachTo", collection)
+                        line("Title", "Pagination submission")
+                        line("ReleaseDate", "2119-01-01")
+                        line()
+                        line("Study")
+                    }.toString()
 
-                // Reuse one persisted accession to check that its invalid update appears only once in the list.
-                val activeAccNos = listOf(resubmittedAccNo, "LIST-PAGE-04", "LIST-PAGE-05")
-                activeAccNos.forEach { accNo ->
+                suspend fun submitInvalid(accNo: String) {
                     val submission =
                         tsv {
                             line("Submission", accNo)
@@ -353,11 +346,21 @@ class SubmissionListApiTest(
                     }
                 }
 
+                val resubmittedAccNo = "LIST-PAGE-01"
+                assertThat(client.submitAndWait(submission(resubmittedAccNo), TSV)).isSuccessful()
+                assertThat(client.submitAndWait(submission("LIST-PAGE-02"), TSV)).isSuccessful()
+                assertThat(client.submitAndWait(submission("LIST-PAGE-03"), TSV)).isSuccessful()
+
+                // Reuse one persisted accession to check that its invalid update appears only once in the list.
+                submitInvalid(resubmittedAccNo)
+                submitInvalid("LIST-PAGE-04")
+                submitInvalid("LIST-PAGE-05")
+
                 val complete = client.getSubmissions(mapOf("limit" to 10))
                 val completeAccNos = complete.map { it.accno }
                 assertThat(complete.map { it.status })
                     .containsExactly("INVALID", "INVALID", "INVALID", "PROCESSED", "PROCESSED", "PROCESSED")
-                assertThat(completeAccNos.take(3)).containsExactlyInAnyOrderElementsOf(activeAccNos)
+                assertThat(completeAccNos.take(3)).containsExactlyInAnyOrder(resubmittedAccNo, "LIST-PAGE-04", "LIST-PAGE-05")
                 assertThat(completeAccNos.drop(3)).containsExactly("LIST-PAGE-03", "LIST-PAGE-02", collection)
 
                 val pages =
