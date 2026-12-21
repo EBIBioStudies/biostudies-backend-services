@@ -47,7 +47,6 @@ import uk.ac.ebi.biostd.persistence.common.model.SubmissionStats
 import uk.ac.ebi.biostd.persistence.common.request.PageRequest
 import uk.ac.ebi.biostd.persistence.common.service.StatsDataService
 import java.time.Instant
-import org.springframework.data.domain.PageRequest as DataPageRequest
 
 @Suppress("TooManyFunctions")
 class StatsMongoDataService(
@@ -102,7 +101,7 @@ class StatsMongoDataService(
         filter: PageRequest,
     ): Flow<SubmissionStat> =
         statsDataRepository
-            .findAllByStatType(submissionStatType, DataPageRequest.of(filter.pageNumber, filter.limit))
+            .findAllByStatType(submissionStatType, filter.asDataPageRequest())
             .map { SubmissionStat(it.accNo, it.stats[submissionStatType.name]!!, submissionStatType) }
 
     override suspend fun findStatByAccNoAndType(

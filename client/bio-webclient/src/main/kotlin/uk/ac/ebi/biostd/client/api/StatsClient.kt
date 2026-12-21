@@ -27,10 +27,18 @@ class StatsClient(
             .retrieve()
             .bodyToFlow()
 
-    override fun findByType(type: String): Flow<SubmissionStat> =
+    override fun findByType(type: String): Flow<SubmissionStat> = findStats("$STATS_URL/$type")
+
+    override fun findByType(
+        type: String,
+        offset: Long,
+        limit: Int,
+    ): Flow<SubmissionStat> = findStats("$STATS_URL/$type?offset=$offset&limit=$limit")
+
+    private fun findStats(path: String): Flow<SubmissionStat> =
         client
             .get()
-            .uri("$STATS_URL/$type")
+            .uri(path)
             .retrieve()
             .bodyToFlow()
 

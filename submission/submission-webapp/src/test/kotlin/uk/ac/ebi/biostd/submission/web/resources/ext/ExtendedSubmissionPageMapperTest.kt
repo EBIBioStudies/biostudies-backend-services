@@ -32,16 +32,14 @@ class ExtendedSubmissionPageMapperTest {
         @MockK currentPage: Page<ExtSubmission>,
         @MockK nextPageable: Pageable,
     ) {
-        val request = ExtSubPageRequest(offset = 1, limit = 1, released = true)
+        val request = ExtSubPageRequest(offset = 0, limit = 1, released = true)
 
-        every { currentPage.hasNext() } returns true
-        every { currentPage.hasPrevious() } returns false
-        mockNextPage(currentPage, nextPageable)
-        mockCurrentPage(currentPage, currentPageable, extSubmission)
+        mockNextPage(currentPageable, nextPageable, offset = 1)
+        mockCurrentPage(currentPage, currentPageable, extSubmission, offset = 0)
 
         val page = testInstance.asExtPage(currentPage, request)
-        assertBasicPageAttributes(page, extSubmission)
-        assertThat(page.next).isEqualTo("$BASE/internal/submissions/extended?offset=2&limit=1&released=true")
+        assertBasicPageAttributes(page, extSubmission, offset = 0)
+        assertThat(page.next).isEqualTo("$BASE/internal/submissions/extended?offset=1&limit=1&released=true")
         assertThat(page.previous).isNull()
     }
 
@@ -58,8 +56,8 @@ class ExtendedSubmissionPageMapperTest {
         val request = ExtSubPageRequest(fromRTime = from, toRTime = to, offset = 1, limit = 1)
 
         mockCurrentPage(currentPage, currentPageable, extSubmission)
-        mockPreviousPage(currentPage, previousPageable)
-        mockNextPage(currentPage, nextPageable)
+        mockPreviousPage(currentPageable, previousPageable)
+        mockNextPage(currentPageable, nextPageable, offset = 2)
 
         val page = testInstance.asExtPage(currentPage, request)
         assertBasicPageAttributes(page, extSubmission)
@@ -70,10 +68,11 @@ class ExtendedSubmissionPageMapperTest {
     private fun assertBasicPageAttributes(
         page: WebExtPage<ExtSubmission>,
         extSubmission: ExtSubmission,
+        offset: Long = 1,
     ) {
         assertThat(page.content).isEqualTo(listOf(extSubmission))
         assertThat(page.totalElements).isEqualTo(3)
-        assertThat(page.offset).isEqualTo(1)
+        assertThat(page.offset).isEqualTo(offset)
         assertThat(page.limit).isEqualTo(1)
     }
 
@@ -81,31 +80,31 @@ class ExtendedSubmissionPageMapperTest {
         currentPage: Page<ExtSubmission>,
         currentPageable: Pageable,
         extSubmission: ExtSubmission,
+        offset: Long = 1,
     ) {
         every { currentPage.content } returns listOf(extSubmission)
         every { currentPage.totalElements } returns 3
         every { currentPage.pageable } returns currentPageable
-        every { currentPageable.offset } returns 1
+        every { currentPageable.offset } returns offset
         every { currentPageable.pageSize } returns 1
     }
 
     private fun mockPreviousPage(
-        currentPage: Page<ExtSubmission>,
+        currentPageable: Pageable,
         previousPageable: Pageable,
     ) {
         every { previousPageable.offset } returns 0
         every { previousPageable.pageSize } returns 1
-        every { currentPage.hasPrevious() } returns true
-        every { currentPage.previousPageable() } returns previousPageable
+        every { currentPageable.previousOrFirst() } returns previousPageable
     }
 
     private fun mockNextPage(
-        currentPage: Page<ExtSubmission>,
+        currentPageable: Pageable,
         nextPageable: Pageable,
+        offset: Long,
     ) {
-        every { nextPageable.offset } returns 2
+        every { nextPageable.offset } returns offset
         every { nextPageable.pageSize } returns 1
-        every { currentPage.hasNext() } returns true
-        every { currentPage.nextPageable() } returns nextPageable
+        every { currentPageable.next() } returns nextPageable
     }
 }

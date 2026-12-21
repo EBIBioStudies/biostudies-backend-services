@@ -5,4 +5,5 @@ data class ExtPage(
     val totalElements: Long,
     val next: String?,
     val previous: String?,
+    val offset: Long? = null,
 )

@@ -28,12 +28,12 @@ class ExtendedSubmissionPageMapper(
     private fun getPrevious(
         page: Page<ExtSubmission>,
         request: ExtSubPageRequest,
-    ): String? = if (page.hasPrevious()) instanceBase.resolve(asUrl(page.previousPageable(), request)).toString() else null
+    ): String? = page.previousWindow()?.let { instanceBase.resolve(asUrl(it, request)).toString() }
 
     private fun getNext(
         page: Page<ExtSubmission>,
         request: ExtSubPageRequest,
-    ): String? = if (page.hasNext()) instanceBase.resolve(asUrl(page.nextPageable(), request)).toString() else null
+    ): String? = page.nextWindow()?.let { instanceBase.resolve(asUrl(it, request)).toString() }
 
     private fun asUrl(
         pageable: Pageable,

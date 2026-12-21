@@ -367,6 +367,10 @@ class LinkListSubmissionTest(
             assertThat(otherLinks.content).hasSize(2)
             assertThat(otherLinks.content.first().url).isEqualTo("Link392")
             assertThat(otherLinks.content.second().url).isEqualTo("Link393")
+            val path = "/submissions/extended/$accNo/linkList/LinkList-32-5"
+            assertThat(otherLinks.offset).isEqualTo(1L)
+            assertThat(otherLinks.previous).endsWith("$path?offset=0&limit=2")
+            assertThat(otherLinks.next).isNull()
         }
 
     @Test

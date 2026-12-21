@@ -1,6 +1,5 @@
 package ac.uk.ebi.biostd.persistence.doc.db.repositories
 
-import ac.uk.ebi.biostd.persistence.doc.commons.OffsetBasedPageRequest
 import ac.uk.ebi.biostd.persistence.doc.db.data.FileListDocFileDocDataRepository
 import ac.uk.ebi.biostd.persistence.doc.integration.MongoDbReposConfig
 import ac.uk.ebi.biostd.persistence.doc.model.FileListDocFile
@@ -24,6 +23,7 @@ import org.testcontainers.utility.DockerImageName
 import uk.ac.ebi.biostd.db.MINIMUM_RUNNING_TIME
 import uk.ac.ebi.biostd.db.MONGO_VERSION
 import uk.ac.ebi.biostd.extended.model.ExtFileType
+import uk.ac.ebi.biostd.persistence.common.request.OffsetBasedPageRequest
 import java.time.Duration
 
 @ExtendWith(SpringExtension::class)
