@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.ResponseBody
 import org.springframework.web.bind.annotation.ResponseStatus
 import org.springframework.web.bind.annotation.RestController
 import uk.ac.ebi.biostd.api.security.ChangePasswordRequest
-import uk.ac.ebi.biostd.api.security.CheckUserRequest
 import uk.ac.ebi.biostd.api.security.LoginRequest
 import uk.ac.ebi.biostd.api.security.LogoutRequest
 import uk.ac.ebi.biostd.api.security.RegisterRequest
@@ -24,7 +23,6 @@ import uk.ac.ebi.biostd.model.User
 import uk.ac.ebi.biostd.model.constants.APPLICATION_JSON
 import uk.ac.ebi.biostd.security.integration.components.ISecurityService
 import uk.ac.ebi.biostd.security.integration.components.SecurityQueryService
-import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 
 @RestController
 @RequestMapping("/auth", produces = [APPLICATION_JSON])
@@ -41,12 +39,6 @@ class SecurityResource(
     ) {
         securityService.registerUser(register)
     }
-
-    @PostMapping("/check-registration")
-    @ResponseBody
-    fun checkUser(
-        @Valid @RequestBody register: CheckUserRequest,
-    ): SecurityUser = securityQueryService.getOrCreateInactive(register.userEmail, register.userName)
 
     @PostMapping("/login")
     @ResponseBody

@@ -28,7 +28,7 @@ import java.io.File
 
 private const val USER_FILES_URL = "/files/user"
 private const val USER_FOLDER_URL = "/folder/user"
-private const val CLUSTER_URL = "/cluster/job"
+private const val CLUSTER_URL = "/internal/cluster/job"
 
 internal class UserOperationsClient(
     private val client: WebClient,
@@ -36,7 +36,7 @@ internal class UserOperationsClient(
     override suspend fun getExtUser(email: String): ExtUser =
         client
             .get()
-            .uri("/security/users/extended/$email")
+            .uri("/internal/security/users/extended/$email")
             .retrieve()
             .awaitBody<ExtUser>()
 
@@ -119,7 +119,7 @@ internal class UserFilesClient(
                 .build()
 
         return client.postForObjectAsync(
-            "$USER_FILES_URL/upload/cluster",
+            "/internal/files/user/upload/cluster",
             RequestParams(headers, body),
         )
     }

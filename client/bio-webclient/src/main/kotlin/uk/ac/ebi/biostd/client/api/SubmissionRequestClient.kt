@@ -5,7 +5,7 @@ import org.springframework.web.reactive.function.client.awaitBody
 import uk.ac.ebi.biostd.client.integration.web.SubmissionRequestOperations
 import uk.ac.ebi.biostd.model.RequestStatus
 
-private const val SUBMISSION_REQUEST_URL = "/submissions/requests"
+private const val SUBMISSION_REQUEST_URL = "/internal/submissions/requests"
 
 class SubmissionRequestClient(
     private val client: WebClient,

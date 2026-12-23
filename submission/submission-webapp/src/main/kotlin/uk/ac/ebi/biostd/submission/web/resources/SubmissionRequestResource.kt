@@ -10,7 +10,7 @@ import uk.ac.ebi.biostd.model.RequestStatus
 import uk.ac.ebi.biostd.persistence.common.service.SubmissionRequestPersistenceService
 
 @RestController
-@RequestMapping("/submissions/requests")
+@RequestMapping("/internal/submissions/requests")
 @PreAuthorize("isAuthenticated()")
 class SubmissionRequestResource(
     private val submissionRequestService: SubmissionRequestPersistenceService,

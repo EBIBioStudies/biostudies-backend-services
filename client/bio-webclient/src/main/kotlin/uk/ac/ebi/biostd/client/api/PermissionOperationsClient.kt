@@ -34,6 +34,6 @@ class PermissionOperationsClient(
     }
 
     companion object {
-        private const val PERMISSIONS_URL = "/permissions"
+        private const val PERMISSIONS_URL = "/internal/permissions"
     }
 }
