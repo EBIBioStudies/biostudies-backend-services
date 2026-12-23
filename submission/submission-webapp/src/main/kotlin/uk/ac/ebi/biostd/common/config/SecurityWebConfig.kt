@@ -48,7 +48,7 @@ class SecurityWebConfig(
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             }.authorizeHttpRequests { auth ->
                 auth
-                    .requestMatchers(GET, "/security/users/extended/**")
+                    .requestMatchers(GET, "/internal/security/users/extended/**")
                     .permitAll()
                     .requestMatchers(GET, "/internal/submissions/extended/**")
                     .permitAll()
@@ -71,6 +71,7 @@ class SecurityWebConfig(
                     .requestMatchers(
                         POST,
                         "/internal/auth/activate",
+                        "/internal/auth/check-registration",
                         "/internal/pmc/loadDbLinks",
                         "/internal/pmc/loadLinks",
                         "/internal/pmc/loadLinksRemotly",

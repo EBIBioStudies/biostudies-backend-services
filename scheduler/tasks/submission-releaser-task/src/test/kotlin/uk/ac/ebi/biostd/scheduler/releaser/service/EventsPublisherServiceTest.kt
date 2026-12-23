@@ -39,7 +39,7 @@ class EventsPublisherServiceTest(
         Assertions.assertThat(notification.pagetabUrl).isEqualTo("http://biostudies:8788/submissions/S-BSST0.json")
         Assertions.assertThat(notification.extTabUrl).isEqualTo("http://biostudies:8788/internal/submissions/extended/S-BSST0")
         Assertions.assertThat(notification.extUserUrl)
-            .isEqualTo("http://biostudies:8788/security/users/extended/test@ebi.ac.uk")
+            .isEqualTo("http://biostudies:8788/internal/security/users/extended/test@ebi.ac.uk")
 
         verify(exactly = 1) {
             rabbitTemplate.convertAndSend(BIOSTUDIES_EXCHANGE, SUBMISSIONS_PUBLISHED_ROUTING_KEY, notification)

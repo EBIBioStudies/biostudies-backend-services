@@ -13,7 +13,7 @@ import uk.ac.ebi.biostd.security.integration.model.api.SecurityUser
 import uk.ac.ebi.biostd.submission.converters.BioUser
 
 @RestController
-@RequestMapping("/permissions")
+@RequestMapping("/internal/permissions")
 @PreAuthorize("isAuthenticated()")
 class PermissionResource(
     private val permissionsService: PermissionService,

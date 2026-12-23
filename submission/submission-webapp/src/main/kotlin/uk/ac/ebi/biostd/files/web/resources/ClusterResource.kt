@@ -12,7 +12,7 @@ import uk.ac.ebi.biostd.client.cluster.api.ClusterClient
 class ClusterResource(
     private val clusterClient: ClusterClient,
 ) {
-    @GetMapping("/cluster/job/{jobId}/status")
+    @GetMapping("/internal/cluster/job/{jobId}/status")
     @ResponseBody
     suspend fun jobStatus(
         @PathVariable jobId: String,
