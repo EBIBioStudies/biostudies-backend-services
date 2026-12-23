@@ -141,6 +141,7 @@ Contains test related to submission
 | SubmissionApiTest      | 16-17   | Submit study with singleJobMode                                           |
 | SubmissionApiTest      | 16-18   | Submit private study inner folder can be listed                           |
 | SubmissionApiTest      | 16-19   | versions get increased with re submissiom                                 |
+| SubmissionApiTest      | 16-20   | Ignore comment-only rows and keep section continuity              |
 | AllInOneSubmissionTest | 2-1     | Submit all in one TSV study                                               |
 | AllInOneSubmissionTest | 2-2     | Submit all in one JSON study                                              |
 

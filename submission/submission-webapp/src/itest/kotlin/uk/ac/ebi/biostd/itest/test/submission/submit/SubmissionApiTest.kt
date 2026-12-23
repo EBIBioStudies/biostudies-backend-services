@@ -31,6 +31,7 @@ import uk.ac.ebi.biostd.dsl.submission
 import uk.ac.ebi.biostd.dsl.tsv.line
 import uk.ac.ebi.biostd.dsl.tsv.tsv
 import uk.ac.ebi.biostd.extended.mapping.to.ToSubmissionMapper
+import uk.ac.ebi.biostd.extended.model.ExtAttribute
 import uk.ac.ebi.biostd.io.FileUtils
 import uk.ac.ebi.biostd.io.RWXR_XR_X
 import uk.ac.ebi.biostd.io.ext.createDirectory
@@ -672,6 +673,32 @@ class SubmissionApiTest(
             webClient.submitAndWait(subV1, TSV)
             val v3 = submissionRepository.getExtByAccNo(accNo)
             assertThat(v3.version).isEqualTo(3)
+        }
+
+    @Test
+    fun `16-20 Ignore comment-only rows and keep section continuity`() =
+        runTest {
+            val pageTab =
+                tsv {
+                    line("Submission")
+                    line("Title", "PageTab comments")
+                    line("ReleaseDate", OffsetDateTime.now().toStringDate())
+                    line()
+                    line("Study")
+                    line("Title", "Study title")
+                    line("", "", "", "# comment")
+                    line("Description", "Study description")
+                }
+
+            val response = webClient.submitAndWait(pageTab.toString(), TSV)
+            assertThat(response).isSuccessful()
+
+            val study = webClient.getExtByAccNo(response.body.accNo).section
+            assertThat(study.type).isEqualTo("Study")
+            assertThat(study.attributes).containsExactly(
+                ExtAttribute("Title", "Study title"),
+                ExtAttribute("Description", "Study description"),
+            )
         }
 
     private suspend fun getSimpleSubmission(accNo: String) =

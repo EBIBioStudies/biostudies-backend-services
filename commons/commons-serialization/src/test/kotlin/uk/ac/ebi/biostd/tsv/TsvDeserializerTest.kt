@@ -140,6 +140,45 @@ class TsvDeserializerTest {
     }
 
     @Test
+    fun `comments after blank cells preserve hash values and block boundaries`() {
+        val pageTab =
+            tsv {
+                line("Submission", "S-TEST1")
+                line("ReleaseDate", "2023-02-12")
+                line("", "# comment")
+                line("Title", "#1 Study", "", "# comment")
+                line("", "", "")
+                line("Study")
+                line("Title", "Study title")
+                line("", "", "", "# comment")
+                line("Description", "Study description")
+            }
+
+        val result = deserializer.deserialize(pageTab.toString())
+
+        assertThat(result.attributes).containsExactly(Attribute("ReleaseDate", "2023-02-12"), Attribute("Title", "#1 Study"))
+        assertThat(result.section.type).isEqualTo("Study")
+        assertThat(result.section.attributes).containsExactly(
+            Attribute("Title", "Study title"),
+            Attribute("Description", "Study description"),
+        )
+    }
+
+    @Test
+    fun `unnamed attribute without a comment marker is still rejected`() {
+        val pageTab =
+            tsv {
+                line("Submission", "S-TEST1")
+                line("ReleaseDate", "2023-02-12")
+                line("", "", "", "missing name")
+            }
+
+        val error = assertThrows<SerializationException> { deserializer.deserialize(pageTab.toString()) }
+
+        assertThat(error.errors.values().single().cause).hasMessage("Attribute name is required. Element was not created.")
+    }
+
+    @Test
     fun `submission with multiline attribute value`() {
         val result = deserializer.deserialize(basicSubmissionWithMultiline().toString())
 
