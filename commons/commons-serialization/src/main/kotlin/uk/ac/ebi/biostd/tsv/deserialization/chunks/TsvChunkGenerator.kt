@@ -68,10 +68,12 @@ class TsvChunkGenerator {
                 .nullIfBlank()
 
         val parsedChunks = parser.parse(StringReader(escapeQuotes(pageTab)))
-        return parsedChunks.mapIndexed { idx, csvRecord ->
+        return parsedChunks.mapIndexedNotNull { idx, csvRecord ->
             val record = csvRecord.asList()
+            val firstValue = record.firstOrNull { it.isNotBlank() }
             when {
-                record.all(String::isBlank) -> TsvChunkLine(idx, emptyList())
+                firstValue == null -> TsvChunkLine(idx, emptyList())
+                record.first().isBlank() && firstValue.startsWith(TSV_COMMENT) -> null
                 else -> TsvChunkLine(idx, record.map { processRecord(it) })
             }
         }
