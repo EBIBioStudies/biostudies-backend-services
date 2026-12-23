@@ -9,7 +9,7 @@ import uk.ac.ebi.biostd.submission.domain.postprocessing.ExtPostProcessingServic
 import uk.ac.ebi.biostd.submission.domain.postprocessing.ExtPostProcessingService.PostProcessMode
 
 @RestController
-@RequestMapping("/submissions/extended")
+@RequestMapping("/internal/submissions/extended")
 class ExtSubmissionPostProcessResource(
     private val extPostProcessingService: ExtPostProcessingService,
 ) {

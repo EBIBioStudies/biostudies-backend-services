@@ -25,7 +25,7 @@ import uk.ac.ebi.biostd.model.constants.SUBMISSION
 import uk.ac.ebi.biostd.util.date.toStringInstant
 import uk.ac.ebi.biostd.util.web.optionalQueryParam
 
-const val EXT_SUBMISSIONS_URL = "/submissions/extended"
+const val EXT_SUBMISSIONS_URL = "/internal/submissions/extended"
 
 @Suppress("TooManyFunctions")
 class ExtSubmissionClient(

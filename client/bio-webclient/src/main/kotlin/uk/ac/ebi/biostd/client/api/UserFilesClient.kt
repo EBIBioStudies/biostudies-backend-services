@@ -43,7 +43,7 @@ internal class UserOperationsClient(
     override suspend fun getUserHomeStats(email: String): FolderStats =
         client
             .get()
-            .uri("/security/users/$email/home-stats")
+            .uri("/internal/security/users/$email/home-stats")
             .retrieve()
             .awaitBody<FolderStats>()
 
@@ -53,7 +53,7 @@ internal class UserOperationsClient(
     ) {
         client
             .post()
-            .uri("/security/users/$email/migrate")
+            .uri("/internal/security/users/$email/migrate")
             .body(BodyInserters.fromValue(options))
             .retrieve()
             .awaitBodilessEntity()

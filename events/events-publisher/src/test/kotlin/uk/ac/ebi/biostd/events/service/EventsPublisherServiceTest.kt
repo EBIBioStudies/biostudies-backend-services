@@ -77,7 +77,7 @@ class EventsPublisherServiceTest(
         assertThat(notification.accNo).isEqualTo("S-BSST0")
         assertThat(notification.eventTime).isEqualTo(mockNow.asIsoTime())
         assertThat(notification.pagetabUrl).isEqualTo("http://biostudies:8788/submissions/S-BSST0.json")
-        assertThat(notification.extTabUrl).isEqualTo("http://biostudies:8788/submissions/extended/S-BSST0")
+        assertThat(notification.extTabUrl).isEqualTo("http://biostudies:8788/internal/submissions/extended/S-BSST0")
         assertThat(notification.extUserUrl).isEqualTo("http://biostudies:8788/security/users/extended/test@ebi.ac.uk")
 
         verify(exactly = 1) {
